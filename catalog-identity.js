@@ -43,20 +43,6 @@ function conditionName(category, notes, model) {
   }
   return classify(category)||classify(notes)||classify(model)||'Seminuevo';
 }
-// The provider's free comment is published as written, minus anything that is
-// not for customers: amounts and costs, IMEI/serial numbers, phone numbers and
-// supplier names.
-function publicNote(notes) {
-  return String(notes||'').normalize('NFC')
-    .replace(/\+?\b(?:503[\s-]?)?\d{4}[\s-]\d{4}\b|\b[67]\d{7}\b/g,' ')
-    .replace(/(?:[$€]|\b(?:usd|d[oó]lares)\b)\s*\d[\d.,]*|\d[\d.,]*\s*(?:[$€]|\b(?:usd|d[oó]lares)\b)/gi,' ')
-    .replace(/\b(?:cost[oe]?|precio|price|compra|vale|pago)\b\s*(?:de\s*)?:?\s*\d[\d.,]*/gi,' ')
-    .replace(/\b(?:imei|serie|serial|s\/n|sn)\b\s*(?:#|:|n[oº°]\.?)?\s*[\w-]*\d[\w-]*/gi,' ')
-    .replace(/\d{9,}/g,' ')
-    .replace(/\b(?:sold\s+by|vendido\s+por|de)?\s*\b(?:samuel|sa[uú]l|javier|split|tecno\s*shop)\b/gi,' ')
-    .replace(/\s+([,.;:])/g,'$1').replace(/([,.;:])(?:\s*[,.;:])+/g,'$1')
-    .replace(/\s+/g,' ').replace(/^[\s,.;:·-]+|[\s,;:·-]+$/g,'').slice(0,300).trim();
-}
 // Describe one validated provider row as the public catalog publishes it.
 // Returns null for rows the phone catalog never lists (watches, tablets,
 // accessories, other brands). Throws for rows the catalog refuses to publish;
@@ -95,7 +81,7 @@ function describe(provider, r) {
   if(/\bpuntos?\s+negros?\b/i.test(r.notes)&&/\bpantalla\b/i.test(r.notes))observations.push('Puntos negros en pantalla');
   if(/\bpantalla\s+(?:reemplazad[ao]|cambiad[ao])\b/i.test(r.notes))observations.push('Pantalla reemplazada');
   if(/\bincluye\b.{0,30}\bcable\b/i.test(r.notes))observations.push('Cable incluido');
-  const specs={...device,capacity,color:colorName(r.color||r.notes),condition,grade,battery,observations,cycles,sim,box,ram,notes:publicNote(r.notes)};
+  const specs={...device,capacity,color:colorName(r.color||r.notes),condition,grade,battery,observations,cycles,sim,box,ram};
   const priceCents=suggestedPrice(r.price);
   // Match the app's complete available units: never replace a different price.
   // Different source descriptions may carry details we cannot safely publish.
@@ -121,5 +107,5 @@ function group(entries) {
   }
   return {products,rows,skipped};
 }
-return {modelName,colorName,conditionName,describe,group,notListed,publicNote};
+return {modelName,colorName,conditionName,describe,group,notListed};
 });

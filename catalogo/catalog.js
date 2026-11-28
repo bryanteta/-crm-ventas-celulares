@@ -97,6 +97,7 @@
       if(p.sim!==undefined&&!['SIM física','SIM física y eSIM','eSIM','Por confirmar'].includes(p.sim))throw Error('SIM inválida');
       if(p.box!==undefined&&p.box!==null&&typeof p.box!=='boolean')throw Error('Caja inválida');
       if(!Array.isArray(p.observations)||p.observations.some(v=>!['Aviso de batería','Aviso de pantalla','Aviso de cámara','Aviso de TrueDepth','Aviso de Face ID','Desgaste visible','Burbujas en pantalla','Puntos negros en pantalla','Pantalla reemplazada','Cable incluido'].includes(v)))throw Error('Observaciones inválidas');
+      if(p.notes!==undefined&&(typeof p.notes!=='string'||p.notes.length>300))throw Error('Comentario inválido');
       if(p.condition==='Estado por confirmar')p.condition='Seminuevo';
       if(p.ram!==undefined&&p.ram!==''&&!/^(?:[1-9]|[1-9][0-9]) GB$/.test(p.ram))throw Error('RAM inválida');
       ids.add(p.id);
@@ -152,7 +153,7 @@
     const grouped=new Map();
     for(const p of products){
       // Keep all variants and stock intact; only color may differ within a card.
-      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...p.observations].sort(),p.priceCents]);
+      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...p.observations].sort(),p.notes||'',p.priceCents]);
       if(!grouped.has(key))grouped.set(key,[]);
       const buckets=grouped.get(key);
       // Distinct source descriptions can produce separate rows in the same color.
@@ -357,6 +358,7 @@
       card.querySelector('.summary').textContent=[device.capacity,device.color].join(' · ');
       const details=[device.condition,device.ram?'RAM '+device.ram:'',device.grade?'Categoría '+device.grade:'','Batería '+batteryText(device),device.cycles!==null&&device.cycles!==undefined?device.cycles+' ciclos':'',device.sim!=='Por confirmar'?device.sim:'',typeof device.box==='boolean'?(device.box?'Con caja':'Sin caja'):'',...device.observations].filter(Boolean);
       card.querySelector('.variant-specs').textContent=details.join(' · ');
+      const note=card.querySelector('.device-note');note.textContent=device.notes||'';note.hidden=!device.notes;
       const image=card.querySelector('.product-image'),picture=pictureFor(device);
       const origins=device.sourceInitials||[],photoCaption=card.querySelector('.image-caption'),originCaption=[device.color,...origins].join(' · ');
       if(picture){framePhoto(image,picture);image.referrerPolicy=picture.custom?'no-referrer':'strict-origin-when-cross-origin';image.src=picture.path;image.alt=picture.custom?device.model+', '+device.color+' · imagen de referencia':picture.colorIllustrative?device.model+' · imagen del modelo, color ilustrativo':device.model+', '+device.color+' · imagen oficial de referencia';image.hidden=false;photoCaption.textContent=picture.colorIllustrative?['Imagen del modelo · Color ilustrativo',...origins].join(' · '):'Imagen de referencia · '+originCaption;card.querySelector('.image-placeholder').hidden=true;image.addEventListener('error',()=>{image.hidden=true;image.closest('.photo-frame').hidden=true;card.querySelector('.image-placeholder').hidden=false;photoCaption.textContent=originCaption;photoCaption.hidden=!origins.length;},{once:true});}
@@ -396,6 +398,7 @@
     if(p.ram)specs.push(['Memoria RAM',p.ram]);
     if(typeof p.box==='boolean')specs.push(['Caja',p.box?'Incluida':'Sin caja']);
     if(p.observations.length)specs.push(['A tener en cuenta',p.observations.join(' · ')]);
+    if(p.notes)specs.push(['Comentario',p.notes]);
     const fragment=document.createDocumentFragment();
     for(const [name,value]of specs){const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;row.append(dt,dd);fragment.append(row);}
     $('#specs').replaceChildren(fragment);
@@ -469,6 +472,7 @@
     if(p.sim&&p.sim!=='Por confirmar')deviceLines.push('📶 '+p.sim);
     if(typeof p.box==='boolean')deviceLines.push('📦 '+(p.box?'Con caja':'Sin caja'));
     if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));
+    if(p.notes)deviceLines.push('💬 Comentario: '+p.notes);
     const text=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:',deviceLines.join('\n'),paymentLines.join('\n'),'¿Cómo realizo la compra?'].join('\n\n');
     // The direct endpoint preserves Unicode when the short-link redirect does not.
     $('#consult').href='https://api.whatsapp.com/send?phone=50376241930&text='+encodeURIComponent(text);

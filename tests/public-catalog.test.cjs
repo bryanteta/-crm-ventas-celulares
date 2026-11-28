@@ -9,10 +9,8 @@ test('publishes only customer fields, canonical models and final retail price',(
  assert.equal(out.products.length,1);
  const product=out.products[0];
  assert.equal(product.priceCents,55500);assert.equal(product.model,'iPhone 13 Pro');assert.equal(product.capacity,'128 GB');assert.equal(product.quantity,2);
- assert.deepEqual(Object.keys(product).sort(),['id','manufacturer','model','capacity','color','condition','grade','battery','priceCents','available','observations','quantity','cycles','sim','box','ram','notes','sourceInitials'].sort());
- assert.equal(product.notes,'Private key and');
- assert.doesNotMatch(JSON.stringify({...out,products:out.products.map(({notes,...p})=>p)}),/Samuel|Split|saul|private|123456789012345|47500|128GB475/i);
- assert.doesNotMatch(JSON.stringify(out),/Samuel|Split|saul|123456789012345|47500|128GB475/i);
+ assert.deepEqual(Object.keys(product).sort(),['id','manufacturer','model','capacity','color','condition','grade','battery','priceCents','available','observations','quantity','cycles','sim','box','ram','sourceInitials'].sort());
+ assert.doesNotMatch(JSON.stringify(out),/Samuel|Split|saul|private|123456789012345|47500|128GB475/i);
 });
 test('preserves every unit and price; combines only identical public variants at identical prices',()=>{
  const s=snapshot();s.providers.split.rows[0].price=49000;
@@ -32,19 +30,19 @@ test('requires both valid recent sources and rejects free-form model names',()=>
  assert.equal(modelName('SAMSUNG Z FLIP 6 256GB 12 RAM').model,'Samsung Z Flip 6');
  assert.equal(modelName('IPHONE 16 NORMAL 128GB - 2 CICLOS OPEN BOX').model,'iPhone 16');
 });
-test('unrecognized declared colors stop publication; supplier names and costs are never exported',()=>{
+test('unrecognized declared colors stop publication; private notes are never exported',()=>{
  const s=snapshot();s.providers.samuel.rows[0].color='A color not yet supported';assert.throws(()=>buildCatalog(s),/color/);
  s.providers.samuel.rows[0].color='<script>Samuel key</script>';assert.throws(()=>buildCatalog(s),/color/);
  for(const p of Object.values(s.providers)){p.rows[0].color='Negro';p.rows[0].category='private';p.rows[0].notes='Sold by Javier, cost 475';}
- const out=buildCatalog(s);assert.equal(out.products[0].color,'Negro');assert.equal(out.products[0].condition,'Seminuevo');assert.equal(out.products[0].notes,'');assert.doesNotMatch(JSON.stringify(out),/script|private|Javier|475/);
+ const out=buildCatalog(s);assert.equal(out.products[0].color,'Negro');assert.equal(out.products[0].condition,'Seminuevo');assert.doesNotMatch(JSON.stringify(out),/script|private|Javier|475/);
 });
 
-test('decodes storage shorthand and retains customer-relevant warnings and the provider comment',()=>{
+test('decodes storage shorthand and retains customer-relevant warnings without free text',()=>{
  const s=snapshot();
  s.providers.split.rows[0]={...make('split'),model:'iPhone 13 pro',capacity:'',color:'',notes:'Rosa 256/100% CAJA msj Bateria with private supplier'};
  const p=buildCatalog(s).products.find(p=>p.capacity==='256 GB');
  assert.equal(p.color,'Rosado');assert.equal(p.battery,'100%');assert.deepEqual(p.observations,['Aviso de batería']);
- assert.equal(p.notes,'Rosa 256/100% CAJA msj Bateria with private supplier');
+ assert.doesNotMatch(JSON.stringify(p),/private|supplier|CAJA/);
 });
 
 test('valid empty inventories remove unavailable units instead of retaining sold stock',()=>{
@@ -125,12 +123,12 @@ test('structured condition takes precedence over stale product titles',()=>{
  s.providers.split.rows[0].notes='256GB · Seminuevo';assert.equal(buildCatalog(s).products.find(p=>p.model==='iPhone 17 Pro').condition,'Seminuevo');
  s.providers.split.rows[0].category='Nuevo';assert.equal(buildCatalog(s).products.find(p=>p.model==='iPhone 17 Pro').condition,'Nuevo');
 });
-test('SIM, RAM and screen condition details are preserved along with the provider comment',()=>{
+test('SIM, RAM and screen condition details are preserved without exporting private notes',()=>{
  const s=snapshot();s.providers.samuel.rows[0].notes='Chip fisico + Esim';
  s.providers.split.rows[0]={...make('split'),model:'SAMSUNG S25 NORMAL 128GB 12RAM',notes:'Burbujitas en pantalla y 2 puntos negros'};
  const out=buildCatalog(s);assert.equal(out.products.find(p=>p.manufacturer==='Apple').sim,'SIM física y eSIM');
  const p=out.products.find(p=>p.manufacturer==='Samsung');assert.equal(p.ram,'12 GB');assert(p.observations.includes('Burbujas en pantalla'));assert(p.observations.includes('Puntos negros en pantalla'));
- assert(out.products.some(p=>p.notes==='Burbujitas en pantalla y 2 puntos negros'));
+ assert.doesNotMatch(JSON.stringify(out),/2 puntos|Burbujitas/);
 });
 
 test('supplier API to public catalog to image binding keeps the declared Lila color and its actual details',()=>{
@@ -181,10 +179,4 @@ test('arrival dates survive refreshes and price changes; only new variants get a
  s.providers.split.rows[0].color='Blanco';
  const next=buildCatalog(s,Date.now(),first);assert.equal(next.products.find(p=>p.color==='Blanco').addedAt,s.checkedAt);assert.equal(next.products.find(p=>p.color==='Negro').addedAt,date);
  const baseline=buildCatalog(s);assert(buildCatalog(s,Date.now(),baseline).products.every(p=>!p.addedAt),'migration does not pretend old inventory is newly added');
-});
-test('free provider comments are published without amounts, IMEI, phone numbers or supplier names',()=>{
- const s=snapshot();s.providers.samuel.rows[0].notes='Desbloqueo con huella no funciona';s.providers.split.rows[0].notes='Face ID ok, costo 300, IMEI 356789012345678, de Javier, tel 7624-1930 $250';
- const out=buildCatalog(s),notes=out.products.map(p=>p.notes).sort();
- assert.deepEqual(notes,['Desbloqueo con huella no funciona','Face ID ok, tel']);
- assert.doesNotMatch(JSON.stringify(out),/300|356789012345678|Javier|7624|250\b/);
 });

@@ -176,3 +176,4 @@
 @media(min-width:721px){.site-footer .footer-bottom{padding-right:60px}}
 
 .site-footer .footer-admin{display:inline-block;margin-top:7px;font-size:10px;color:#b8c5df;min-height:28px;padding:4px 0}.site-footer .footer-admin:hover{color:#fff;text-decoration:underline}
+.device-note{margin:4px 0 0;font-size:12px;line-height:1.35;color:#a16207;overflow-wrap:anywhere}.device-note[hidden]{display:none}:root[data-theme=dark] .device-note{color:#facc15}@media(max-width:720px){.device-note{font-size:10.5px}}

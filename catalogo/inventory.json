@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-11-28T21:48:48.822Z",
+  "updatedAt": "2026-11-29T02:43:03.988Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -305,7 +305,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -327,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 6,
+      "quantity": 5,
       "available": true,
       "sourceInitials": [
         "T"
@@ -371,7 +371,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -393,7 +393,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 4,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2171,30 +2171,6 @@
       "addedAt": "2026-11-28T21:48:48.822Z"
     },
     {
-      "id": "00178614600d9d2cf7da",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Anaranjado",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "98%",
-      "observations": [
-        "Cable incluido"
-      ],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 128000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "a2d9dc4dc19a19477e14",
       "manufacturer": "Apple",
       "model": "iPhone 17 Pro Max",
@@ -2679,28 +2655,6 @@
       "addedAt": "2026-11-18T23:26:26.856Z"
     },
     {
-      "id": "7d733788a852c1a9c64a",
-      "manufacturer": "Samsung",
-      "model": "Samsung S21 Ultra",
-      "capacity": "128 GB",
-      "color": "Plata",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 33000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "a230efa19c9f0985709f",
       "manufacturer": "Samsung",
       "model": "Samsung S22 Ultra",
@@ -2832,7 +2786,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 7,
+      "quantity": 6,
       "available": true,
       "sourceInitials": [
         "T"

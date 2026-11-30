@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-11-29T19:13:04.096Z",
+  "updatedAt": "2026-11-30T01:29:08.479Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -1045,28 +1045,6 @@
         "J"
       ],
       "addedAt": "2026-11-12T03:15:48.367Z"
-    },
-    {
-      "id": "ef009e7c652ea29faeb5",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro Max",
-      "capacity": "256 GB",
-      "color": "Morado",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 68000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-21T21:43:50.280Z"
     },
     {
       "id": "4004b6f2b5c93a58cef1",

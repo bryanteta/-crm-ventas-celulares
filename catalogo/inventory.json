@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-11-30T23:40:50.581Z",
+  "updatedAt": "2026-12-01T12:23:49.428Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -1927,6 +1927,28 @@
       "addedAt": "2026-11-30T23:40:50.581Z"
     },
     {
+      "id": "432ab04359c29b70468a",
+      "manufacturer": "Apple",
+      "model": "iPhone 16 Pro",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "90%",
+      "observations": [],
+      "cycles": 551,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 84000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "S"
+      ],
+      "addedAt": "2026-11-08T18:37:02.466Z"
+    },
+    {
       "id": "97f545bfe7ffd63d5db4",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro",
@@ -1945,28 +1967,6 @@
       "available": true,
       "sourceInitials": [
         "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "dd0b5a1f6d0aa0701218",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "90%",
-      "observations": [],
-      "cycles": 551,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 87000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
@@ -2189,28 +2189,6 @@
         "J"
       ],
       "addedAt": "2026-11-26T14:32:43.677Z"
-    },
-    {
-      "id": "87d81400af89b5df6f6b",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro",
-      "capacity": "256 GB",
-      "color": "Plata",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 73,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 122500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-26T23:16:35.759Z"
     },
     {
       "id": "1d42d2b3b6ef22bd0a36",

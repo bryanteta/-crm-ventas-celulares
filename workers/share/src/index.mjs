@@ -109,12 +109,49 @@ async function catalog(env){
   return inventory.products.map((p,i)=>listing.items[keys[i]]?.status==='hidden'?null:decorate(custom.apply(p,edits.overrides[keys[i]]),listing.items[keys[i]])).filter(Boolean);
 }
 
-async function sharePage(env,id){
-  const products=await catalog(env);
-  const p=products?.find(item=>item.id===id&&item.available!==false);
+// Readable share links: /equipo/iphone-17-pro-max-256gb-naranja-1230usd.
+// The price is part of the link so WhatsApp shows a fresh preview after a
+// price change. Words such as the battery are added only when two different
+// devices would otherwise get the same link.
+const slug=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/(\d)\s+(gb|tb)\b/g,'$1$2').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const priceWord=cents=>(cents%100?(cents/100).toFixed(2):String(cents/100))+'usd';
+const baseWords=p=>[slug(p.model),slug(p.capacity),slug(p.color)].filter(Boolean).join('-');
+// Only friendly words: defects stay out of the link, they are shown on the page.
+const extraWords=p=>[p.manufacturer!=='Samsung'&&p.battery?'bateria-'+slug(p.battery):'',slug(p.condition),p.grade?'categoria-'+slug(p.grade):''];
+function sharePaths(products){
+  const groups=new Map(),paths=new Map();
+  for(const p of products){const key=baseWords(p)+'|'+p.priceCents;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+  for(const group of groups.values()){
+    const words=group.map(extraWords),differs=words[0].map((_,i)=>new Set(words.map(w=>w[i])).size>1);
+    const names=group.map((p,n)=>[baseWords(p),...words[n].filter((w,i)=>differs[i]&&w),priceWord(p.priceCents)].join('-'));
+    const owners=new Map();group.forEach((p,n)=>{const spec=custom.specification(p);if(!owners.has(names[n]))owners.set(names[n],new Set());owners.get(names[n]).add(spec);});
+    group.forEach((p,n)=>paths.set(p.id,'/equipo/'+(owners.get(names[n]).size>1?[baseWords(p),p.id.slice(0,4),priceWord(p.priceCents)].join('-'):names[n])));
+  }
+  return paths;
+}
+// An older link may name a price or words that changed since: show the closest
+// device that is still available, with its current price.
+function findBySlug(products,paths,name){
+  const exact=products.find(p=>paths.get(p.id)==='/equipo/'+name);if(exact)return exact;
+  const price=name.match(/-(\d+(?:\.\d{2})?)usd$/),rest=price?name.slice(0,price.index):name,cents=price?Math.round(Number(price[1])*100):null;
+  let best=null,score=-1;
+  for(const p of products){
+    const base=baseWords(p);if(rest!==base&&!rest.startsWith(base+'-'))continue;
+    const wanted=rest.slice(base.length).split('-').filter(Boolean),have=new Set(extraWords(p).join('-').split('-'));
+    const points=wanted.filter(w=>have.has(w)).length*2+(p.priceCents===cents?1:0);
+    if(points>score||points===score&&p.priceCents<best.priceCents){best=p;score=points;}
+  }
+  return best;
+}
+
+async function sharePage(env,match){
+  const products=(await catalog(env))?.filter(item=>item.available!==false);
+  if(!products)return null;
+  const paths=sharePaths(products);
+  const p=match.id?products.find(item=>item.id===match.id):findBySlug(products,paths,match.slug);
   if(!p)return null;
   const images=(await json(env,'saved','/product-images.json'))?.products||{};
-  const route='/equipo/'+p.id+'/',url=origin+route,sig=await signature(p);
+  const route=paths.get(p.id),url=origin+route,sig=await signature(p);
   const title=`${p.model} ${p.capacity} · ${money(p.priceCents)} · LUNIVO`;
   const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Consulta disponibilidad y condiciones de compra.';
   const picture=images[p.model+'|'+p.color];
@@ -139,7 +176,8 @@ async function shareManifest(env){
   const products=await catalog(env);
   if(!products)return env.ASSETS.fetch(new Request(origin+'/share-pages.json'));
   const manifest={version:1,products:{}};
-  for(const p of products)if(/^[a-f0-9]{20}$/.test(p.id))manifest.products[p.id]={path:'/equipo/'+p.id+'/',signature:await signature(p)};
+  const available=products.filter(p=>p.available!==false&&/^[a-f0-9]{20}$/.test(p.id)),paths=sharePaths(available);
+  for(const p of available)manifest.products[p.id]={path:paths.get(p.id),signature:await signature(p)};
   return new Response(JSON.stringify(manifest),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-cache'}});
 }
 
@@ -165,7 +203,8 @@ const listingPatches=[
 function patchCatalog(code){
   let result=code;
   if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
-  if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"url.searchParams.set('precio',String(device.priceCents));");
+  // Readable link from the manifest; the old numbered link stays as fallback.
+  if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");
   return result;
 }
 const listingStyles=`
@@ -260,9 +299,14 @@ export default {
       if(adminFiles[url.pathname])return adminFile(request,url.pathname);
       if(url.pathname==='/listing.json')return listingFile(request,env,ctx);
       if(url.pathname==='/styles.css')return stylesheet(request,env);
-      const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/);
+      const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/),named=!share&&url.pathname.match(/^\/equipo\/([a-z0-9][a-z0-9.-]{2,160})\/?$/);
+      if(named){
+        const html=await sharePage(env,{slug:named[1].replace(/\/$/,'')}).catch(()=>null);
+        if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','x-content-type-options':'nosniff'}});
+        return Response.redirect(url.origin+'/',302);
+      }
       if(share){
-        const html=await sharePage(env,share[1]).catch(()=>null);
+        const html=await sharePage(env,{id:share[1]}).catch(()=>null);
         if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','x-content-type-options':'nosniff'}});
         // Sold or unknown devices: the catalog explains that the device is no longer available.
         const params=new URLSearchParams(url.search);params.set('equipo',share[1]);

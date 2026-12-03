@@ -2,6 +2,9 @@
 // each request from the live inventory and the saved price edits, so a link
 // preview always shows the current price instead of the one at upload time.
 import custom from './customization-core.cjs';
+import adminHtml from './admin/admin.html';
+import adminScript from './admin/admin.js.txt';
+import adminStyles from './admin/admin.css.txt';
 
 const origin='https://lunivosv.com';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -52,6 +55,44 @@ async function savedFile(env,path){
   return env.ASSETS.fetch(new Request(origin+path));
 }
 
+// Listing: which devices are reserved or hidden, and the comment shown on the
+// web. Kept apart from the price edits because the Android app reads those
+// with a strict format and cannot be updated.
+const emptyListing=()=>({version:1,revision:0,updatedAt:null,items:{}});
+const listingKey=/^[a-f0-9]{32}$/;
+function cleanItem(value){
+  if(value==null)return null;
+  if(typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['status','note'].includes(k)))throw Error('Estado inválido.');
+  const result={};
+  if(value.status!==undefined){if(!['reserved','hidden'].includes(value.status))throw Error('Estado inválido.');result.status=value.status;}
+  if(value.note!==undefined){
+    if(typeof value.note!=='string')throw Error('Comentario inválido.');
+    const note=value.note.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim();
+    if(note.length>300)throw Error('El comentario puede tener hasta 300 caracteres.');
+    if(note)result.note=note;
+  }
+  return Object.keys(result).length?result:null;
+}
+function cleanListing(value){
+  if(value?.version!==1||!Number.isSafeInteger(value.revision)||value.revision<0||!value.items||typeof value.items!=='object'||Array.isArray(value.items))throw Error('Estados inválidos.');
+  const entries=Object.entries(value.items);if(entries.length>2000)throw Error('Demasiados estados guardados.');
+  const items={};for(const [key,item]of entries){if(!listingKey.test(key))throw Error('Equipo inválido.');const clean=cleanItem(item);if(clean)items[key]=clean;}
+  return {version:1,revision:value.revision,updatedAt:typeof value.updatedAt==='string'?value.updatedAt:null,items};
+}
+async function readListing(env){
+  const saved=env.BACKUP?await env.BACKUP.get('listing','json'):null;
+  return saved?cleanListing(saved):emptyListing();
+}
+async function publicListing(env){
+  try{return await readListing(env);}catch{return emptyListing();}
+}
+function decorate(p,item){
+  const result={...p};delete result.listingStatus;delete result.listingNote;
+  if(item?.status==='reserved')result.listingStatus='reserved';
+  if(item?.note)result.listingNote=item.note;
+  return result;
+}
+
 // Same choice as the catalog page: the live service first, the uploaded copy as fallback.
 async function catalog(env){
   const [liveInventory,liveEdits,savedInventory,savedEdits]=await Promise.all([
@@ -64,8 +105,8 @@ async function catalog(env){
   if(!inventory?.products)return null;
   let edits=custom.empty();
   try{edits=custom.chooseSnapshot(null,savedEdits,liveEdits).state;}catch{}
-  const keys=await Promise.all(inventory.products.map(p=>custom.key(p)));
-  return inventory.products.map((p,i)=>custom.apply(p,edits.overrides[keys[i]]));
+  const [keys,listing]=await Promise.all([Promise.all(inventory.products.map(p=>custom.key(p))),publicListing(env)]);
+  return inventory.products.map((p,i)=>listing.items[keys[i]]?.status==='hidden'?null:decorate(custom.apply(p,edits.overrides[keys[i]]),listing.items[keys[i]])).filter(Boolean);
 }
 
 async function sharePage(env,id){
@@ -75,7 +116,7 @@ async function sharePage(env,id){
   const images=(await json(env,'saved','/product-images.json'))?.products||{};
   const route='/equipo/'+p.id+'/',url=origin+route,sig=await signature(p);
   const title=`${p.model} ${p.capacity} · ${money(p.priceCents)} · LUNIVO`;
-  const description=[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[])].filter(Boolean).join(' · ')+'. Precio promocional al contado. Consulta disponibilidad y condiciones de compra.';
+  const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Consulta disponibilidad y condiciones de compra.';
   const picture=images[p.model+'|'+p.color];
   const exact=picture&&/^assets\/products\/[a-z0-9-]+\.(?:png|jpg|webp)$/.test(picture.path);
   const image=p.customImages?.[0]?.url||origin+'/'+(exact?picture.path:'assets/logo.png');
@@ -105,19 +146,120 @@ async function shareManifest(env){
 // The uploaded catalog page predates this fix. Add the price to every shared
 // link, so WhatsApp and others fetch a fresh preview after a price change.
 const shareLine="if(preview&&preview.path==='/equipo/'+device.id+'/'){url.pathname=preview.path;url.searchParams.delete('equipo');}";
+// Reserved and hidden devices and their comments. Each change is applied only
+// if the whole set matches the uploaded file; otherwise the page stays as it was.
+const listingPatches=[
+  ["  async function customizeInventory(inventory){",
+   "  let lastListing={};\n  async function readListing(){try{const r=await fetch('/listing.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});if(r.ok){const d=await r.json();if(d&&d.items&&typeof d.items==='object'&&!Array.isArray(d.items))lastListing=d.items;}}catch{}return lastListing;}\n  async function customizeInventory(inventory){"],
+  ["    const keys=await Promise.all(inventory.products.map(p=>customizationCore.key(p)));\n    return {...inventory,products:inventory.products.map((p,i)=>customizationCore.apply(p,lastCustomizations.overrides[keys[i]]))};",
+   "    const [keys,listing]=await Promise.all([Promise.all(inventory.products.map(p=>customizationCore.key(p))),readListing()]);\n    return {...inventory,products:inventory.products.map((p,i)=>{const item=listing[keys[i]]||{};if(item.status==='hidden')return null;const r=customizationCore.apply(p,lastCustomizations.overrides[keys[i]]);delete r.listingStatus;delete r.listingNote;if(item.status==='reserved')r.listingStatus='reserved';if(typeof item.note==='string'&&item.note)r.listingNote=item.note;return r;}).filter(Boolean)};"],
+  ["[...p.observations].sort(),p.priceCents]);","[...p.observations].sort(),p.priceCents,p.listingStatus||'',p.listingNote||'']);"],
+  ["      card.querySelector('.variant-specs').textContent=details.join(' · ');",
+   "      card.querySelector('.variant-specs').textContent=details.join(' · ');\n      if(device.listingNote){const note=document.createElement('p');note.className='listing-note';note.textContent=device.listingNote;card.querySelector('.variant-specs').after(note);}\n      card.classList.toggle('is-reserved',device.listingStatus==='reserved');"],
+  ["      card.querySelector('.availability').textContent=stale?","      card.querySelector('.availability').textContent=device.listingStatus==='reserved'?'● Apartado':stale?"],
+  ["    if(p.observations.length)specs.push(['A tener en cuenta',p.observations.join(' · ')]);",
+   "    if(p.observations.length)specs.push(['A tener en cuenta',p.observations.join(' · ')]);\n    if(p.listingNote)specs.push(['Comentario',p.listingNote]);\n    if(p.listingStatus==='reserved')specs.unshift(['Disponibilidad','Apartado']);"],
+  ["    if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));",
+   "    if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));\n    if(p.listingNote)deviceLines.push('💬 Comentario: '+p.listingNote);\n    if(p.listingStatus==='reserved')deviceLines.push('⏳ En la web aparece como apartado');"]
+];
+function patchCatalog(code){
+  let result=code;
+  if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
+  if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"url.searchParams.set('precio',String(device.priceCents));");
+  return result;
+}
+const listingStyles=`
+/* Reserved devices and comments (lunivo-share) */
+.card .listing-note{font-size:11px;line-height:1.55;margin:-8px 0 15px;padding:7px 10px;border-radius:9px;background:#fff8e6;color:#7a4d00;overflow-wrap:anywhere}
+.card.is-reserved .availability{color:#92400e;background:#fdf1d6}
+.card.is-reserved .product-image{opacity:.82}
+:root[data-theme="dark"] .card .listing-note{background:#2d2610;color:#facc15}
+:root[data-theme="dark"] .card.is-reserved .availability{background:#3a2c0b;color:#fcd34d}
+@media(max-width:720px){.card .listing-note{font-size:10px}}
+`;
+async function stylesheet(request,env){
+  const response=await env.ASSETS.fetch(request);
+  if(!response.ok||request.method!=='GET')return response;
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.set('cache-control','public, max-age=0, must-revalidate');
+  return new Response((await response.text())+listingStyles,{status:response.status,headers});
+}
 async function catalogScript(request,env){
   const response=await env.ASSETS.fetch(request);
   if(!response.ok||request.method!=='GET')return response;
-  const code=await response.text();
-  const patched=code.includes(shareLine)?code.replace(shareLine,shareLine+"url.searchParams.set('precio',String(device.priceCents));"):code;
+  const patched=patchCatalog(await response.text());
   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.set('cache-control','public, max-age=0, must-revalidate');
   return new Response(patched,{status:response.status,headers});
 }
 
+const jsonResponse=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff',...extra}});
+async function listingFile(request,env,ctx){
+  const cache=caches.default,key=new Request(new URL('/listing.json',request.url).href);
+  const hit=await cache.match(key);if(hit)return hit;
+  const listing=await publicListing(env);
+  const response=new Response(JSON.stringify({version:1,revision:listing.revision,updatedAt:listing.updatedAt,items:listing.items}),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age=15','x-content-type-options':'nosniff','access-control-allow-origin':'*'}});
+  ctx.waitUntil(cache.put(key,response.clone()));
+  return response;
+}
+// The admin key is checked by the inventory service, which also limits failed attempts.
+async function adminCheck(request,env){
+  const headers=new Headers({authorization:request.headers.get('authorization')||''});
+  const ip=request.headers.get('cf-connecting-ip');if(ip)headers.set('CF-Connecting-IP',ip);
+  try{const r=await env.INVENTORY.fetch(new Request('https://lunivo-inventory/admin/session',{headers}));if(r.ok)return null;const data=await r.json().catch(()=>({}));return jsonResponse({error:data.error||'La clave no es válida.'},r.status===429||r.status===401?r.status:503);}
+  catch{return jsonResponse({error:'No se pudo comprobar la clave. Intenta nuevamente.'},503);}
+}
+async function readBody(request,limit){
+  const text=await request.text();if(text.length>limit)throw Object.assign(Error('Los datos son demasiado grandes.'),{status:413});
+  try{return JSON.parse(text);}catch{throw Error('Datos inválidos.');}
+}
+async function saveListing(env,request,listing){
+  listing.revision++;listing.updatedAt=new Date().toISOString();cleanListing(listing);
+  await env.BACKUP.put('listing',JSON.stringify(listing));
+  await caches.default.delete(new Request(new URL('/listing.json',request.url).href)).catch(()=>{});
+  return listing;
+}
+async function adminListing(request,env,path){
+  const origin=request.headers.get('origin');if(origin&&origin!==new URL(request.url).origin)return jsonResponse({error:'Origen no autorizado.'},403);
+  const denied=await adminCheck(request,env);if(denied)return denied;
+  try{
+    const listing=await readListing(env);
+    if(request.method==='GET'&&path==='/admin-api/listing')return jsonResponse(listing);
+    if(request.method!=='PUT')return jsonResponse({error:'Operación no permitida.'},405);
+    if(path==='/admin-api/listing'){
+      const body=await readBody(request,16*1024);
+      if(!listingKey.test(body?.key))throw Error('Equipo inválido.');
+      if(body.expectedRevision!==listing.revision||JSON.stringify(listing.items[body.key]||null)!==JSON.stringify(cleanItem(body.expectedItem)))return jsonResponse({error:'Hubo otro cambio mientras editabas. Usa «Recargar y conservar mis cambios».'},409);
+      const item=cleanItem(body.item);
+      if(item)listing.items[body.key]=item;else delete listing.items[body.key];
+      return jsonResponse(await saveListing(env,request,listing));
+    }
+    if(path==='/admin-api/listing/import'){
+      const body=await readBody(request,1024*1024);
+      if(body?.expectedRevision!==listing.revision)return jsonResponse({error:'Hubo otro cambio. Recarga la lista y vuelve a intentarlo.'},409);
+      const snapshot=body.snapshot;
+      if(snapshot?.format!=='lunivo-listing-backup'||snapshot.version!==1||!snapshot.listing?.items||typeof snapshot.listing.items!=='object'||Array.isArray(snapshot.listing.items))throw Error('El archivo no es un respaldo de estados.');
+      for(const [key,value]of Object.entries(snapshot.listing.items)){if(!listingKey.test(key))throw Error('Equipo inválido en el respaldo.');const item=cleanItem(value);if(item)listing.items[key]=item;}
+      return jsonResponse(await saveListing(env,request,listing));
+    }
+    return jsonResponse({error:'No encontrado.'},404);
+  }catch(error){return jsonResponse({error:error.message||'No se pudo completar la operación.'},error.status||400);}
+}
+const adminFiles={
+  '/admin':[adminHtml,'text/html; charset=utf-8'],'/admin/':[adminHtml,'text/html; charset=utf-8'],'/admin.html':[adminHtml,'text/html; charset=utf-8'],
+  '/admin.js':[adminScript,'text/javascript; charset=utf-8'],'/admin.css':[adminStyles,'text/css; charset=utf-8']
+};
+function adminFile(request,path){
+  const [body,type]=adminFiles[path];
+  return new Response(request.method==='HEAD'?null:body,{headers:{'content-type':type,'cache-control':'no-cache','x-content-type-options':'nosniff','x-frame-options':'DENY','x-robots-tag':'noindex, nofollow','referrer-policy':'no-referrer'}});
+}
+
 export default {
-  async fetch(request,env){
+  async fetch(request,env,ctx){
     const url=new URL(request.url);
+    if(url.pathname.startsWith('/admin-api/listing'))return adminListing(request,env,url.pathname);
     if(request.method==='GET'||request.method==='HEAD'){
+      if(adminFiles[url.pathname])return adminFile(request,url.pathname);
+      if(url.pathname==='/listing.json')return listingFile(request,env,ctx);
+      if(url.pathname==='/styles.css')return stylesheet(request,env);
       const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/);
       if(share){
         const html=await sharePage(env,share[1]).catch(()=>null);

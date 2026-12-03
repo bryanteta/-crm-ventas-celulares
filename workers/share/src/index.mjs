@@ -9,13 +9,47 @@ const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD
 const hex=async(text,length)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,length);
 const signature=p=>hex(custom.specification(p),24);
 
+// Backup copies kept in KV, refreshed by the scheduled task below. If the
+// inventory service fails, the site falls back to these instead of the
+// files uploaded on 2026-11-28.
+const backupFiles={'/inventory.json':'inventory','/customizations.json':'customizations'};
+async function backup(env,path){
+  try{return env.BACKUP&&backupFiles[path]?await env.BACKUP.get(backupFiles[path],'json'):null;}catch{return null;}
+}
+
 async function json(env,source,path){
   try{
+    if(source==='saved'){const kept=await backup(env,path);if(kept)return kept;}
     const response=source==='live'
       ? await env.INVENTORY.fetch(new Request('https://lunivo-inventory'+path,{headers:{accept:'application/json'}}))
       : await env.ASSETS.fetch(new Request(origin+path));
     return response.ok?await response.json():null;
   }catch{return null;}
+}
+
+const validInventory=d=>d?.schemaVersion===1&&Array.isArray(d.products)&&d.products.length>0&&Number.isFinite(Date.parse(d.updatedAt))&&d.products.every(p=>/^[a-f0-9]{20}$/.test(p?.id)&&Number.isSafeInteger(p.priceCents)&&p.priceCents>0);
+const validEdits=d=>{try{custom.state(d);return true;}catch{return false;}};
+
+// Copy the live inventory and price edits into KV. Only valid data replaces a
+// backup, and an unchanged file costs no write.
+async function refreshBackup(env){
+  const result={};
+  for(const [path,key] of Object.entries(backupFiles)){
+    const live=await json(env,'live',path);
+    const ok=key==='inventory'?validInventory(live):validEdits(live);
+    if(!ok){result[key]='sin cambios: el servicio no respondió bien';continue;}
+    const text=JSON.stringify(live),stored=await env.BACKUP.get(key);
+    if(stored===text){result[key]='al día';continue;}
+    if(stored&&key==='inventory'&&Date.parse(JSON.parse(stored).updatedAt)>Date.parse(live.updatedAt)){result[key]='se conserva una copia más reciente';continue;}
+    await env.BACKUP.put(key,text);await env.BACKUP.put(key+':savedAt',new Date().toISOString());result[key]='actualizado';
+  }
+  return result;
+}
+
+async function savedFile(env,path){
+  const kept=await backup(env,path);
+  if(kept)return new Response(JSON.stringify(kept),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-cache','x-lunivo-backup':'kv'}});
+  return env.ASSETS.fetch(new Request(origin+path));
 }
 
 // Same choice as the catalog page: the live service first, the uploaded copy as fallback.
@@ -94,7 +128,11 @@ export default {
       }
       if(url.pathname==='/share-pages.json')return shareManifest(env);
       if(url.pathname==='/catalog.js')return catalogScript(request,env);
+      if(backupFiles[url.pathname])return savedFile(env,url.pathname);
     }
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(event,env,ctx){
+    ctx.waitUntil(refreshBackup(env).then(r=>console.log('Respaldo',JSON.stringify(r))));
   }
 };

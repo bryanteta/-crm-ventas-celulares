@@ -125,14 +125,15 @@ function sharePaths(products){
     const words=group.map(extraWords),differs=words[0].map((_,i)=>new Set(words.map(w=>w[i])).size>1);
     const names=group.map((p,n)=>[baseWords(p),...words[n].filter((w,i)=>differs[i]&&w),priceWord(p.priceCents)].join('-'));
     const owners=new Map();group.forEach((p,n)=>{const spec=custom.specification(p);if(!owners.has(names[n]))owners.set(names[n],new Set());owners.get(names[n]).add(spec);});
-    group.forEach((p,n)=>paths.set(p.id,'/equipo/'+(owners.get(names[n]).size>1?[baseWords(p),p.id.slice(0,4),priceWord(p.priceCents)].join('-'):names[n])));
+    // The ending "/" was added on 2026-12-03 so apps that kept an older preview fetch the new image.
+    group.forEach((p,n)=>paths.set(p.id,'/equipo/'+(owners.get(names[n]).size>1?[baseWords(p),p.id.slice(0,4),priceWord(p.priceCents)].join('-'):names[n])+'/'));
   }
   return paths;
 }
 // An older link may name a price or words that changed since: show the closest
 // device that is still available, with its current price.
 function findBySlug(products,paths,name){
-  const exact=products.find(p=>paths.get(p.id)==='/equipo/'+name);if(exact)return exact;
+  const exact=products.find(p=>paths.get(p.id)==='/equipo/'+name+'/');if(exact)return exact;
   const price=name.match(/-(\d+(?:\.\d{2})?)usd$/),rest=price?name.slice(0,price.index):name,cents=price?Math.round(Number(price[1])*100):null;
   let best=null,score=-1;
   for(const p of products){
@@ -226,7 +227,7 @@ function patchCatalog(code){
   let result=code;
   if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
   // Readable link from the manifest; the old numbered link stays as fallback.
-  if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");
+  if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");
   return result;
 }
 const listingStyles=`

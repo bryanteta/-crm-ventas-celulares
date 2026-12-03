@@ -232,10 +232,9 @@ function patchCatalog(code){
 }
 const listingStyles=`
 /* Reserved devices and comments (lunivo-share) */
-.card .listing-note{font-size:11px;line-height:1.55;margin:-8px 0 15px;padding:7px 10px;border-radius:9px;background:#fff8e6;color:#7a4d00;overflow-wrap:anywhere}
+.card .listing-note{font-size:11px;line-height:1.7;margin:-13px 0 15px;color:var(--muted);overflow-wrap:anywhere}
 .card.is-reserved .availability{color:#92400e;background:#fdf1d6}
 .card.is-reserved .product-image{opacity:.82}
-:root[data-theme="dark"] .card .listing-note{background:#2d2610;color:#facc15}
 :root[data-theme="dark"] .card.is-reserved .availability{background:#3a2c0b;color:#fcd34d}
 @media(max-width:720px){.card .listing-note{font-size:10px}}
 `;

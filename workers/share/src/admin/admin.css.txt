@@ -172,7 +172,7 @@ textarea{resize:vertical;min-height:80px}
 .web-preview .preview-photo img{width:100%;height:100%;object-fit:contain;padding:6px}
 .web-preview .preview-name{font-weight:800;font-size:15px}
 .web-preview .preview-specs{font-size:12px;color:var(--muted)}
-.web-preview .preview-note{font-size:12.5px;color:var(--amber);margin-top:4px}
+.web-preview .preview-note{font-size:12px;color:var(--muted);margin-top:2px}
 .web-preview .preview-price{font-weight:850;font-size:18px;color:var(--green);margin-top:4px}
 .web-preview .preview-tag{position:absolute;top:10px;right:10px}
 .web-preview .preview-hidden{grid-column:1/-1;font-size:12.5px;font-weight:650;color:var(--gray);text-align:center}

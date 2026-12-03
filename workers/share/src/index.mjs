@@ -144,6 +144,25 @@ function findBySlug(products,paths,name){
   return best;
 }
 
+// Wide 1200x630 preview images (photo, model and Lunivo brand), one per catalog
+// photo, made ahead of time and kept in KV. Without one, the photo is used.
+const cardName=path=>path.split('/').pop().replace(/\.[a-z]+$/,'');
+let cardIndex=null,cardIndexAt=0;
+async function previewCards(env){
+  if(cardIndex&&Date.now()-cardIndexAt<10*60*1000)return cardIndex;
+  try{cardIndex=new Set((await env.BACKUP.get('og:index','json'))||[]);cardIndexAt=Date.now();}catch{cardIndex=cardIndex||new Set();}
+  return cardIndex;
+}
+async function previewImage(request,env,ctx,name){
+  const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg',request.url).href);
+  const hit=await cache.match(key);if(hit)return hit;
+  const bytes=await env.BACKUP.get('og:'+name,'arrayBuffer');
+  if(!bytes)return new Response('No encontrado',{status:404});
+  const response=new Response(bytes,{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}});
+  ctx.waitUntil(cache.put(key,response.clone()));
+  return response;
+}
+
 async function sharePage(env,match){
   const products=(await catalog(env))?.filter(item=>item.available!==false);
   if(!products)return null;
@@ -156,7 +175,8 @@ async function sharePage(env,match){
   const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Consulta disponibilidad y condiciones de compra.';
   const picture=images[p.model+'|'+p.color];
   const exact=picture&&/^assets\/products\/[a-z0-9-]+\.(?:png|jpg|webp)$/.test(picture.path);
-  const image=p.customImages?.[0]?.url||origin+'/'+(exact?picture.path:'assets/logo.png');
+  const own=!!p.customImages?.length,card=!own&&(exact?(await previewCards(env)).has(cardName(picture.path)):true);
+  const image=own?p.customImages[0].url:origin+'/'+(card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg':picture.path);
   const target='/?'+new URLSearchParams({equipo:p.id,version:sig});
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -164,7 +184,7 @@ async function sharePage(env,match){
 <meta property="og:type" content="product"><meta property="og:site_name" content="Lunivo"><meta property="og:locale" content="es_SV"><meta property="og:url" content="${escape(url)}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${escape(image)}"><meta property="og:image:secure_url" content="${escape(image)}"><meta property="og:image:alt" content="${escape(exact?p.model+' '+p.color+' · imagen de referencia':'Lunivo · foto de este color pendiente')}">
-${exact?`<meta property="og:image:width" content="${Number(picture.width)}"><meta property="og:image:height" content="${Number(picture.height)}">`:''}
+${card?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':exact&&!p.customImages?.length?`<meta property="og:image:width" content="${Number(picture.width)}"><meta property="og:image:height" content="${Number(picture.height)}">`:''}
 <meta property="product:price:amount" content="${(p.priceCents/100).toFixed(2)}"><meta property="product:price:currency" content="USD">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}">
 <script>location.replace(${JSON.stringify(target)});</script></head>
@@ -301,6 +321,7 @@ export default {
     if(request.method==='GET'||request.method==='HEAD'){
       if(adminFiles[url.pathname])return adminFile(request,url.pathname);
       if(url.pathname==='/listing.json')return listingFile(request,env,ctx);
+      const og=url.pathname.match(/^\/og\/([a-z0-9-]{1,120})\.jpg$/);if(og)return previewImage(request,env,ctx,og[1]);
       if(url.pathname==='/styles.css')return stylesheet(request,env);
       const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/),named=!share&&url.pathname.match(/^\/equipo\/([a-z0-9][a-z0-9.-]{2,160})\/?$/);
       if(named){

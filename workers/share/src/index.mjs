@@ -148,7 +148,7 @@ function findBySlug(products,paths,name){
 // photo, made ahead of time and kept in KV. Without one, the photo is used.
 const cardName=path=>path.split('/').pop().replace(/\.[a-z]+$/,'');
 // Raise when the images are made again, so Meta and caches fetch the new ones.
-const cardVersion=2;
+const cardVersion=3;
 let cardIndex=null,cardIndexAt=0;
 async function previewCards(env){
   if(cardIndex&&Date.now()-cardIndexAt<10*60*1000)return cardIndex;

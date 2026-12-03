@@ -147,6 +147,8 @@ function findBySlug(products,paths,name){
 // Wide 1200x630 preview images (photo, model and Lunivo brand), one per catalog
 // photo, made ahead of time and kept in KV. Without one, the photo is used.
 const cardName=path=>path.split('/').pop().replace(/\.[a-z]+$/,'');
+// Raise when the images are made again, so Meta and caches fetch the new ones.
+const cardVersion=2;
 let cardIndex=null,cardIndexAt=0;
 async function previewCards(env){
   if(cardIndex&&Date.now()-cardIndexAt<10*60*1000)return cardIndex;
@@ -154,7 +156,7 @@ async function previewCards(env){
   return cardIndex;
 }
 async function previewImage(request,env,ctx,name){
-  const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg',request.url).href);
+  const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg?v='+cardVersion,request.url).href);
   const hit=await cache.match(key);if(hit)return hit;
   const bytes=await env.BACKUP.get('og:'+name,'arrayBuffer');
   if(!bytes)return new Response('No encontrado',{status:404});
@@ -172,11 +174,11 @@ async function sharePage(env,match){
   const images=(await json(env,'saved','/product-images.json'))?.products||{};
   const route=paths.get(p.id),url=origin+route,sig=await signature(p);
   const title=`${p.model} ${p.capacity} · ${money(p.priceCents)} · LUNIVO`;
-  const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Consulta disponibilidad y condiciones de compra.';
+  const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Catálogo actualizado en tiempo real.';
   const picture=images[p.model+'|'+p.color];
   const exact=picture&&/^assets\/products\/[a-z0-9-]+\.(?:png|jpg|webp)$/.test(picture.path);
   const own=!!p.customImages?.length,card=!own&&(exact?(await previewCards(env)).has(cardName(picture.path)):true);
-  const image=own?p.customImages[0].url:origin+'/'+(card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg':picture.path);
+  const image=own?p.customImages[0].url:origin+'/'+(card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg?v='+cardVersion:picture.path);
   const target='/?'+new URLSearchParams({equipo:p.id,version:sig});
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

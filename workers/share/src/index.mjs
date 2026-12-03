@@ -216,17 +216,20 @@ const listingStyles=`
 :root[data-theme="dark"] .card.is-reserved .availability{background:#3a2c0b;color:#fcd34d}
 @media(max-width:720px){.card .listing-note{font-size:10px}}
 `;
+// Ask the static site for the whole file: a "not modified" answer would let the
+// browser keep its old copy, which lacks the changes added here.
+function fullRequest(request){const headers=new Headers(request.headers);headers.delete('if-none-match');headers.delete('if-modified-since');return new Request(request.url,{method:request.method,headers});}
 async function stylesheet(request,env){
-  const response=await env.ASSETS.fetch(request);
+  const response=await env.ASSETS.fetch(fullRequest(request));
   if(!response.ok||request.method!=='GET')return response;
-  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.set('cache-control','public, max-age=0, must-revalidate');
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.delete('last-modified');headers.set('cache-control','no-cache');
   return new Response((await response.text())+listingStyles,{status:response.status,headers});
 }
 async function catalogScript(request,env){
-  const response=await env.ASSETS.fetch(request);
+  const response=await env.ASSETS.fetch(fullRequest(request));
   if(!response.ok||request.method!=='GET')return response;
   const patched=patchCatalog(await response.text());
-  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.set('cache-control','public, max-age=0, must-revalidate');
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.delete('last-modified');headers.set('cache-control','no-cache');
   return new Response(patched,{status:response.status,headers});
 }
 

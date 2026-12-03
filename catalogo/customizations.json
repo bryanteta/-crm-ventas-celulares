@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 29,
-  "updatedAt": "2026-12-01T13:51:01.788Z",
+  "revision": 36,
+  "updatedAt": "2026-12-03T12:44:26.891Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -32,11 +32,11 @@
       "images": []
     },
     "3e763f521b8d437689f7586d10f9c4ac": {
-      "priceCents": 30000,
+      "priceCents": 29900,
       "images": []
     },
     "245a12b0fd8209be09e4c92dfc30e991": {
-      "priceCents": 30000,
+      "priceCents": 29900,
       "images": []
     },
     "7c923773e233bb42d4153aab908d7610": {
@@ -105,6 +105,26 @@
     },
     "57ed589ff095e51d14ff2e9200fa6a5f": {
       "priceCents": 47000,
+      "images": []
+    },
+    "71d937669ef469a3e367b015922f16ef": {
+      "priceCents": 125000,
+      "images": []
+    },
+    "8a7c2f4aa119a7dd58d216daed33fd08": {
+      "priceCents": 125000,
+      "images": []
+    },
+    "4d544c905de96c68196617fe8b681c3e": {
+      "priceCents": 125000,
+      "images": []
+    },
+    "12ea5f3d35362d7be3a365fedcc5a799": {
+      "priceCents": 125000,
+      "images": []
+    },
+    "6987afd474e064818af1188acd476f45": {
+      "priceCents": 125000,
       "images": []
     }
   }

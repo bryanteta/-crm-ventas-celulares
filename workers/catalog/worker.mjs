@@ -1,4 +1,4 @@
-import {collectCatalog,INTERVAL} from './service.mjs';
+import {collectSources,sourceFromSnapshot,INTERVAL} from './service.mjs';
 import {adminRequest,getCustomizations} from './admin.mjs';
 const headers={'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, HEAD, OPTIONS','X-Content-Type-Options':'nosniff'};
 const unavailable=()=>new Response(JSON.stringify({error:'Catálogo temporalmente no disponible'}),{status:503,headers:{...headers,'Cache-Control':'no-store'}});
@@ -19,9 +19,14 @@ export class CatalogStore{
     this.attempt=Date.now();this.write('attempt',String(this.attempt));
     this.inflight=(async()=>{
       try{
-        const skipped=[],output=await collectCatalog(this.env.SPLIT_INVENTORY_TOKEN,{previous:this.latest?JSON.parse(this.latest):null,skipped}),body=JSON.stringify(output);
+        const previous=this.latest?JSON.parse(this.latest):null,saved={};
+        for(const name of ['samuel','split']){const kept=this.read('source:'+name);saved[name]=kept?JSON.parse(kept):sourceFromSnapshot(name,previous);}
+        const skipped=[],{output,parts,fresh,failed}=await collectSources(this.env.SPLIT_INVENTORY_TOKEN,{previous,skipped,saved}),body=JSON.stringify(output);
         if(new TextEncoder().encode(body).byteLength>1024*1024)throw Error('Public snapshot too large');
         this.write('public',body);this.latest=body;
+        for(const name of fresh)this.write('source:'+name,JSON.stringify(parts[name]));
+        this.write('sources',JSON.stringify({fresh,failed,checkedAt:output.updatedAt}));
+        if(failed.length)console.warn('Catalog updated without: '+failed.join(', '));
         // Only model names: never prices or raw provider responses.
         this.write('skipped',JSON.stringify(skipped.slice(0,50)));
         if(skipped.length)console.warn(`Catalog refresh skipped ${skipped.length} unrecognized model(s): ${[...new Set(skipped.map(s=>s.model))].slice(0,10).join(', ')}`);
@@ -36,7 +41,7 @@ export class CatalogStore{
     if(path.startsWith('/admin/'))return adminRequest(request,this);
     if(path==='/customizations.json'&&['GET','HEAD'].includes(request.method))return new Response(request.method==='HEAD'?null:JSON.stringify(getCustomizations(this)),{headers:{...headers,'Cache-Control':'public, max-age=30'}});
     if(path==='/refresh'&&request.method==='POST')return new Response(null,{status:await this.refresh(true)?204:503});
-    if(path==='/health')return Response.json({ready:Boolean(this.latest),configured:Boolean(this.env.SPLIT_INVENTORY_TOKEN?.trim()),updatedAt:this.latest?JSON.parse(this.latest).updatedAt:null,attemptedAt:this.attempt?new Date(this.attempt).toISOString():null,skippedModels:JSON.parse(this.read('skipped')||'[]')},{headers:{...headers,'Cache-Control':'no-store'}});
+    if(path==='/health')return Response.json({ready:Boolean(this.latest),configured:Boolean(this.env.SPLIT_INVENTORY_TOKEN?.trim()),updatedAt:this.latest?JSON.parse(this.latest).updatedAt:null,attemptedAt:this.attempt?new Date(this.attempt).toISOString():null,sources:this.latest?JSON.parse(this.latest).sourceCheckedAt||null:null,lastRefresh:JSON.parse(this.read('sources')||'null'),skippedModels:JSON.parse(this.read('skipped')||'[]')},{headers:{...headers,'Cache-Control':'no-store'}});
     if(path!=='/inventory.json'||!['GET','HEAD'].includes(request.method))return new Response(null,{status:404});
     if(!this.latest)await this.refresh();
     else if(Date.now()-Date.parse(JSON.parse(this.latest).updatedAt)>=INTERVAL&&Date.now()-this.attempt>=INTERVAL)this.ctx.waitUntil(this.refresh());

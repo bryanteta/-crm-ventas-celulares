@@ -24,9 +24,9 @@ async function readProvider(url,headers,fetcher,google=false){
 }
 // Each provider is read on its own: when one fails, the other still updates
 // the catalog. The failed provider keeps its last public products (retail
-// prices only, never provider responses) for up to a day, and its time is
-// published in sourceCheckedAt so the web can show "Consultar stock" for them.
-export const MAX_SOURCE_AGE=24*60*60*1000;
+// prices only, never provider responses) until it answers again, and its
+// time is published in sourceCheckedAt so the web shows "Consultar stock" for
+// them. Devices are never removed only because a provider is down.
 const PROVIDERS=['samuel','split'],INITIALS={samuel:['T'],split:['S','J']},EMPTY={rows:[],total:0};
 async function readSource(name,token,fetcher){
   if(name==='samuel')return feeds.samuelApi(await readProvider(SAMUEL,{Accept:'application/json'},fetcher,true));
@@ -53,7 +53,7 @@ export async function collectSources(token,{fetcher=fetch,now=Date.now,previous=
     }
     failed.push(name);
     const old=saved[name];
-    if(old&&Array.isArray(old.products)&&checked-Date.parse(old.checkedAt)<=MAX_SOURCE_AGE)parts[name]=old;
+    if(old&&Array.isArray(old.products)&&Number.isFinite(Date.parse(old.checkedAt)))parts[name]=old;
   });
   if(!fresh.length)throw Error('Providers unavailable');
   const products=new Map(),sourceCheckedAt={};

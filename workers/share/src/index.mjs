@@ -156,6 +156,44 @@ async function previewCards(env){
   try{cardIndex=new Set((await env.BACKUP.get('og:index','json'))||[]);cardIndexAt=Date.now();}catch{cardIndex=cardIndex||new Set();}
   return cardIndex;
 }
+// Product photos added after the last publish of the static site live in KV:
+// each file under img:<file> and their entries in img:manifest. They are merged
+// into product-images.json (the published entries win) and served from
+// /assets/products/ until the static site carries them itself.
+const imageTypes={jpg:'image/jpeg',png:'image/png',webp:'image/webp'};
+let addedMemo=null;
+async function addedImages(env){
+  if(addedMemo&&Date.now()-addedMemo.at<60000)return addedMemo.products;
+  let products={};
+  try{const data=JSON.parse(await env.BACKUP.get('img:manifest',{cacheTtl:60})||'null');if(data&&typeof data.products==='object')products=data.products;}catch{}
+  addedMemo={at:Date.now(),products,files:new Set(Object.values(products).flatMap(item=>[item.path,...(item.gallery||[]).map(g=>g.path)]))};
+  return products;
+}
+function mergeImages(data,added){
+  if(!data||typeof data.products!=='object')return data;
+  for(const [key,item] of Object.entries(added)){if(!data.products[key])data.products[key]=item;if(data.unavailable)delete data.unavailable[key];}
+  return data;
+}
+async function imageManifest(request,env){
+  const response=await env.ASSETS.fetch(fullRequest(request));
+  if(!response.ok||request.method!=='GET')return response;
+  const added=await addedImages(env);
+  if(!Object.keys(added).length)return response;
+  const data=mergeImages(await response.json(),added);
+  return new Response(JSON.stringify(data),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'}});
+}
+async function productPhoto(request,env,ctx,name,extension){
+  const cache=caches.default,key=new Request(new URL('/assets/products/'+name,request.url).href);
+  await addedImages(env);
+  if(!addedMemo.files.has('assets/products/'+name))return env.ASSETS.fetch(request);
+  const hit=await cache.match(key);if(hit)return hit;
+  const bytes=await env.BACKUP.get('img:'+name,{type:'arrayBuffer',cacheTtl:300});
+  if(!bytes)return env.ASSETS.fetch(request);
+  const response=new Response(bytes,{headers:{'content-type':imageTypes[extension],'cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}});
+  ctx.waitUntil(cache.put(key,response.clone()));
+  return response;
+}
+
 async function previewImage(request,env,ctx,name){
   const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg?v='+cardVersion,request.url).href);
   const hit=await cache.match(key);if(hit)return hit;
@@ -172,7 +210,7 @@ async function sharePage(env,match){
   const paths=sharePaths(products);
   const p=match.id?products.find(item=>item.id===match.id):findBySlug(products,paths,match.slug);
   if(!p)return null;
-  const images=(await json(env,'saved','/product-images.json'))?.products||{};
+  const images=mergeImages(await json(env,'saved','/product-images.json'),await addedImages(env))?.products||{};
   const route=paths.get(p.id),url=origin+route,sig=await signature(p);
   const title=`${p.model} ${p.capacity} · ${money(p.priceCents)} · LUNIVO`;
   const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Catálogo actualizado en tiempo real.';
@@ -229,6 +267,8 @@ function patchCatalog(code){
   if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
   // Readable link from the manifest; the old numbered link stays as fallback.
   if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");
+  // Swatch for colors added after the last publish of the static site.
+  if(!result.includes("'Verde menta':"))result=result.replace("Verde:'#799582',",()=>"Verde:'#799582','Verde menta':'#a8d5ba',");
   return result;
 }
 const listingStyles=`
@@ -326,6 +366,8 @@ export default {
       if(url.pathname==='/listing.json')return listingFile(request,env,ctx);
       const og=url.pathname.match(/^\/og\/([a-z0-9-]{1,120})\.jpg$/);if(og)return previewImage(request,env,ctx,og[1]);
       if(url.pathname==='/styles.css')return stylesheet(request,env);
+      if(url.pathname==='/product-images.json')return imageManifest(request,env);
+      const photo=url.pathname.match(/^\/assets\/products\/([a-z0-9-]{1,160}\.(jpg|png|webp))$/);if(photo)return productPhoto(request,env,ctx,photo[1],photo[2]);
       const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/),named=!share&&url.pathname.match(/^\/equipo\/([a-z0-9][a-z0-9.-]{2,160})\/?$/);
       if(named){
         const html=await sharePage(env,{slug:named[1].replace(/\/$/,'')}).catch(()=>null);

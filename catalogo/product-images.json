@@ -10903,6 +10903,18 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-pro-silver.png"
       ]
     },
+    "iPhone 17|Negro": {
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_black__epmfmcpap0sy_large_2x.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "credit": "Apple",
+      "officialColor": "black",
+      "model": "iPhone 17",
+      "color": "Negro",
+      "path": "assets/products/iphone-17-negro.jpg",
+      "sha256": "26cffaf99dc114a4c4cc2adbfc92966970bb30230cc3e60326275d8fecf1738a",
+      "width": 612,
+      "height": 760
+    },
     "iPhone 18 Pro Max|Borgoña": {
       "model": "iPhone 18 Pro Max",
       "color": "Borgoña",
@@ -11664,6 +11676,16 @@
     "iPhone 17 Air|Plata": {
       "model": "iPhone 17 Air",
       "color": "Plata",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 12|Verde menta": {
+      "model": "iPhone 12",
+      "color": "Verde menta",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 17|Lila": {
+      "model": "iPhone 17",
+      "color": "Lila",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }

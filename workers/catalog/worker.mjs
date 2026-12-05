@@ -20,7 +20,7 @@ export class CatalogStore{
     this.inflight=(async()=>{
       try{
         const previous=this.latest?JSON.parse(this.latest):null,saved={};
-        for(const name of ['samuel','split']){const kept=this.read('source:'+name);saved[name]=kept?JSON.parse(kept):sourceFromSnapshot(name,previous);}
+        for(const name of ['samuel','split']){const kept=this.read('source:'+name);saved[name]=kept?JSON.parse(kept):sourceFromSnapshot(name,previous);if(!kept&&saved[name])this.write('source:'+name,JSON.stringify(saved[name]));}
         const skipped=[],{output,parts,fresh,failed}=await collectSources(this.env.SPLIT_INVENTORY_TOKEN,{previous,skipped,saved}),body=JSON.stringify(output);
         if(new TextEncoder().encode(body).byteLength>1024*1024)throw Error('Public snapshot too large');
         this.write('public',body);this.latest=body;

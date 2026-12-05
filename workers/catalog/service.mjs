@@ -37,10 +37,15 @@ const order=(a,b)=>'TSJ'.indexOf(a)-'TSJ'.indexOf(b);
 // Public products of one provider, taken from an older combined snapshot. Used
 // once, when no separate copy was saved yet; shared variants keep only the
 // part the other provider confirms.
+// Last time each provider answered before separate copies were saved: Split
+// stopped answering on 2026-12-04, and the first separated run published a
+// later time for it. Only used while no separate copy exists.
+const LAST_KNOWN={split:'2026-12-04T20:36:05.531Z'};
 export function sourceFromSnapshot(name,snapshot){
   if(snapshot?.schemaVersion!==1||!Array.isArray(snapshot.products)||!Number.isFinite(Date.parse(snapshot.updatedAt)))return null;
-  const mine=INITIALS[name];
-  return {checkedAt:snapshot.updatedAt,products:snapshot.products.filter(p=>Array.isArray(p.sourceInitials)&&p.sourceInitials.length&&p.sourceInitials.every(i=>mine.includes(i))).map(({addedAt,...p})=>p)};
+  const mine=INITIALS[name],times=[snapshot.updatedAt,snapshot.sourceCheckedAt?.[mine[0]],LAST_KNOWN[name]].filter(t=>Number.isFinite(Date.parse(t)));
+  const checkedAt=times.reduce((a,b)=>Date.parse(a)<=Date.parse(b)?a:b);
+  return {checkedAt,products:snapshot.products.filter(p=>Array.isArray(p.sourceInitials)&&p.sourceInitials.length&&p.sourceInitials.every(i=>mine.includes(i))).map(({addedAt,...p})=>p)};
 }
 export async function collectSources(token,{fetcher=fetch,now=Date.now,previous=null,skipped=[],saved={}}={}){
   const results=await Promise.allSettled(PROVIDERS.map(name=>readSource(name,token,fetcher)));

@@ -4,7 +4,7 @@ const chooseBank=async(page,id)=>{if(!await page.locator('#bank-dropdown').evalu
 const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
 const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).format(n/100);
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
  try{
   const page=await browser.newPage({viewport:{width:1140,height:1000}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -64,7 +64,7 @@ const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).
     await page.setViewportSize({width,height:915});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow '+theme+width);
     assert(await page.locator('#details').evaluate(el=>el.scrollWidth<=el.clientWidth),'dialog overflow '+theme+width);
-    if(width===412)await page.screenshot({path:'/workspace/artifacts/lunivo-tasa-cero-'+theme+'.png'});
+    if(width===412)await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-tasa-cero-'+theme+'.png')});
    }
   }
   await chooseBank(page,'bac');assert.equal(await page.locator('[name=installment-term][value="36"]').count(),0);assert.equal(await page.locator('[name=installment-term]:checked').count(),0);
@@ -77,8 +77,8 @@ const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).
   assert.equal(await page.locator('#payment-bank').inputValue(),'');
   await page.locator('#close').click();
   await page.setViewportSize({width:1140,height:1000});await page.evaluate(()=>scrollTo(0,0));
-  await page.screenshot({path:'/workspace/artifacts/lunivo-promocional-web.png'});
-  await page.locator('#products').scrollIntoViewIfNeeded();await page.screenshot({path:'/workspace/artifacts/lunivo-precios-promocionales.png'});
+  await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-promocional-web.png')});
+  await page.locator('#products').scrollIntoViewIfNeeded();await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-precios-promocionales.png')});
   const rounding=await browser.newPage();
   await rounding.route('**/inventory.json',r=>r.fulfill({json:{...source,products:[{...source.products[0],priceCents:10005}]}}));
   await require('./catalog-test-fixtures.cjs').withoutCustomizations(rounding);await rounding.goto(base);await rounding.locator('.card').waitFor();

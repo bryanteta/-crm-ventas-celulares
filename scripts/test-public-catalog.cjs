@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
  const data=JSON.parse(fs.readFileSync('catalogo/inventory.json','utf8'));
  const page=await browser.newPage({viewport:{width:1280,height:900}});
@@ -63,8 +63,8 @@ const fs=require('node:fs');
  await page.locator('#sort').selectOption('low');
  const prices=await page.locator('.card .price').allTextContents();const nums=prices.map(s=>Number(s.replace(/[^\d.]/g,'')));assert.deepEqual(nums,[...nums].sort((a,b)=>a-b));
  await page.locator('#sort').selectOption('model');
- fs.mkdirSync('/workspace/artifacts',{recursive:true});
- await page.screenshot({path:'/workspace/artifacts/lunivo-catalogo-escritorio.png'});
+ 
+ await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-catalogo-escritorio.png')});
  for(const width of [320,412,840]){
   await page.setViewportSize({width,height:915});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow ${width}`);
@@ -72,21 +72,21 @@ const fs=require('node:fs');
   const layout=await page.locator('.hero-primary').evaluate(el=>{const a=el.getBoundingClientRect(),h=document.querySelector('.hero').getBoundingClientRect();return a.left>=h.left&&a.right<=h.right;});assert(layout,`Hero action clipped at ${width}`);
   await page.locator('.view').first().click();
   assert(await page.evaluate(()=>{const r=document.querySelector('#details').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}));
-  if(width===412)await page.screenshot({path:'/workspace/artifacts/lunivo-catalogo-detalle.png'});
+  if(width===412)await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-catalogo-detalle.png')});
   await page.locator('#close').click();
-  if(width===412)await page.screenshot({path:'/workspace/artifacts/lunivo-catalogo-movil.png'});
+  if(width===412)await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-catalogo-movil.png')});
  }
  assert.deepEqual(errors,[]);
  assert(requests.every(url=>url.startsWith(base)),`Unexpected network request: ${requests.filter(url=>!url.startsWith(base))}`);
  const lilac=await browser.newPage({viewport:{width:412,height:915}});
  await lilac.goto(base);await lilac.locator('.card').first().waitFor();await lilac.locator('#search').fill('iPhone 14 Plus');
  const lilacItem=data.products.find(p=>p.model==='iPhone 14 Plus'&&p.color==='Lila');
- if(lilacItem){await lilac.locator(`#products [data-variant-id="${lilacItem.id}"]`).click();const card=lilac.locator(`[data-product-id="${lilacItem.id}"]`);assert((await card.locator('.summary').textContent()).includes('Lila'));assert((await card.locator('.variant-specs').textContent()).includes(lilacItem.battery));assert((await card.locator('img').getAttribute('src')).includes('lila'));await lilac.locator('#inventario').scrollIntoViewIfNeeded();await card.locator('img').evaluate(i=>i.decode());await lilac.screenshot({path:'/workspace/artifacts/lunivo-14-plus-lila-corregido.png'});}
+ if(lilacItem){await lilac.locator(`#products [data-variant-id="${lilacItem.id}"]`).click();const card=lilac.locator(`[data-product-id="${lilacItem.id}"]`);assert((await card.locator('.summary').textContent()).includes('Lila'));assert((await card.locator('.variant-specs').textContent()).includes(lilacItem.battery));assert((await card.locator('img').getAttribute('src')).includes('lila'));await lilac.locator('#inventario').scrollIntoViewIfNeeded();await card.locator('img').evaluate(i=>i.decode());await lilac.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-14-plus-lila-corregido.png')});}
  const flips=await browser.newPage({viewport:{width:412,height:915}});
  await flips.goto(base);await flips.locator('.card').first().waitFor();await flips.locator('#search').fill('Flip 4');
  const flipItems=data.products.filter(p=>p.model==='Samsung Z Flip 4');
  for(const item of flipItems){await flips.locator(`#products [data-variant-id="${item.id}"]`).click();const card=flips.locator(`[data-product-id="${item.id}"]`);assert((await card.locator('.summary').textContent()).includes(item.color));await card.locator('img').evaluate(i=>i.decode());assert.equal(await card.locator('img').getAttribute('src'),imageMap.products[item.model+'|'+item.color].path);assert.equal(await card.locator('.image-placeholder').isVisible(),false);}
- if(flipItems.length){await flips.locator('#inventario').scrollIntoViewIfNeeded();await flips.screenshot({path:'/workspace/artifacts/lunivo-flip4-blanco-amarillo.png'});}
+ if(flipItems.length){await flips.locator('#inventario').scrollIntoViewIfNeeded();await flips.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-flip4-blanco-amarillo.png')});}
  const bad=await browser.newPage();
  await bad.route('**/inventory.json',r=>r.fulfill({status:500,body:'error'}));
  await bad.goto(base);await bad.locator('#error').waitFor();

@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
- const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
  try{
   const chooseBank=async(page,id)=>{if(!await page.locator('#bank-dropdown').evaluate(e=>e.open))await page.locator('#bank-current').click();await page.locator('#bank-choices [data-bank-id="'+id+'"]').click();};
 const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/',source=JSON.parse(fs.readFileSync('catalogo/inventory.json'));
@@ -31,7 +31,7 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/',sourc
   await p.locator('#close').click();await p.locator('#search').fill('Azul');a.equal(await p.locator('.card').count(),1);a.equal(await p.locator('#products .color-swatch').count(),1);a.match(await p.locator('.summary').textContent(),/Azul/);a.match(await p.locator('#count').textContent(),/1 equipo/);await p.locator('#search').fill('');
   for(const theme of ['light','dark'])for(const width of [320,412,1280]){
    await p.evaluate(t=>document.documentElement.dataset.theme=t,theme);await p.setViewportSize({width,height:915});a(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await p.locator('#inventario').scrollIntoViewIfNeeded();if(width===412)await p.screenshot({path:'/workspace/artifacts/lunivo-colores-'+theme+'.png'});
+   await p.locator('#inventario').scrollIntoViewIfNeeded();if(width===412)await p.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-colores-'+theme+'.png')});
   }
   a.deepEqual(errors,[]);console.log('PASS color grouping: all variants and stock preserved, differing specifications separate, exact photo/color availability, keyboard selection, detail/payment/WhatsApp consistency, color search, light/dark and three widths.');
  }finally{await b.close();}

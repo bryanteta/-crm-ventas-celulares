@@ -33,5 +33,8 @@ npm run test:ui-all -- upgrade-apk-ui
 | `tests/upgrade-ui.cjs` | Necesita los assets de los APK 1.1.1 y 1.2.1. No están publicados en `lunivo-updates` ni en el historial del repositorio. `upgrade-apk-ui` cubre la actualización desde todos los APK publicados | issue #13 |
 | `tests/feeds-live-snapshot.cjs` | Necesita la copia privada `android/provider-bootstrap.json`, y `scripts/fetch-provider-snapshot.py` todavía lee la API de Split retirada | issue #12, `docs/split-android-migration.md` |
 | `InventoryInstrumentedTest#packagedWebviewBridgeLoadsBothActualSupplierSnapshots` | Necesita la misma copia privada dentro del APK. Se excluye en el job `instrumented` | issue #12 |
+| `FinalAppTest#a_upgradePreservesEveryFixtureField` y `#d_saveNoticeExpiresAndDataPersistsOnReopening` | Leen registros que deja en el teléfono un APK anterior. Instalarlo exige la firma del propietario, que no está en CI. Se excluyen del job `instrumented`; el job `upgrade` cubre la conservación de datos | issue #14 |
+
+Antes de las pruebas, el job `instrumented` concede al emulador los permisos que ya tiene un teléfono en uso: notificaciones (`POST_NOTIFICATIONS`) y alarmas exactas (`SCHEDULE_EXACT_ALARM`).
 
 Cuando el script lea `/revendedores` con el secreto `SPLIT_RESELLER_KEY`, se añadirá al gate un job `private-snapshot`. Ejecutará `python3 scripts/fetch-provider-snapshot.py`, después `npm run test:ui-all -- feeds-live-snapshot`, y quitará la exclusión de la prueba instrumentada.

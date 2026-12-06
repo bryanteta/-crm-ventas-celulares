@@ -10,7 +10,7 @@ La versión se define solo en [`package.json`](package.json). `npm run version:s
 - **Follows:** clientes, agenda, usuarios que registran cada seguimiento, avisos nativos y sincronización opcional con Firebase.
 - **Inventario:** una sola entrada para Samuel y Split (Saúl y Javier). Elige proveedor, busca un equipo y consulta precio por unidad, quién lo tiene y cuántos hay disponibles. Los filtros rápidos Todos, iPhone y Samsung funcionan en Global y por proveedor o dueño; modelo exacto y orden quedan en Más opciones. Las tarjetas abren detalles y permiten preparar la venta.
 - **Mis equipos:** acceso visible en Inicio de Ventas e Inventario para consultar o agregar equipos. La categoría Lunivo corresponde al inventario propio y no entra en la comparación de proveedores. Se conservan los registros manuales anteriores de Samuel, Saúl y Javier. Mantiene alta, reposición, organización, descuento al vender y devolución al anular, sin reasignar registros existentes.
-- **Inventarios conectados:** Samuel se lee desde su hoja pública de Google; Split desde su API de revendedores, separando Saúl y Javier. El APK privado incluye una copia verificada para mostrar equipos desde la primera apertura. Actualizar consulta las fuentes; conserva la última lista válida si no hay conexión o falla el guardado. Para actualizar Split, la clave se guarda una vez por cuenta/teléfono en Ajustes, cifrada mediante Android Keystore. Nunca se incluye en Git ni en el APK.
+- **Inventarios conectados:** Samuel se lee desde su hoja pública de Google. En la app, la actualización de Split está en pausa desde que Split retiró su API de revendedores: se conserva la última lista guardada con un aviso visible (ver Consultar stock, más abajo). El APK privado incluye una copia verificada para mostrar equipos desde la primera apertura. Actualizar consulta las fuentes; conserva la última lista válida si no hay conexión o falla el guardado. Para actualizar Split, la clave se guarda una vez por cuenta/teléfono en Ajustes, cifrada mediante Android Keystore. Nunca se incluye en Git ni en el APK.
 - **Tarjetas compactas:** modelo, detalles y dueño visibles; costo/precio y disponibilidad a la derecha. Toca el equipo para vender, agregar unidades u organizar. Los filtros de marca/orden se despliegan cuando los necesitas.
 - **Ventas:** desde Ver venta → Editar venta puedes corregir cliente, fecha, cantidad, precio, accesorios, pago, gastos y notas. El autor original y correlativo se conservan, y queda registrado quién editó. La diferencia de unidades de Mis equipos se aplica en la misma transacción. Modelo y costo del equipo propio se conservan; para cambiar de equipo se anula y se registra otra venta. Selección de equipo propio, oferta de proveedor o entrada manual; descuento de existencias junto con el guardado. Las ventas nuevas no descuentan comisiones. Los importes históricos se conservan.
 - **Accesorios:** cargador completo, protector con tipo, case, caja genérica y varios accesorios adicionales, cada uno con su precio. Precio cero significa entrega sin costo. El comprobante incluye el detalle.
@@ -71,13 +71,20 @@ La revisión de la entrega vigente es [docs/release-audit-1.7.34.md](docs/releas
 
 ## Inventarios de proveedores
 
-El conector de Samuel verifica el formato real de la hoja, interpreta CSV y agrupa filas idénticas conservando sus cantidades y precios. Split usa `GET /api/v1/inventario` con `X-API-Key`; solo lee los equipos disponibles del API de revendedores. `SPLIT` se presenta como Saúl y `JAVIER` como Javier. No se escriben ventas ni reservas en sistemas de los proveedores.
+El conector de Samuel verifica el formato real de la hoja, interpreta CSV y agrupa filas idénticas conservando sus cantidades y precios. La app leía Split con `GET /api/v1/inventario` y `X-API-Key`; Split retiró esa API y la actualización de Split está en pausa en la app (ver la tabla siguiente). Solo se leen equipos disponibles. `SPLIT` se presenta como Saúl y `JAVIER` como Javier. No se escriben ventas ni reservas en sistemas de los proveedores.
 
 Las descargas se validan completas antes de sustituir el inventario de ese proveedor en una escritura local. Una lista vacía válida retira los equipos que ya no están disponibles; un error HTTP, contenido inesperado, conteos incompletos o falta de espacio conserva la lista anterior. Se muestran fecha de consulta, unidades y estado. Los detalles de fuentes y conexión se consultan en Ajustes. La actualización automática al consultar se limita a una vez cada diez minutos por proveedor; los filtros no descargan. El botón Actualizar permite solicitar otra consulta.
 
 El constructor puede generar una copia inicial privada con `python3 scripts/fetch-provider-snapshot.py`, usando `SPLIT_INVENTORY_TOKEN` configurado de forma segura en el entorno. Genera `android/provider-bootstrap.json`, ignorado por Git. Gradle lo empaqueta como datos de inventario; no contiene la clave ni datos de autenticación. Una compilación sin esa copia puede cargar los datos al actualizar y conserva cualquier descarga previa.
 
 Pruebas del conector: `npm test`, `node tests/feeds-ui.cjs` y las pruebas nativas Android. Las dos instrumentadas `InventoryInstrumentedTest` verifican Keystore real y la carga de ambas listas mediante el puente en un WebView Android. Requieren generar la copia inicial e instalar el APK de prueba.
+
+### Consultar stock: qué funciona en la web y qué en Android
+
+| Dónde | Samuel | Split (Saúl y Javier) |
+| --- | --- | --- |
+| Web pública (lunivosv.com) | Operativo. El Worker `lunivo-inventory` lee su hoja y publica `inventory.json`. | Operativo. El mismo Worker lee la página `/revendedores` de Split con el secreto `SPLIT_RESELLER_KEY`. Si un proveedor falla, la web conserva sus productos y muestra «Consultar stock» en lugar de unidades. |
+| App Android | Operativo. Actualizar y la consulta automática (cada 10 min) leen su hoja. | En pausa. La app muestra la última lista guardada y el aviso «Actualización de Split en pausa». Ver [android/README.md](android/README.md#inventario-y-ventas). |
 
 ## Activar ventas compartidas
 

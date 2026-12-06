@@ -2,6 +2,10 @@
 'use strict';
 const $=s=>document.querySelector(s),core=window.LunivoFeedCore,bridge=window.LunivoInventoryAndroid;
 let api=null,scope=null,bootstrapAttempted=false,keyKnown=false,configured=false,stateRequested=false,bootstrapBusy=false;
+// Split retiró la API de revendedores que lee Android (InventoryHttp) y ahora publica una página HTML con otra clave.
+// Mientras el lector nativo no se migre, la app no consulta Split y conserva la última lista guardada.
+// Las pruebas del flujo nativo lo reactivan con window.LunivoSplitFeedEnabled=true. Ver android/README.md.
+const splitPaused=window.LunivoSplitFeedEnabled!==true,SPLIT_PAUSED='Actualización de Split en pausa: Split cambió su sistema de revendedores. Se muestra la última lista guardada; consulta el stock vigente de Split en la web.';
 let errors={},working=new Set(),attempted=new Map(),keyWorking=false,keyVersion=0,keyProblem='';const pending=new Map(),TTL=10*60*1000;
 const account=()=>window.LunivoStore.account()||'local',active=()=>['#ventas','#ventas/proveedores','#ventas/inventario'].includes(location.hash.split('?')[0]);
 function native(type,fields={},slow='El proveedor tardó demasiado. Se conserva la lista guardada.'){
@@ -22,7 +26,7 @@ async function bootstrap(){
  }catch(e){if(current(expected)&&!api.read().providerFeeds?.samuel)errors.samuel=api.errorText(e);}finally{if(current(expected)){bootstrapBusy=false;render(api.read());}}
 }
 async function refresh(provider,manual=false){
- if(!bridge||working.has(provider)||!api.ready())return;if(provider==='split'&&!configured){if(manual)errors.split='Para actualizar Split, guarda su clave en Ajustes. La copia incluida sigue disponible.';paint(api.read());return;}
+ if(!bridge||working.has(provider)||!api.ready())return;if(provider==='split'&&splitPaused){if(manual)errors.split=SPLIT_PAUSED;paint(api.read());return;}if(provider==='split'&&!configured){if(manual)errors.split='Para actualizar Split, guarda su clave en Ajustes. La copia incluida sigue disponible.';paint(api.read());return;}
  const expected=scope;working.add(provider);attempted.set(provider,Date.now());delete errors[provider];paint(api.read());
  try{const response=await native('refresh',{provider});const parsed=provider==='samuel'?core.samuelApi(response.body):core.split(response.body);if(!current(expected))return;api.commit(data=>core.replace(data,provider,parsed,new Date().toISOString()));api.render();}
  catch(e){if(current(expected))errors[provider]=api.errorText(e);}
@@ -36,10 +40,10 @@ function paint(data){
  const target=$('#feed-status');target.replaceChildren();for(const p of['samuel','split']){const meta=data.providerFeeds?.[p],row=document.createElement('p');row.className='feed-source-status';const name=p==='split'?'Split':'Samuel';let text=name+': ';
   if(working.has(p))text+='actualizando…';else if(meta){const when=new Intl.DateTimeFormat('es-SV',{timeZone:'America/El_Salvador',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(meta.checkedAt));text+=phoneRows.filter(o=>o.feedProvider===p).reduce((n,o)=>n+o.quantity,0)+' equipos · '+(meta.origin==='included'?'Copia incluida':'Consultado')+' '+when;if(p==='split'){const rows=phoneRows.filter(o=>o.feedProvider==='split');text+=' · Saúl '+rows.filter(o=>o.ownerId==='saul').reduce((n,o)=>n+o.quantity,0)+' / Javier '+rows.filter(o=>o.ownerId==='javier').reduce((n,o)=>n+o.quantity,0);}}
   else text+=bootstrapBusy?'cargando inventario…':'sin inventario descargado.';
-  if(errors[p])text+=' · '+errors[p];else if(p==='split'&&bridge&&keyKnown&&!configured)text+=' · Clave en Ajustes para actualizar.';
-  row.textContent=text;if(p==='split'&&bridge&&keyKnown&&!configured){const link=document.createElement('a');link.href='#ajustes';link.textContent='Conectar Split';row.append(document.createTextNode(' '),link);}target.append(row);
+  if(errors[p])text+=' · '+errors[p];else if(p==='split'&&bridge&&splitPaused)text+=' · '+SPLIT_PAUSED;else if(p==='split'&&bridge&&keyKnown&&!configured)text+=' · Clave en Ajustes para actualizar.';
+  row.textContent=text;if(p==='split'&&bridge&&!splitPaused&&keyKnown&&!configured){const link=document.createElement('a');link.href='#ajustes';link.textContent='Conectar Split';row.append(document.createTextNode(' '),link);}target.append(row);
  }
- $('#feed-settings').hidden=!bridge;$('#feed-key-status').textContent=keyProblem||(keyWorking?'Actualizando la clave en este teléfono…':keyKnown?(configured?'Clave de Split guardada en este teléfono para tu cuenta.':'Guarda la clave de revendedor para actualizar Split. Samuel no necesita clave.'):'Comprobando conexión…');$('#split-feed-forget').disabled=keyWorking||!configured;$('#split-feed-save').disabled=keyWorking;$('#split-feed-key').disabled=keyWorking;
+ $('#feed-settings').hidden=!bridge;$('#feed-key-status').textContent=keyProblem||(splitPaused?SPLIT_PAUSED:keyWorking?'Actualizando la clave en este teléfono…':keyKnown?(configured?'Clave de Split guardada en este teléfono para tu cuenta.':'Guarda la clave de revendedor para actualizar Split. Samuel no necesita clave.'):'Comprobando conexión…');$('#split-feed-forget').disabled=keyWorking||!configured;$('#split-feed-save').disabled=keyWorking;$('#split-feed-key').disabled=keyWorking;
 }
 function render(data){if(!api)return;ensureScope();paint(data);if(!bridge||!api.ready())return;state();if(!active())return;if(!bootstrapAttempted){bootstrap();return;}if(bootstrapBusy)return;for(const provider of['samuel','split']){const meta=data.providerFeeds?.[provider];if(Date.now()-(attempted.get(provider)||0)>=TTL&&(!meta||Date.now()-Date.parse(meta.checkedAt)>TTL)&&(provider==='samuel'||keyKnown&&configured))refresh(provider);}}
 $('#provider-refresh').addEventListener('click',async()=>{if(!keyKnown)await state(true);refresh('samuel',true);refresh('split',true);});

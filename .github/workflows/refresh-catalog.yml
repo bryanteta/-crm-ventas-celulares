@@ -71,8 +71,10 @@ jobs:
           done
           echo '::error::No se pudo preparar un inventario válido tras tres intentos. Se conserva el catálogo publicado.'
           exit 1
+      # Same nine suites as before c8 was added to npm test; they need no npm packages,
+      # so the refresh runs without npm ci.
       - name: Probar integridad y privacidad
-        run: npm test
+        run: npm run test:refresh
       - name: Guardar catálogo para publicación automática
         env:
           GH_TOKEN: ${{ github.token }}

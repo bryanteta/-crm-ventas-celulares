@@ -9,6 +9,7 @@ concurrency:
   group: ci-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 jobs:
+  # Lint, formato, unitarias con cobertura, reglas y las 57 suites de interfaz en Linux.
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -27,7 +28,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/firebase/emulators
-          key: firebase-emulators-${{ hashFiles('package-lock.json') }}
+          key: firebase-emulators-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # pdfinfo/pdftotext for the receipt PDF suites.
+      - name: Instalar poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm ci
       - name: Lint (ESLint)
         run: npm run lint
@@ -41,10 +45,10 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           node -e 'process.stdout.write("CHROMIUM_PATH="+require("playwright").chromium.executablePath()+"\n")' >> "$GITHUB_ENV"
+      # Without LUNIVO_ARTIFACT_DIR: screenshots go to test-results/ through tests/artifacts.cjs.
       - name: Suites de interfaz e integración (emulador)
         env:
           LUNIVO_UI_STRICT: '1'
-          LUNIVO_ARTIFACT_DIR: ${{ github.workspace }}/test-results
         run: npx firebase emulators:exec --only firestore --project demo-lunivo "npm run test:ui-all"
       - name: Publicar cobertura
         if: always()
@@ -53,10 +57,77 @@ jobs:
           name: coverage
           path: coverage/
           if-no-files-found: warn
-      - name: Publicar capturas de las suites
-        if: failure()
+      - name: Publicar capturas y PDFs de las suites
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-linux
           path: test-results/
-          if-no-files-found: ignore
+          if-no-files-found: warn
+
+  # Las mismas 57 suites y las unitarias en Windows.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Same bytes as Linux: no CRLF conversion on checkout.
+      - name: Conservar saltos de línea LF
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar poppler (pdfinfo/pdftotext)
+        run: |
+          choco install poppler -y --no-progress
+          echo "C:/ProgramData/chocolatey/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - name: Pruebas unitarias y cobertura
+        run: npm test
+      - name: Instalar Chromium
+        run: |
+          npx playwright install chromium
+          node -e 'process.stdout.write("CHROMIUM_PATH="+require("playwright").chromium.executablePath()+"\n")' >> "$GITHUB_ENV"
+      - name: Suites de interfaz e integración (emulador)
+        env:
+          LUNIVO_UI_STRICT: '1'
+        run: npx firebase emulators:exec --only firestore --project demo-lunivo "npm run test:ui-all"
+      - name: Publicar capturas y PDFs de las suites
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-windows
+          path: test-results/
+          if-no-files-found: warn
+
+  # Pruebas unitarias Android (Robolectric), Android Lint y compilación del APK.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Pruebas unitarias, Android Lint y APK
+        working-directory: android
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
+      - name: Publicar informes de Android
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+          if-no-files-found: warn

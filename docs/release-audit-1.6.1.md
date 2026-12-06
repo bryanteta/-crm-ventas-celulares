@@ -1,5 +1,9 @@
 # Lunivo Suite 1.6.1 · garantías e impresión local
 
+> **Documento histórico.** Describe la entrega 1.6.1 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android `com.crmcelulares.app`, código 30. APK privado preparado localmente, sin publicación, despliegue de Firebase ni push al repositorio.
 
 ## Corrección y alcance

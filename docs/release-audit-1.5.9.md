@@ -1,5 +1,9 @@
 # Lunivo 1.5.9 · Revisión y preparación local
 
+> **Documento histórico.** Describe la entrega 1.5.9 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Entrega preparada para instalación directa de APK, versión **1.5.9**, código **28**. Se conserva el paquete `com.crmcelulares.app`, el origen del WebView, las claves de almacenamiento y la firma de actualización. No se publica la app, no se hace push ni se despliegan reglas de Firebase.
 
 ## Errores corregidos

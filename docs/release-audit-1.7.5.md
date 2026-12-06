@@ -1,5 +1,9 @@
 # Lunivo 1.7.5 · detalles visuales y centro de avisos
 
+> **Documento histórico.** Describe la entrega 1.7.5 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 40. La campana de la cabecera abre un centro de avisos con contador de mensajes sin leer. Conserva hasta 30 confirmaciones/avisos por cuenta y teléfono (el modo local tiene su propio historial). Abrirlo marca los mensajes como leídos; Limpiar avisos vacía este historial. Las confirmaciones relacionadas con una venta, garantía o inventario pueden abrir el registro con un enlace explícito. Abrir un aviso no vuelve a ejecutar una venta, pago, impresión ni otra operación.
 
 El historial usa únicamente lunivo-activity-v1:<espacio> en almacenamiento local y nunca escribe registros comerciales ni añade lecturas de Firebase. Espera a que la cuenta esté disponible, oculta el historial al cambiar/cerrar cuenta y conserva el aislamiento incluso si falla el almacenamiento al salir. Si no puede persistir los avisos, los conserva en memoria durante la sesión y muestra el estado correspondiente. Mensajes y rutas se validan; los mensajes se dibujan como texto y las rutas se limitan a vistas internas de consulta. No guarda claves de proveedores ni credenciales.

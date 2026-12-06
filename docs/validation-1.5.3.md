@@ -1,5 +1,7 @@
 # Lunivo 1.5.3-preview · Proveedores juntos
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Comportamiento
 
 - Proveedores reúne las cotizaciones de TecnoShop y los lotes de Split en la misma pantalla. Inicio e Inventario ofrecen un único acceso a Proveedores. La navegación mantiene iconos diferentes.

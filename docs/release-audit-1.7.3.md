@@ -1,5 +1,9 @@
 # Lunivo 1.7.3 · fluidez y revisión de flujos
 
+> **Documento histórico.** Describe la entrega 1.7.3 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 38. La navegación de Ventas construía las tarjetas de proveedores, Mis equipos y selectores de venta en cada actualización, incluso cuando esas pantallas estaban ocultas. Follows construía listado, resumen y calendario a la vez, y el calendario formateaba cada fecha una vez por día del mes. Esto bloqueaba el hilo de la interfaz al pulsar botones.
 
 Ahora se construye el contenido de la vista activa. Los selectores necesarios se preparan también al usar un equipo, una oferta o continuar un borrador para conservar esos flujos. Los selectores sin cambios conservan sus opciones y las nuevas opciones se insertan mediante fragmentos separados del documento. Los formateadores de moneda/fechas se reutilizan; el calendario agrupa los registros por día en una pasada.

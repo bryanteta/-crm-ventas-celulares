@@ -1,5 +1,9 @@
 # Lunivo 1.7.7 · precio de venta visible en inventario
 
+> **Documento histórico.** Describe la entrega 1.7.7 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 42. Las tarjetas de Proveedores y Mis equipos muestran Venta sugerida como importe principal, calculado con costo + $80 por unidad. Debajo se ven el costo y el aumento, incluso con la tarjeta cerrada. Se aplica a inventario global, Samuel, Split y filtros por dueño. El orden por precio sigue siendo válido al sumar el mismo aumento a todos los costos.
 
 Al abrir una tarjeta se detalla el costo y el precio sugerido. Los precios personalizados existentes de Mis equipos se presentan como Mi precio guardado; siguen disponibles como elección explícita al vender. Para equipos preparados se utiliza la última cotización disponible en el teléfono cuando existe, manteniendo el costo registrado como referencia si no hay cotización local. El guardado y la disponibilidad conservan las comprobaciones existentes. Consultar el inventario no reescribe precios, costos, existencias ni ventas.

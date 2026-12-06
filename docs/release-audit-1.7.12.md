@@ -1,5 +1,9 @@
 # Lunivo 1.7.12 — Samuel por API
 
+> **Documento histórico.** Describe la entrega 1.7.12 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Versión Android 1.7.12 (código 47). Samuel/TecnoShop se actualiza desde su API JSON en lugar de la hoja CSV. Split conserva su API y su configuración por cuenta. No requiere cambiar reglas de Firebase ni desinstalar la aplicación.
 
 La ruta `getCatalogo` consultada es pública de lectura y no requiere clave. La clave proporcionada sin documentación no se incorpora al APK. Las redirecciones de Samuel se limitan a HTTPS en script.google.com y script.googleusercontent.com; la clave de Split nunca se envía a Samuel ni se reenvía mediante redirecciones.

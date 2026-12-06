@@ -2,21 +2,36 @@
   "name": "lunivo-development",
   "version": "1.7.34",
   "private": true,
-  "description": "Validation of Lunivo offline synchronization and Firebase rules",
+  "description": "Lunivo: web app, Android packaging assets and their validation suites",
   "scripts": {
-    "test": "node --test tests/device-core.test.cjs tests/data-store.test.cjs tests/sales-core.test.cjs tests/receipt-core.test.cjs tests/feeds-core.test.cjs tests/public-catalog.test.cjs tests/catalog-site.test.cjs tests/catalog-customizations.test.cjs tests/catalog-identity.test.cjs",
-    "test:rules": "node --test tests/firestore-rules.test.cjs",
+    "test": "c8 node --test tests/device-core.test.cjs tests/data-store.test.cjs tests/sales-core.test.cjs tests/receipt-core.test.cjs tests/feeds-core.test.cjs tests/public-catalog.test.cjs tests/catalog-site.test.cjs tests/catalog-customizations.test.cjs tests/catalog-identity.test.cjs tests/pages-deployment.test.cjs tests/suite-store.test.cjs tests/business-config.test.cjs tests/business-engine-config.test.cjs tests/version.test.cjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-lunivo \"node --test tests/firestore-rules.test.cjs\"",
+    "test:rules:running": "node --test tests/firestore-rules.test.cjs",
     "test:ui": "node scripts/test-ui.cjs",
+    "test:ui-all": "node scripts/test-ui-all.cjs",
+    "test:ui-all:emulator": "firebase emulators:exec --only firestore --project demo-lunivo \"node scripts/test-ui-all.cjs\"",
     "test:business": "node tests/shared-business-ui.cjs",
     "test:catalog": "node scripts/test-public-catalog.cjs",
     "test:catalog-theme": "node scripts/test-catalog-theme.cjs",
     "test:catalog-payments": "node scripts/test-catalog-payments.cjs",
     "test:catalog-gallery": "node scripts/test-catalog-gallery.cjs",
-    "test:catalog-series": "node scripts/test-catalog-series.cjs"
+    "test:catalog-series": "node scripts/test-catalog-series.cjs",
+    "lint": "eslint .",
+    "format": "prettier --write business-config.js sales-core.js receipt-core.js app.js suite.js suite-store.js data-store.js",
+    "format:check": "prettier --check business-config.js sales-core.js receipt-core.js app.js suite.js suite-store.js data-store.js",
+    "check:files": "node scripts/check-repo-files.cjs",
+    "version:sync": "node scripts/sync-version.cjs"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@firebase/rules-unit-testing": "4.0.1",
+    "c8": "12.0.0",
+    "eslint": "10.15.0",
+    "fake-indexeddb": "6.2.8",
     "firebase": "11.10.0",
-    "playwright": "1.62.1"
+    "firebase-tools": "15.37.0",
+    "globals": "17.14.0",
+    "playwright": "1.62.1",
+    "prettier": "3.10.1"
   }
 }

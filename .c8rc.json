@@ -1,0 +1,8 @@
+{
+  "include": ["sales-core.js", "receipt-core.js", "data-store.js", "suite-store.js"],
+  "reporter": ["text", "lcov", "html", "json-summary"],
+  "report-dir": "coverage",
+  "check-coverage": true,
+  "per-file": true,
+  "lines": 80
+}

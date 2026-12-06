@@ -1,5 +1,9 @@
 # Lunivo 1.7.14 — Accesorios de cortesía personalizados
 
+> **Documento histórico.** Describe la entrega 1.7.14 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android 1.7.14, código 49. El editor de garantía ofrece cargador completo, protector de pantalla, case y caja genérica, con selección múltiple, valores de referencia y «Otro accesorio» para agregar o quitar cortesías con nombre propio. Se utiliza el mismo estilo de selección que en los accesorios de venta. Los campos de referencia aparecen solo al seleccionar el artículo.
 
 Se mantienen el esquema `{name, reference}` de las garantías, el límite de diez cortesías y las reglas actuales de Firebase. Las cortesías guardadas con nombres ajenos al catálogo se cargan en filas editables en lugar de descartarlas. Los artículos ya incluidos en los accesorios de venta no se duplican como cortesías del catálogo. Los importes de referencia no cambian precio, ingresos, costos, utilidad, existencias ni contadores.

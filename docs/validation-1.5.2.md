@@ -1,5 +1,7 @@
 # Lunivo 1.5.2-preview · Inventario compacto
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Cambios
 
 - Las tarjetas de equipos muestran modelo, características, dueño, unidades, costo y disponibilidad. El costo registrado se identifica como **Costo**; no se inventa un precio de venta.

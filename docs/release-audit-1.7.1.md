@@ -1,5 +1,9 @@
 # Lunivo 1.7.1 · equipos preparados con precio de venta
 
+> **Documento histórico.** Describe la entrega 1.7.1 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 36, paquete com.crmcelulares.app. Desde Inventario → proveedor → equipo → Preparar con mi precio se guarda una opción para revender. Los botones +$50, +$75 y +$100 calculan el precio final desde el costo del proveedor; también se puede escribir el precio final manualmente. No son aumentos acumulativos. Los importes se conservan en centavos.
 
 Mis equipos muestra estas opciones como PREPARADO, con el proveedor, costo y precio final. Vender carga modelo, proveedor, costo y precio, además de los detalles disponibles para la garantía. Cambiar precio permite ajustar el importe después. Volver a preparar el mismo registro actualiza su precio y costo sin duplicarlo; un identificador SHA-256 del proveedor y registro evita creaciones duplicadas entre teléfonos.

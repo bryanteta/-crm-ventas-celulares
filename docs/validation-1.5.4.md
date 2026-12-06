@@ -1,5 +1,7 @@
 # Lunivo 1.5.4-preview · Split y Samuel
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 **Estado:** organización y etiquetas implementadas; alimentación automática de las nuevas fuentes pendiente de verificar por bloqueo de red del entorno.
 
 ## Organización y conservación

@@ -1,5 +1,9 @@
 # Lunivo 1.7.17 — Accesorios cobrados y cortesías
 
+> **Documento histórico.** Describe la entrega 1.7.17 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android 1.7.17, código 52. La nueva venta tiene dos apartados independientes: Accesorios cobrados, con importe que suma al total, y Cortesías, gratis para el cliente. La selección de cortesías está disponible al registrar la venta y se conserva en borradores y garantías. Los importes nuevos de accesorios cobrados deben ser mayores a cero; los registros anteriores a cero se conservan sin modificar sus importes.
 
 La garantía muestra por separado la lista de accesorios ya cobrados y el editor de cortesías. Los productos del catálogo incluidos en la venta se deshabilitan como cortesía; los nombres personalizados coincidentes se rechazan con un error y foco en el campo. Los valores referenciales se conservan en los datos, bajo un desplegable opcional de referencia interna, y no cambian ingresos ni utilidad.

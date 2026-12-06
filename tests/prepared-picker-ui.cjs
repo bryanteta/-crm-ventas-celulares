@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),a=require('node:assert/strict');
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:412,height:915}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await require('./profile-fixture.cjs').installProfile(p);
  await p.addInitScript(()=>{sessionStorage.setItem('lunivo-intro-v1','seen');if(!localStorage.getItem('picker-fixture')){const row=(id,supplier,ownerId,model,capacity,price,quantity=1)=>({id,supplier,ownerId,model,capacity,price,quantity,color:'Negro',source:'manual',date:'2026-11-06'});localStorage.setItem('lunivo-suite-preview-v1:local',JSON.stringify({sales:[],inventory:[],offers:[row('saul13','Split','saul','iPhone 13','128 GB',30000),row('saul13-256','Split','saul','iPhone 13','256 GB',35000),row('javier13','Split','javier','iPhone 13','128 GB',32000),row('javier14','Split','javier','iPhone 14','128 GB',40000),row('samuel13','Samuel','samuel','iPhone 13','128 GB',31000),row('sold','Split','saul','iPhone 15','128 GB',45000,0)]}));localStorage.setItem('picker-fixture','yes');}});
  await p.route('**/assets/provider-bootstrap.json',r=>r.fulfill({json:{version:1,providers:{}}}));

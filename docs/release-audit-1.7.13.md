@@ -1,5 +1,9 @@
 # Lunivo 1.7.13 — Garantías y pago directo
 
+> **Documento histórico.** Describe la entrega 1.7.13 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android 1.7.13, código 48. Las garantías dejan de mostrar el correlativo en la vista previa, impresión HTML, título del documento y PDF nativo (cabecera, control y pie de todas las páginas). Los números internos de las ventas y los contadores se conservan para sincronización e historial. No se requieren reglas nuevas de Firebase ni migraciones.
 
 El PDF se propone como `Lunivo - Nombre del cliente - Modelo.pdf`. El nombre elimina separadores de ruta y caracteres de control, conserva acentos y limita longitud. Android valida el nombre antes de abrir el selector de archivos. Los nombres históricos siguen siendo aceptados por compatibilidad.

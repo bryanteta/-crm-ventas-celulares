@@ -22,6 +22,7 @@ on:
       - 'catalogo/customization-core.js'
       - 'device-core.js'
       - 'feeds-core.js'
+      - 'business-config.js'
       - 'sales-core.js'
       - 'catalogo/index.html'
       - 'catalogo/catalog.js'

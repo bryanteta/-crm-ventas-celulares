@@ -2,7 +2,7 @@
 const {chromium,webkit,devices}=require('playwright'),a=require('node:assert/strict');
 const plans=require('../catalogo/payment-plans.json');
 const engine=process.env.CATALOG_BROWSER==='webkit'?webkit:chromium;
-(async()=>{const browser=await engine.launch(engine===chromium?{executablePath:'/usr/bin/chromium',args:['--no-sandbox']}:{});try{
+(async()=>{const browser=await engine.launch(engine===chromium?{executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']}:{});try{
  for(const [width,height] of [[320,740],[390,844],[430,932],[844,390]]){
   const ios=engine===webkit,profile=devices[ios?'iPhone 13':'Pixel 7'];
   const page=await browser.newPage({...profile,viewport:{width,height}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(12000);
@@ -26,7 +26,7 @@ const engine=process.env.CATALOG_BROWSER==='webkit'?webkit:chromium;
   }
   await page.getByLabel('Al contado',{exact:false}).check();a.equal(await page.locator('#financing').isVisible(),false);await page.locator('#close').tap();
   await page.locator('#theme-toggle').tap();a.equal(await page.locator('html').getAttribute('data-theme'),'dark');a.equal(await page.locator('#capacity,#sort').count(),0);a(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.locator('.hero-primary').evaluate(e=>Promise.allSettled(e.getAnimations().map(a=>a.finished)));await page.evaluate(()=>scrollTo(0,0));if(width===390)await page.screenshot({path:'/workspace/artifacts/lunivo-mobile-'+engine.name()+'.png'});
+  await page.locator('.hero-primary').evaluate(e=>Promise.allSettled(e.getAnimations().map(a=>a.finished)));await page.evaluate(()=>scrollTo(0,0));if(width===390)await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-mobile-'+engine.name()+'.png')});
   a.deepEqual(errors,[]);await page.close();
  }
  console.log('PASS '+engine.name()+': brand filters and search, product image/name, iOS system picker / Android logo menu, all banks/terms, WhatsApp message, cash switch, close, theme and responsive header.');

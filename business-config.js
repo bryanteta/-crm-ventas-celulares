@@ -3,7 +3,8 @@
 // so treat every edit as a business change and update tests/business-config.test.cjs.
 //
 // The Android Java engine (android/app/src/main/java/com/crmcelulares/app/BusinessEngine.java)
-// keeps its own copy of the commission; keep both in step.
+// keeps its own copies of the commission and of the sale limits;
+// tests/business-engine-config.test.cjs fails when they differ from this file.
 (function (root, factory) {
   const config = factory();
   if (typeof module === 'object' && module.exports) module.exports = config;

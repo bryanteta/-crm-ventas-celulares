@@ -52,6 +52,7 @@ export default [
       'tests/version.test.cjs',
       'tests/suite-store.test.cjs',
       'tests/business-config.test.cjs',
+      'tests/business-engine-config.test.cjs',
     ],
     ...js.configs.recommended,
     languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: { ...globals.node } },

@@ -50,6 +50,7 @@ export default [
       'scripts/test-ui-all.cjs',
       'scripts/sync-version.cjs',
       'scripts/check-repo-files.cjs',
+      'scripts/extract-upgrade-apks.cjs',
       'tests/version.test.cjs',
       'tests/suite-store.test.cjs',
       'tests/business-config.test.cjs',

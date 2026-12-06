@@ -46,9 +46,13 @@ const NEEDS = {
   'firebase-compat': ['emulator'],
   'mixed-payment-cloud': ['emulator', 'java'],
   'shared-business-ui': ['emulator', 'java'],
-  // Web assets of earlier APKs, kept outside the repository by the Android build machine.
+  // Web assets of the 1.1.1 and 1.2.1 APKs, which are not published anywhere (issue #13).
+  // The release gate runs upgrade-apk-ui with the published APKs instead.
   'upgrade-ui': ['android-fixtures'],
-  // Private supplier data produced by scripts/fetch-provider-snapshot.py.
+  // Web assets of published APKs, extracted by scripts/extract-upgrade-apks.cjs (release gate).
+  'upgrade-apk-ui': ['upgrade-apks'],
+  // Private supplier data produced by scripts/fetch-provider-snapshot.py, blocked by the
+  // Split migration (issue #12).
   'feeds-live-snapshot': ['provider-snapshot'],
 };
 
@@ -60,11 +64,18 @@ const REQUIREMENTS = {
   java: { strict: true, reason: 'falta Java (javac) o el JAR de org.json/emulador (LUNIVO_JSON_JAR)' },
   'android-fixtures': {
     strict: false,
-    reason: 'faltan los assets de APK anteriores en /workspace/android-tools/upgrade-fixtures',
+    reason:
+      'faltan los assets de los APK 1.1.1 y 1.2.1 (/workspace/android-tools/upgrade-fixtures); issue #13, sustituida por upgrade-apk-ui en release-gate.yml',
+  },
+  'upgrade-apks': {
+    strict: false,
+    reason:
+      'faltan los assets de APK publicados (node scripts/extract-upgrade-apks.cjs); se ejecuta en release-gate.yml',
   },
   'provider-snapshot': {
     strict: false,
-    reason: 'falta android/provider-bootstrap.json (datos privados de proveedores)',
+    reason:
+      'falta android/provider-bootstrap.json (datos privados de proveedores); bloqueada por la migración de Split, issue #12',
   },
 };
 
@@ -94,7 +105,8 @@ function portOpen(port) {
 }
 
 function findJar() {
-  if (process.env.LUNIVO_JSON_JAR) return fs.existsSync(process.env.LUNIVO_JSON_JAR) ? process.env.LUNIVO_JSON_JAR : null;
+  if (process.env.LUNIVO_JSON_JAR)
+    return fs.existsSync(process.env.LUNIVO_JSON_JAR) ? process.env.LUNIVO_JSON_JAR : null;
   const fixed = '/workspace/firebase-emulator/platform/cloud-firestore-emulator/cloud-firestore-emulator.jar';
   if (fs.existsSync(fixed)) return fixed;
   const cache = path.join(os.homedir(), '.cache', 'firebase', 'emulators');
@@ -215,13 +227,17 @@ function run(name, env, timeout) {
   // The Java business engine answers over stdout; force UTF-8 so accents survive
   // on machines whose default locale is not UTF-8.
   if (!/stdout\.encoding/.test(env.JDK_JAVA_OPTIONS || '')) {
-    env.JDK_JAVA_OPTIONS = `${env.JDK_JAVA_OPTIONS || ''} -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8`.trim();
+    env.JDK_JAVA_OPTIONS =
+      `${env.JDK_JAVA_OPTIONS || ''} -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8`.trim();
   }
   const have = {
     emulator: await portOpen(8787),
     java: Boolean(jar) && javaAvailable(),
     'android-fixtures': fs.existsSync('/workspace/android-tools/upgrade-fixtures'),
     'provider-snapshot': fs.existsSync(path.join(root, 'android', 'provider-bootstrap.json')),
+    'upgrade-apks': fs.existsSync(
+      env.LUNIVO_UPGRADE_APK_DIR || path.join(os.tmpdir(), 'lunivo-upgrade-apks')
+    ),
   };
 
   let server = null;
@@ -229,7 +245,7 @@ function run(name, env, timeout) {
   console.log(
     `[test-ui-all] ${suites.length} suites · servidor ${server ? 'propio' : 'existente'} en 127.0.0.1:8000 · ` +
       `Chromium ${env.CHROMIUM_PATH || 'por defecto de cada suite'} · emulador ${have.emulator ? 'sí' : 'no'} · ` +
-      `Java ${have.java ? 'sí' : 'no'}${strict ? ' · modo estricto' : ''}`,
+      `Java ${have.java ? 'sí' : 'no'}${strict ? ' · modo estricto' : ''}`
   );
 
   const results = [];

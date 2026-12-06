@@ -11,6 +11,8 @@ La versión vigente del proyecto es la de [`package.json`](../package.json) (`1.
 | [mixed-payments.md](mixed-payments.md) | Abono y saldo a tasa cero |
 | [firestore-warranty-duration.md](firestore-warranty-duration.md) | Plazos de garantía editables en Firebase |
 | [github-updates.md](github-updates.md) | Publicación de actualizaciones mediante GitHub Releases |
+| [split-android-migration.md](split-android-migration.md) | Split en la app Android: pausa, bloqueo de venta y plan de migración con criterios de aceptación |
+| [release-gate.md](release-gate.md) | Gate de release: actualización desde APKs publicados, pruebas instrumentadas y suites con datos privados |
 | [catalog-administration.md](catalog-administration.md) | Administración de precios e imágenes de la web |
 | [public-catalog.md](public-catalog.md) | Catálogo público |
 | [custom-domain.md](custom-domain.md) | Dominio lunivosv.com |

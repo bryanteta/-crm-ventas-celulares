@@ -1,5 +1,7 @@
 # Lunivo 1.5.5-preview · Inventarios de Samuel y Split conectados
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Resultado
 
 Las fuentes reales fueron leídas correctamente por HTTPS. La hoja pública de Samuel devolvió **249 equipos**, agrupados en **70 variantes**. El API de revendedores de Split devolvió **106 equipos**, agrupados en **91 variantes**: **44 de Saúl** (origen `SPLIT`) y **62 de Javier** (origen `JAVIER`). La copia consultada el 04/11/2026 a las 17:19 de El Salvador suma **355 equipos / 161 variantes**. Las cantidades pueden cambiar en consultas futuras.

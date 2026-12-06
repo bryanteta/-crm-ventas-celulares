@@ -1,5 +1,9 @@
 # Lunivo 1.7.15 — Plazo de garantía editable
 
+> **Documento histórico.** Describe la entrega 1.7.15 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android 1.7.15, código 50. Se puede editar el plazo de garantía en meses, entre 1 y 36, con 3 por defecto. El periodo aparece en negrita y se recalculan el vencimiento desde la fecha de venta y el texto de las condiciones. Se conservan datos, cortesías, importes, identificadores y contadores. Editar una venta no restablece un plazo de garantía ya guardado.
 
 El cálculo usa meses calendario, ajustando el día al último válido del mes y respetando años bisiestos. El PDF nativo recibe `warrantyMonths`, valida su rango y muestra el plazo en negrita; las solicitudes antiguas sin ese campo mantienen tres meses.

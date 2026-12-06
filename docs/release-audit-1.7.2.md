@@ -1,5 +1,9 @@
 # Lunivo 1.7.2 · seleccionar equipos del proveedor
 
+> **Documento histórico.** Describe la entrega 1.7.2 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 37. Mis equipos → Elegir equipo del proveedor abre el selector directo. Dentro de Agregar equipo o lote propio también hay un acceso Seleccionar modelo del proveedor. Se elige proveedor, dueño, modelo y variante exacta del catálogo disponible en el teléfono; cada variante muestra características, costo y unidades disponibles. Split ofrece Saúl y Javier según los datos de su inventario; Samuel se selecciona automáticamente como dueño al elegir su proveedor. Los datos sin dueño se identifican como Sin dueño especificado.
 
 Las opciones de modelo y variante dependen del proveedor y dueño elegidos. Los agotados se excluyen. Cambiar proveedor, dueño o modelo limpia la selección dependiente y el precio para evitar mezclar costos. Se usan las mismas filas y agrupación de modelos del catálogo, manteniendo las variantes separadas. Todos los controles se alimentan de la caché local: elegir opciones no genera lecturas adicionales de Firebase.

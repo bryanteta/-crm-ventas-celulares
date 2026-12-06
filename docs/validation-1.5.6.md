@@ -1,5 +1,7 @@
 # Lunivo 1.5.6-preview · Inventario más sencillo
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Cambio de experiencia
 
 Antes, Inventario abría el registro manual y Proveedores abría las listas descargadas. La entrada principal ahora es **Inventario**, con los equipos de Samuel y Split. El menú de Ventas queda en Inicio, Inventario, Vender y Ventas. Los enlaces anteriores siguen funcionando.

@@ -1,5 +1,7 @@
 # Lunivo 1.5.8-preview · Equipos propios, garantía guiada y modo oscuro
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Cambios
 
 - Accesos visibles **Ver mis equipos** y **+ Agregar equipo** en Inicio de Ventas e Inventario. El alta directa abre el formulario y selecciona **Lunivo**. Esta nueva categoría de inventario propio queda fuera de los conteos y comparaciones de Samuel y Split. Los registros anteriores conservan sus dueños, identificadores, costos y cantidades; no hay reasignación ni migración destructiva.

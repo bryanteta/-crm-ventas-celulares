@@ -25,3 +25,6 @@ _catalog_site/
 
 __pycache__/
 *.pyc
+
+# Coverage reports from npm test (c8).
+coverage/

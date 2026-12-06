@@ -1,5 +1,9 @@
 # Lunivo 1.7.4 · flujos y diseño más simples
 
+> **Documento histórico.** Describe la entrega 1.7.4 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 39. Inicio presenta Nueva venta como acción principal y dos accesos a inventario: Proveedores y Mis equipos. Inventario usa dos pestañas persistentes, con estado activo; se retiraron los accesos duplicados a las mismas pantallas. Se conservan las rutas existentes, datos y conexiones.
 
 Las tarjetas de proveedores muestran Preparar con mi precio como acción principal. Usar en venta, Añadir alternativa y administrar existencias se agrupan en Más opciones. En Mis equipos, Vender es la acción principal; precio, organización y reposición se abren en Más opciones. Los menús son elementos details/summary nativos, con teclado y controles táctiles de al menos 44 px.

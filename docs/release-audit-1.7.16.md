@@ -1,5 +1,9 @@
 # Lunivo 1.7.16 — Garantía desde la venta
 
+> **Documento histórico.** Describe la entrega 1.7.16 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Android 1.7.16, código 51. La garantía aprovecha los datos del equipo seleccionado: marca, capacidad, color, batería, estado comercial y estado físico cuando están definidos. También interpreta datos concretos de la descripción del proveedor (por ejemplo, «Seminuevo · 97% · sin daños visibles»). Los grados A/B/C se consideran seminuevos, conforme al catálogo. Samsung sin porcentaje usa «En excelentes condiciones».
 
 Los datos se guardan en el comprobante de la venta, sobreviven a borradores y quedan separados de futuras actualizaciones del proveedor. Los equipos preparados conservan su descripción original. Al abrir una venta antigua incompleta se sugieren solo los datos recuperables de su propia descripción, sin consultar el inventario actual. Las correcciones existentes tienen prioridad y los campos ambiguos quedan pendientes. Un aviso indica cuáles faltan. Con datos completos se puede abrir directamente la vista previa.

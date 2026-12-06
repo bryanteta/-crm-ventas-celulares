@@ -1,5 +1,7 @@
 # Lunivo 1.5.7-preview · Ajustes y cambio de espacio
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Experiencia
 
 Ajustes se organiza en cuatro secciones: **Cuenta**, **Inventarios**, **Avisos** y **Aplicación**. Los controles existentes conservan sus identificadores y sus acciones; se presentan dentro de tarjetas y solo se muestra la sección elegida. Al abrir Ajustes desde Inventario se selecciona la conexión de proveedores.

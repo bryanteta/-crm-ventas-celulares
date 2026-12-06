@@ -1,5 +1,7 @@
 # Lunivo 1.6.3 · revisión de Ventas y Editar venta
 
+> **Documento histórico.** Describe la entrega 1.6.3 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
 Paquete Android `com.crmcelulares.app`, código 32. Preparado localmente, sin push ni despliegue.
 
 Correcciones verificadas:

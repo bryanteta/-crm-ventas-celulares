@@ -1,5 +1,9 @@
 # Lunivo 1.7.0 · actualizador GitHub
 
+> **Documento histórico.** Describe la entrega 1.7.0 tal como se validó en su momento y no refleja el estado actual del proyecto. La versión vigente es la de `package.json`; el índice de documentos está en [docs/README.md](README.md).
+
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 Código 35, paquete com.crmcelulares.app. Búsqueda automática diaria y manual, aviso de versión, descarga e instalación explícitas desde Ajustes → Aplicación. El instalador de Android requiere autorización y confirmación. La app no envía sus datos comerciales a GitHub.
 
 Verificación de HTTPS y repositorio, etiqueta, hash SHA-256, tamaño máximo de 50 MiB, paquete, versión superior y firma igual a la instalada. Verificación repetida antes de abrir el instalador. Si la app deja de tener foco durante esa verificación, requiere volver a pulsar Instalar. Se bloquean descargas/consultas simultáneas; los errores permiten reintentar sin alterar la instalación. No hay instalación silenciosa ni reanudación parcial de descargas.

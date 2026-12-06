@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),a=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:412,height:915}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await require('./profile-fixture.cjs').installProfile(p);await p.addInitScript(()=>sessionStorage.setItem('lunivo-intro-v1','seen'));await p.goto('http://127.0.0.1:8000/#ventas/nueva');
  const form=p.locator('#sale-form'),read=()=>p.evaluate(()=>JSON.parse(LunivoSuiteStore.peek('lunivo-suite-preview-v1:local')));
  await form.locator('[name=client]').fill('Cliente Prueba Entrega');await form.locator('[name=model]').fill('iPhone 13');await form.locator('[name=quantity]').fill('2');await form.locator('[name=price]').fill('500');await p.locator('#sale-shipping').fill('5.75');

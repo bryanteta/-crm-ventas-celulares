@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),a=require('node:assert/strict');
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:412,height:915}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await require('./profile-fixture.cjs').installProfile(p);await p.addInitScript(()=>sessionStorage.setItem('lunivo-intro-v1','seen'));await p.goto('http://127.0.0.1:8000/#ventas/nueva');
  const read=()=>p.evaluate(()=>JSON.parse(LunivoSuiteStore.peek('lunivo-suite-preview-v1:local'))),form=p.locator('#sale-form');
  await form.locator('[name=client]').fill('Cliente separación');await form.locator('[name=model]').fill('iPhone 13');await form.locator('[name=price]').fill('500');await p.locator('#sale-accessories>summary').click();await p.locator('#accessory-charger').check();await p.locator('#sale-confirm').click();a.equal(await read(),null);a.match(await p.locator('#notice').innerText(),/precio mayor a \$0/);

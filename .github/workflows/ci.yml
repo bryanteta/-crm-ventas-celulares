@@ -1,0 +1,62 @@
+name: Integración continua
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      # Firestore emulator and the Java business engine suites.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Caché del emulador de Firestore
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Formato (Prettier)
+        run: npm run format:check
+      - name: Pruebas unitarias y cobertura
+        run: npm test
+      - name: Reglas de Firestore (emulador)
+        run: npm run test:rules
+      - name: Instalar Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          node -e 'process.stdout.write("CHROMIUM_PATH="+require("playwright").chromium.executablePath()+"\n")' >> "$GITHUB_ENV"
+      - name: Suites de interfaz e integración (emulador)
+        env:
+          LUNIVO_UI_STRICT: '1'
+          LUNIVO_ARTIFACT_DIR: ${{ github.workspace }}/test-results
+        run: npx firebase emulators:exec --only firestore --project demo-lunivo "npm run test:ui-all"
+      - name: Publicar cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: warn
+      - name: Publicar capturas de las suites
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore

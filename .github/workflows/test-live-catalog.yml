@@ -18,6 +18,7 @@ on:
       - 'scripts/build-public-catalog.cjs'
       - 'device-core.js'
       - 'feeds-core.js'
+      - 'business-config.js'
       - 'sales-core.js'
       - '.github/workflows/test-live-catalog.yml'
   pull_request:
@@ -37,6 +38,7 @@ on:
       - 'scripts/build-public-catalog.cjs'
       - 'device-core.js'
       - 'feeds-core.js'
+      - 'business-config.js'
       - 'sales-core.js'
       - '.github/workflows/test-live-catalog.yml'
 permissions:

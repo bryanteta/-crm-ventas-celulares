@@ -1,5 +1,7 @@
 # Lunivo 1.5.0-preview · Validación
 
+> **Nota de alcance (lint).** Las menciones a «lint» de este documento se refieren a Android Lint (`./gradlew :app:lintRelease`) ejecutado en la máquina de compilación. En esa fecha el repositorio no tenía linter de JavaScript ni integración continua que lo comprobara, así que el JavaScript no estaba cubierto por esa afirmación. ESLint para JavaScript se añadió después (`npm run lint`, comprobado en `.github/workflows/ci.yml`).
+
 ## Cambios
 
 Inventario global y vistas independientes de Samuel, Saúl y Javier, con modelos compactos, búsqueda, marca y orden alfabético. Los lotes anteriores pueden asignarse sin cambiar cantidades, costos o ventas históricas. Los enlaces están pendientes: no hay conexión automática a inventarios externos.

@@ -1,6 +1,6 @@
-# Lunivo para Android · 1.7.0
+# Lunivo para Android · 1.7.34
 
-App para instalación directa, paquete `com.crmcelulares.app`, código de versión 35. Interfaz local en WebView, recordatorios nativos y exportación de PDF mediante las APIs de Android. Android mínimo 8.0; compilación con SDK 35.
+App para instalación directa, paquete `com.crmcelulares.app`, código de versión 70. La versión visible (`versionName`) se toma de `package.json` con `npm run version:sync`; el código de versión se sube a mano en cada APK. Interfaz local en WebView, recordatorios nativos y exportación de PDF mediante las APIs de Android. Android mínimo 8.0; compilación con SDK 35.
 
 ## Compilar
 
@@ -72,7 +72,7 @@ Las ventas nuevas llevan `commissionEnabled: false` y no descuentan los $15 ante
 
 Los accesorios se guardan como líneas con identificador, categoría, descripción y precio en centavos. Su suma debe coincidir con el total cobrado por accesorios. Precio cero es una cortesía. Los registros antiguos que solo tienen un importe conservan ese importe sin inventar un desglose. Las cortesías de garantía no se duplican cuando el accesorio ya está incluido en la venta.
 
-Las ventas confirmadas, garantías y Mis equipos se sincronizan con Firebase por cuenta. Borradores, cotizaciones, claves y cachés de proveedores permanecen locales. La confirmación de ventas y los cambios de existencias exigen conexión; los borradores se guardan offline. Publica manualmente las reglas y migra todos los teléfonos siguiendo el README principal. Los datos del proveedor son referencia y no se suman al inventario propio. La lista TecnoShopSV corresponde al PDF compartido del 02/11/2026; no hay importación automática de PDFs nuevos.
+Las ventas confirmadas, garantías y Mis equipos se sincronizan con Firebase por cuenta. Borradores, cotizaciones, claves y cachés de proveedores permanecen locales. La confirmación de ventas y los cambios de existencias exigen conexión; los borradores se guardan offline. Publica las reglas y conecta los teléfonos siguiendo [Activar ventas compartidas](../README.md#activar-ventas-compartidas) en el README principal. Los datos del proveedor son referencia y no se suman al inventario propio. La lista TecnoShopSV corresponde al PDF compartido del 02/11/2026; no hay importación automática de PDFs nuevos.
 
 ## PDF e impresión
 
@@ -116,10 +116,8 @@ adb shell am instrument -w -r -e class com.crmcelulares.app.InventoryInstrumente
 
 Las pruebas instrumentadas usan una clave ficticia aislada para comprobar el cifrado y la borran al finalizar. La prueba de WebView verifica los datos reales empaquetados; no supone que el emulador tenga acceso de red a los proveedores. Las lecturas de los servicios reales se verifican por separado durante la generación de la copia.
 
-La impresión de 1.6.1 queda autorizada por la pantalla local de la garantía y requiere una pulsación del usuario. Una impresión todavía en preparación se cancela al cambiar de contexto o pausar la actividad; una devolución tardía de carga no puede iniciarla. El selector de archivos mantiene el documento que el usuario solicitó exportar. Las respuestas incluyen el identificador de la solicitud para no escribir estados sobre otra garantía.
+La impresión solo se inicia desde la pantalla local de la garantía y con una pulsación del usuario. Una impresión todavía en preparación se cancela al cambiar de contexto o pausar la actividad; una devolución tardía de carga no puede iniciarla. El selector de archivos mantiene el documento que el usuario solicitó exportar. Las respuestas incluyen el identificador de la solicitud para no escribir estados sobre otra garantía.
 
-1.6.2 agrega `editSale` al motor y a las reglas de Firestore. Corregir una venta conserva el ID, autor, correlativo y contador. La cantidad de un equipo propio actualiza venta y stock en la misma transacción; se registra el editor. Actualizar el archivo completo de reglas antes de utilizar la edición compartida.
-
-1.6.5 permite Eliminar del historial y recuperar desde Ver eliminadas sin anular, devolver stock ni cambiar importes. La visibilidad de ventas confirmadas se comparte entre dispositivos y requiere publicar el archivo completo de reglas actualizado. Los borradores siguen locales. El editor recalcula solo la venta abierta y agrupa eventos de teclado por cuadro; no lee el historial al escribir. Hidrogel y Vidrio templado se muestran sin marcas entre paréntesis.
+El motor Java (`BusinessEngine.java`) aplica en una transacción la edición de ventas (conserva ID, autor, correlativo y contador; ajusta el stock propio y registra el editor) y la eliminación recuperable del historial. Ambas requieren las reglas vigentes de `firestore.rules`; publícalas antes de usar la app en una cuenta compartida.
 
 Actualizaciones gratuitas desde GitHub: consultar [guía de publicación](../docs/github-updates.md). Compilar el APK público con `-PpublicRelease` y conservar la firma instalada.

@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),a=require('node:assert/strict');
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:412,height:915}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await require('./profile-fixture.cjs').installProfile(p);
  await p.addInitScript(()=>{sessionStorage.setItem('lunivo-intro-v1','seen');if(!localStorage.getItem('autofill-fixture')){localStorage.setItem('lunivo-suite-preview-v1:local',JSON.stringify({sales:[],inventory:[],offers:[{id:'auto-offer',supplier:'Split',ownerId:'saul',model:'iPhone 13',capacity:'128 GB',color:'Lila',battery:'',category:'',notes:'Seminuevo · 97% · sin daños visibles · COSTO PRIVADO',quantity:2,price:30000,date:'2026-11-11',source:'manual'}]}));localStorage.setItem('autofill-fixture','yes');}});
  await p.route('**/assets/provider-bootstrap.json',route=>route.fulfill({status:404,body:''}));await p.goto('http://127.0.0.1:8000/#ventas/nueva');const read=()=>p.evaluate(()=>JSON.parse(LunivoSuiteStore.peek('lunivo-suite-preview-v1:local')));

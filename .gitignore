@@ -28,3 +28,16 @@ __pycache__/
 
 # Coverage reports from npm test (c8).
 coverage/
+
+# Personal downloads, backups, binaries and console keys never belong in Git.
+# backups/catalog-customizations/ stays versioned: refresh-catalog.yml commits it.
+Downloads/
+backups/*
+!backups/catalog-customizations/
+*.apk
+*.zip
+*.7z
+*.mp4
+*.mp3
+prod.keys
+title.keys

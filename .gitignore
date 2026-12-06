@@ -1,6 +1,6 @@
 android/.gradle/
 android/local.properties
-android/**/build/
+/android/**/build/
 *.jks
 *.keystore
 android/firebase.properties
@@ -10,7 +10,7 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 .firebase/
-test-results/
+/test-results/
 
 # Private supplier data for the distributed APK, never credentials or Git data.
 android/provider-bootstrap.json
@@ -29,15 +29,15 @@ __pycache__/
 # Coverage reports from npm test (c8).
 coverage/
 
-# Personal downloads, backups, binaries and console keys never belong in Git.
-# backups/catalog-customizations/ stays versioned: refresh-catalog.yml commits it.
-Downloads/
+# Personal downloads and backups, scoped by path so release files elsewhere are
+# not hidden. backups/catalog-customizations/ stays versioned: refresh-catalog.yml
+# commits it. Console keys are never versioned anywhere.
+/Downloads/
 backups/*
 !backups/catalog-customizations/
-*.apk
-*.zip
 *.7z
-*.mp4
-*.mp3
 prod.keys
 title.keys
+# APKs are published in the lunivo-updates branch (folders vX.Y.Z/ at its root,
+# see docs/github-updates.md); nothing here may ignore them.
+!lunivo-updates/**/*.apk

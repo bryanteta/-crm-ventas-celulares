@@ -14,7 +14,7 @@ Un APK nuevo no se publica en `lunivo-updates` si este gate no está en verde pa
 | Job | Comando | APKs / entorno | Qué demuestra |
 | --- | --- | --- | --- |
 | `upgrade` | `node scripts/extract-upgrade-apks.cjs <versiones>` y después `npm run test:ui-all -- upgrade-apk-ui` | Todos los APK de `lunivo-updates` (`v1.7.0` … último publicado). Cada APK se comprueba contra el `sha256` de su `lunivo-update.json` | En cada versión publicada se confirma una venta. Con los assets de este commit, en el mismo origen, la venta sigue visible y con los mismos datos, sin errores de script |
-| `instrumented` | `./gradlew :app:connectedDebugAndroidTest` | Emulador Android 14 (API 34, `google_apis`, x86_64) | Las pruebas de `android/app/src/androidTest` en un dispositivo: Keystore, PDF, migración de almacenamiento, auditoría de release y flujo final |
+| `instrumented` | `./gradlew :app:connectedAndroidTest` | Emulador Android 14 (API 34, `google_apis`, x86_64) | Las pruebas de `android/app/src/androidTest` en un dispositivo: Keystore, PDF, migración de almacenamiento, auditoría de release y flujo final |
 
 El CI normal (`ci.yml`, Linux y Windows) también ejecuta `upgrade-apk-ui`, pero solo con `1.7.0` y `1.7.33`. Los descarga con `node scripts/extract-upgrade-apks.cjs --download`, desde la misma URL que usa `AppUpdater`.
 

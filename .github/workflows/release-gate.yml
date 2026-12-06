@@ -77,7 +77,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: android
-          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=com.crmcelulares.app.InventoryInstrumentedTest#packagedWebviewBridgeLoadsBothActualSupplierSnapshots
+          script: ./gradlew --no-daemon :app:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=com.crmcelulares.app.InventoryInstrumentedTest#packagedWebviewBridgeLoadsBothActualSupplierSnapshots
       - name: Publicar informes instrumentados
         if: always()
         uses: actions/upload-artifact@v4

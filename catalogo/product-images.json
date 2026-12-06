@@ -5337,6 +5337,87 @@
         "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-12-green-2020?wid=1200&hei=1200&fmt=jpeg&qlt=90"
       ]
     },
+    "iPhone 12|Verde menta": {
+      "model": "iPhone 12",
+      "color": "Verde menta",
+      "officialColor": "green",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone12_green__cua80qomesgi_large.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-12-green",
+      "credit": "Apple",
+      "path": "assets/products/iphone-12-verde.jpg",
+      "sha256": "aff5e375cbd4fe15e65858434e623b138f6202f799fb1d9a36a6d79622e5c4f6",
+      "width": 306,
+      "height": 380,
+      "gallery": [
+        {
+          "model": "iPhone 12",
+          "color": "Verde menta",
+          "officialColor": "green",
+          "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone12_green__cua80qomesgi_large_2x.jpg",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+          "sourceSelector": ".image-compare-iphone-12-green",
+          "credit": "Apple",
+          "path": "assets/products/iphone-12-verde-gallery-1.jpg",
+          "sha256": "24b8fbed7364183adde4e5d27f5f2ceb138c5ff111638c8971d88f0d752e45bb",
+          "width": 612,
+          "height": 760,
+          "label": "Vista general en alta resolución"
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-12-green-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-12/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 12",
+          "color": "Verde menta",
+          "path": "assets/products/iphone-12-verde-view-edcd7da786.png",
+          "sha256": "8a191478578273ac005ff476d13c9619a62cf449bf0b80e54a8336ed35be2080",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-12-green-front.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-12/",
+          "credit": "Swappie",
+          "label": "Frente",
+          "model": "iPhone 12",
+          "color": "Verde menta",
+          "path": "assets/products/iphone-12-verde-view-5497fd6866.png",
+          "sha256": "a145436e89be6f1e519661881f7f897595e349e1aa51b3b32e217c5e1feeb4e1",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "model": "iPhone 12",
+          "color": "Verde menta",
+          "officialColor": "green",
+          "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-12-green-select-2020_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "credit": "Apple",
+          "label": "Detalle de cámaras",
+          "singleDevice": true,
+          "path": "assets/products/iphone-12-verde-apple-camera-detail.jpg",
+          "sha256": "187b5c303ba7134261b4abb8c494f12e523b1dd3acc3cb50227f84a0744dc628",
+          "width": 1200,
+          "height": 1200,
+          "framing": {
+            "x": 202,
+            "y": 363,
+            "width": 795,
+            "height": 476
+          }
+        }
+      ],
+      "galleryRejectedSources": [
+        "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-12-green.png",
+        "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-12-green-2020?wid=1200&hei=1200&fmt=jpeg&qlt=90"
+      ]
+    },
     "iPhone 13 Mini|Azul": {
       "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone13_mini_blue__e1ohuf2klquu_large_2x.jpg",
       "sourcePage": "https://www.apple.com/iphone/compare/",
@@ -9614,6 +9695,53 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-pro-max-black-titanium.png"
       ]
     },
+    "iPhone 16 Pro Max|Plata": {
+      "model": "iPhone 16 Pro Max",
+      "color": "Plata",
+      "officialColor": "whitetitanium",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-16-pro-max-whitetitanium",
+      "credit": "Apple",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone16_pro_max_white_titanium__nrwzujp5v762_large.jpg",
+      "path": "assets/products/iphone-16-pro-max-plata.jpg",
+      "sha256": "6c0729ee9747c6dde8009e16f1b343a4f27c0e367b397c7f7e4cf1b067660d9c",
+      "width": 306,
+      "height": 380,
+      "gallery": [
+        {
+          "model": "iPhone 16 Pro Max",
+          "color": "Plata",
+          "officialColor": "whitetitanium",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+          "sourceSelector": ".image-compare-iphone-16-pro-max-whitetitanium",
+          "credit": "Apple",
+          "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone16_pro_max_white_titanium__nrwzujp5v762_large_2x.jpg",
+          "label": "Vista general en alta resolución",
+          "path": "assets/products/iphone-16-pro-max-plata-gallery-1.jpg",
+          "sha256": "716436ce0a7365f5f0e5ed5f13ae4c9364811416601b56e154d86b10ccbc877a",
+          "width": 612,
+          "height": 760
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-pro-max-white-titanium-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-16-pro-max/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 16 Pro Max",
+          "color": "Plata",
+          "path": "assets/products/iphone-16-pro-max-plata-view-83226492ea.png",
+          "sha256": "3aa4428dece311cea65055c183c8ebb6ac54654b985e803b42d2f227df503720",
+          "width": 1200,
+          "height": 1199,
+          "singleDevice": true
+        }
+      ],
+      "galleryRejectedSources": [
+        "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-pro-max-white-titanium-front.png"
+      ]
+    },
     "iPhone 16 Pro Max|Titanio desierto": {
       "model": "iPhone 16 Pro Max",
       "color": "Titanio desierto",
@@ -10903,17 +11031,119 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-pro-silver.png"
       ]
     },
-    "iPhone 17|Negro": {
-      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_black__epmfmcpap0sy_large_2x.jpg",
+    "iPhone 17|Lila": {
+      "model": "iPhone 17",
+      "color": "Lila",
+      "officialColor": "lavender",
       "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-17-lavender",
       "credit": "Apple",
-      "officialColor": "black",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_lavender__etuerbkei0ya_large.jpg",
+      "path": "assets/products/iphone-17-lila.jpg",
+      "sha256": "f60c89148df9d7a1610f10bb6dbb2c78614e9bd56d63ecc41ae711baadd81128",
+      "width": 306,
+      "height": 380,
+      "gallery": [
+        {
+          "model": "iPhone 17",
+          "color": "Lila",
+          "officialColor": "lavender",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+          "sourceSelector": ".image-compare-iphone-17-lavender",
+          "credit": "Apple",
+          "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_lavender__etuerbkei0ya_large_2x.jpg",
+          "label": "Vista general en alta resolución",
+          "path": "assets/products/iphone-17-lila-gallery-1.jpg",
+          "sha256": "2ced7489956aade0172153854c2f887c457045cf2fc754c8acc74938ed0c7331",
+          "width": 612,
+          "height": 760
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-lavender-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-17/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 17",
+          "color": "Lila",
+          "path": "assets/products/iphone-17-lila-view-60cc1be3d4.png",
+          "sha256": "ebce089a673dc8259736a0609fac95c21f6647ce7e7f3407825bfad25ee8b8d6",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-lavender-front.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-17/",
+          "credit": "Swappie",
+          "label": "Frente",
+          "model": "iPhone 17",
+          "color": "Lila",
+          "path": "assets/products/iphone-17-lila-view-1728f2c689.png",
+          "sha256": "3cf7b6fb3cf610760a7a30f2d5488ea90c2dd26110ea12bc2ae5189043a9fd07",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        }
+      ]
+    },
+    "iPhone 17|Negro": {
       "model": "iPhone 17",
       "color": "Negro",
+      "officialColor": "black",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-17-black",
+      "credit": "Apple",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_black__epmfmcpap0sy_large.jpg",
       "path": "assets/products/iphone-17-negro.jpg",
-      "sha256": "26cffaf99dc114a4c4cc2adbfc92966970bb30230cc3e60326275d8fecf1738a",
-      "width": 612,
-      "height": 760
+      "sha256": "3a0194ec0fb4a0834d9aa9b84ddd3a6178d726bcde6e62f9d0a5281e65a971f3",
+      "width": 306,
+      "height": 380,
+      "gallery": [
+        {
+          "model": "iPhone 17",
+          "color": "Negro",
+          "officialColor": "black",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+          "sourceSelector": ".image-compare-iphone-17-black",
+          "credit": "Apple",
+          "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17_black__epmfmcpap0sy_large_2x.jpg",
+          "label": "Vista general en alta resolución",
+          "path": "assets/products/iphone-17-negro-gallery-1.jpg",
+          "sha256": "26cffaf99dc114a4c4cc2adbfc92966970bb30230cc3e60326275d8fecf1738a",
+          "width": 612,
+          "height": 760
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-black-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-17/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 17",
+          "color": "Negro",
+          "path": "assets/products/iphone-17-negro-view-152d7a5501.png",
+          "sha256": "000bd0b91461fdc5b8cdcb8d7c246efc56095d7c5d300a29a8ee0f81a26ee423",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17-black-front.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-17/",
+          "credit": "Swappie",
+          "label": "Frente",
+          "model": "iPhone 17",
+          "color": "Negro",
+          "path": "assets/products/iphone-17-negro-view-aaaaf8b152.png",
+          "sha256": "34eaa5fea6eb0142c8077ac057eee05c3bb768b11e7bc94ae108e58806d30dd8",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        }
+      ]
     },
     "iPhone 18 Pro Max|Borgoña": {
       "model": "iPhone 18 Pro Max",
@@ -11668,24 +11898,9 @@
       "color": "Color por confirmar",
       "reason": "Color sin confirmar"
     },
-    "iPhone 16 Pro Max|Plata": {
-      "model": "iPhone 16 Pro Max",
-      "color": "Plata",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
     "iPhone 17 Air|Plata": {
       "model": "iPhone 17 Air",
       "color": "Plata",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 12|Verde menta": {
-      "model": "iPhone 12",
-      "color": "Verde menta",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 17|Lila": {
-      "model": "iPhone 17",
-      "color": "Lila",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }

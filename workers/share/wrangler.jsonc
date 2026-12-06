@@ -1,0 +1,41 @@
+{
+  // Matches the deployed script `lunivo-share`. Deploy: npx wrangler@4.160.1 deploy
+  "name": "lunivo-share",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": false,
+  "services": [
+    { "binding": "ASSETS", "service": "empty-sunset-29f9" },
+    { "binding": "INVENTORY", "service": "lunivo-inventory" }
+  ],
+  "kv_namespaces": [{ "binding": "BACKUP", "id": "7ed00824b2404dc483351253793291b1" }],
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "routes": [
+    { "pattern": "lunivosv.com/equipo/*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/share-pages.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/catalog.js*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/styles.css*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/inventory.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/customizations.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/listing.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/admin*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/og/*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/product-images.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/assets/products/iphone-17-negro*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/assets/products/iphone-17-lila*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/assets/products/iphone-16-pro-max-plata*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/equipo/*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/share-pages.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/catalog.js*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/styles.css*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/inventory.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/customizations.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/listing.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/admin*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/og/*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/product-images.json*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/assets/products/iphone-17-negro*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/assets/products/iphone-17-lila*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/assets/products/iphone-16-pro-max-plata*", "zone_name": "lunivosv.com" }
+  ]
+}

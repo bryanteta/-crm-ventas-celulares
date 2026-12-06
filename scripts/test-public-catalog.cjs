@@ -5,11 +5,13 @@ const fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
- const data=JSON.parse(fs.readFileSync('catalogo/inventory.json','utf8'));
+ const fixtures=require('./catalog-test-fixtures.cjs'),data=fixtures.frozenInventory();
+ // Every page reads the frozen inventory; a page's own inventory.json route still wins.
+ const newPage=browser.newPage.bind(browser);browser.newPage=async options=>{const p=await newPage(options);await fixtures.withFrozenInventory(p,data);return p;};
  const page=await browser.newPage({viewport:{width:1280,height:900}});
  const errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
- await page.route('**/inventory-source.json',r=>r.fulfill({json:{version:1,endpoint:''}}));
+
  await page.goto(base);await page.waitForFunction(()=>document.querySelector('#products').getAttribute('aria-busy')==='false');
  assert.equal(await page.locator('#headline').innerText(),'Recíbelo\nRevísalo\nPaga');assert.match(await page.locator('.hero-delivery-note').innerText(),/Pago contra entrega.*•.*Sin anticipos/);
  const selectedHero=await page.locator('.hero-pick:not([hidden])').evaluateAll(cards=>cards.map(c=>({id:c.dataset.productId,model:c.dataset.featuredModel,color:c.dataset.featuredColor,reference:c.dataset.reference,src:c.querySelector('img').getAttribute('src'),alt:c.querySelector('img').alt})));
@@ -44,7 +46,8 @@ const fs=require('node:fs');
  assert((await page.locator('.card h3').allTextContents()).every(s=>s.startsWith('Samsung')));
  await page.getByRole('button',{name:'iPhone',exact:true}).click();
  assert((await page.locator('.card h3').allTextContents()).every(s=>s.startsWith('iPhone')));
- await page.locator('#capacity').selectOption('128 GB');
+ // Capacity is found through the search box (see the note on retired selectors below).
+ await page.locator('#search').fill('128 GB');
  assert((await page.locator('.card .summary').allTextContents()).every(s=>s.includes('128 GB')));
  await page.locator('#search').fill('iPhone 13 Pro');
  assert(await page.locator('.card').count()>0);
@@ -60,9 +63,8 @@ const fs=require('node:fs');
  await page.keyboard.press('Escape');assert.equal(await page.locator('#details').isVisible(),false);
  await page.locator('#search').fill('noexistezz');assert(await page.locator('#empty').isVisible());
  await page.locator('#reset').click();assert.equal(await page.locator('.card').count(),count);
- await page.locator('#sort').selectOption('low');
- const prices=await page.locator('.card .price').allTextContents();const nums=prices.map(s=>Number(s.replace(/[^\d.]/g,'')));assert.deepEqual(nums,[...nums].sort((a,b)=>a-b));
- await page.locator('#sort').selectOption('model');
+ // docs/public-catalog.md: capacity and sort selectors were retired; the catalog stays ordered by generation.
+ assert.equal(await page.locator('#capacity, #sort').count(),0);
  
  await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-catalogo-escritorio.png')});
  for(const width of [320,412,840]){
@@ -99,7 +101,7 @@ const fs=require('node:fs');
  await missingImage.locator('#hero-signature').waitFor();assert(await missingImage.locator('#hero-signature').isVisible());
  const noStock=await browser.newPage();await noStock.route('**/inventory.json',r=>r.fulfill({json:{...data,products:[]}}));await noStock.goto(base);await noStock.locator('#empty').waitFor();assert.equal(await noStock.locator('.hero-pick:visible').count(),0);assert(await noStock.locator('#hero-signature').isVisible());
  const stale=await browser.newPage();
- await stale.route('**/inventory.json',r=>r.fulfill({json:{...data,updatedAt:'2020-01-01T00:00:00Z'}}));
+ await stale.route('**/inventory.json',r=>r.fulfill({json:fixtures.frozenInventory(Date.parse('2020-01-01T00:00:00Z'))}));
  await stale.goto(base);await stale.locator('.card').first().waitFor();assert.equal(await stale.locator('#notice').isVisible(),false);assert((await stale.locator('.availability').first().textContent()).includes('Consultar'));
  const malicious=await browser.newPage();
  await malicious.route('**/inventory.json',r=>r.fulfill({json:{...data,products:[{...data.products[0],model:'<img src=x onerror=alert(1)>'}]}}));
@@ -109,12 +111,12 @@ const fs=require('node:fs');
  let calls=0,fail=false;
  await auto.route('**/inventory.json',async r=>{calls++;if(fail)return r.fulfill({status:503,body:'temporary failure'});return r.fulfill({json:{...data,updatedAt:new Date().toISOString()}});});
  await auto.goto(base);await auto.locator('.card').first().waitFor();
- await auto.getByRole('button',{name:'Samsung',exact:true}).click();await auto.locator('#capacity').selectOption('128 GB');
+ await auto.getByRole('button',{name:'Samsung',exact:true}).click();await auto.locator('#search').fill('128 GB');
  const filtered=await auto.locator('.card h3').allTextContents();
  await auto.locator('.view').first().click();const chosen=await auto.locator('#variant').inputValue(),shownPrice=await auto.locator('#detail-price').textContent(),before=calls;
  await auto.clock.fastForward(5*60*1000);assert.equal(calls,before);assert.equal(await auto.locator('#variant').inputValue(),chosen);assert.equal(await auto.locator('#detail-price').textContent(),shownPrice);
  await auto.locator('#close').click();await auto.clock.fastForward(5*60*1000);await auto.waitForFunction(()=>document.querySelector('#products').getAttribute('aria-busy')==='false');
- assert(calls>before);assert.deepEqual(await auto.locator('.card h3').allTextContents(),filtered);assert.equal(await auto.locator('#capacity').inputValue(),'128 GB');
+ assert(calls>before);assert.deepEqual(await auto.locator('.card h3').allTextContents(),filtered);assert.equal(await auto.locator('#search').inputValue(),'128 GB');
  fail=true;await auto.clock.fastForward(5*60*1000);await auto.locator('#notice').waitFor();assert.deepEqual(await auto.locator('.card h3').allTextContents(),filtered);
  assert((await auto.locator('#notice').textContent()).includes('lista anterior'));
  await browser.close();console.log('Public catalog: separate variant cards, official images, image fallback, filters, prices, contact, responsive layouts, privacy of requests, retry, stale, automatic refresh, dialog preservation, offline fallback and text safety passed.');

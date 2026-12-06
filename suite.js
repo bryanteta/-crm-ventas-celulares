@@ -241,8 +241,12 @@
             (o.ownerId ? ' · ' + core.ownerName(o.ownerId) : '') +
             ' · ' +
             money(o.price) +
-            (o.quantity === 0 ? ' · Agotado' : ''),
-          o.quantity === 0,
+            (window.LunivoFeeds.blocked(o)
+              ? ' · No disponible (Split en pausa)'
+              : o.quantity === 0
+                ? ' · Agotado'
+                : ''),
+          o.quantity === 0 || window.LunivoFeeds.blocked(o),
         ])
     );
   }
@@ -641,6 +645,8 @@
       if (stockId && (!item || item.model !== values.model || item.cost !== core.money(values.cost)))
         throw Error('El inventario cambió. Selecciona de nuevo el producto.');
       const offer = data.offers.find((o) => o.id === $('#sale-offer').value);
+      if (source === 'offer' && window.LunivoFeeds.blocked(offer))
+        throw Object.assign(Error(window.LunivoFeeds.SPLIT_SALE_BLOCKED), { fieldId: 'sale-offer' });
       if (source === 'offer' && offer?.quantity === 0)
         throw Object.assign(Error('Esta oferta está agotada. Elige otra del proveedor o cambia a Manual.'), {
           fieldId: 'sale-offer',
@@ -1291,6 +1297,10 @@
     sellStock,
     prepare: (o) => window.LunivoPrepared.open(o),
     sellOffer(o) {
+      if (window.LunivoFeeds.blocked(o)) {
+        notice(window.LunivoFeeds.SPLIT_SALE_BLOCKED, 'error');
+        return;
+      }
       if (formId && read().sales.find((r) => r.id === formId)?.status !== 'Borrador') resetSale();
       fillLookups(read());
       $('#sale-offer').value = o.id;

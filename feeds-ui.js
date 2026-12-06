@@ -6,6 +6,9 @@ let api=null,scope=null,bootstrapAttempted=false,keyKnown=false,configured=false
 // Mientras el lector nativo no se migre, la app no consulta Split y conserva la última lista guardada.
 // Las pruebas del flujo nativo lo reactivan con window.LunivoSplitFeedEnabled=true. Ver android/README.md.
 const splitPaused=window.LunivoSplitFeedEnabled!==true,SPLIT_PAUSED='Actualización de Split en pausa: Split cambió su sistema de revendedores. Se muestra la última lista guardada; consulta el stock vigente de Split en la web.';
+// Con la lista de Split congelada, sus equipos no se venden ni se preparan: el stock guardado puede estar vendido.
+const SPLIT_SALE_BLOCKED='No disponible: la actualización de Split está en pausa y su lista guardada puede estar desactualizada. Confirma el equipo en la web de Split y registra la venta como Manual.';
+function blocked(o){return splitPaused&&Boolean(o)&&o.source==='feed'&&o.feedProvider==='split';}
 let errors={},working=new Set(),attempted=new Map(),keyWorking=false,keyVersion=0,keyProblem='';const pending=new Map(),TTL=10*60*1000;
 const account=()=>window.LunivoStore.account()||'local',active=()=>['#ventas','#ventas/proveedores','#ventas/inventario'].includes(location.hash.split('?')[0]);
 function native(type,fields={},slow='El proveedor tardó demasiado. Se conserva la lista guardada.'){
@@ -51,5 +54,5 @@ $('#split-feed-form').addEventListener('submit',async event=>{event.preventDefau
 $('#split-feed-forget').addEventListener('click',async()=>{if(!api||!api.ready()||keyWorking)return;ensureScope();const expected=scope,version=++keyVersion;keyWorking=true;keyProblem='';paint(api.read());try{await native('clearKey');if(current(expected)&&version===keyVersion){configured=false;keyKnown=true;delete errors.split;}}catch(e){if(current(expected)&&version===keyVersion)keyProblem=e.message;}finally{if(current(expected)&&version===keyVersion){keyWorking=false;paint(api.read());}}});
 for(const type of['hashchange','lunivo-cloud'])window.addEventListener(type,()=>{if(api){try{render(api.read());}catch{/* The suite reports damaged data. */}}});
 // The web price module shares this channel so both use one reply handler and account scope.
-window.LunivoFeeds={connect(value){api=value;},render,native(type,fields,slow){if(!api||!api.ready())return Promise.reject(Error('Espera a que termine de cargar la app.'));ensureScope();return native(type,fields,slow);},available:()=>Boolean(bridge)};
+window.LunivoFeeds={connect(value){api=value;},render,native(type,fields,slow){if(!api||!api.ready())return Promise.reject(Error('Espera a que termine de cargar la app.'));ensureScope();return native(type,fields,slow);},available:()=>Boolean(bridge),splitPaused:()=>splitPaused,blocked,SPLIT_SALE_BLOCKED};
 })();

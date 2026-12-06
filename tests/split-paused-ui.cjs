@@ -51,6 +51,8 @@ const PAUSED = /Actualización de Split en pausa: Split cambió su sistema de re
       ({ samuel, split }) => {
         // A phone that already saved its Split key: before the pause it refreshed Split on its own.
         window.feedMock = { requests: [], configured: true };
+        window.notices = [];
+        addEventListener('lunivo-notice', (e) => notices.push(e.detail));
         window.LunivoInventoryAndroid = {
           postMessage(raw) {
             const r = JSON.parse(raw);
@@ -120,6 +122,85 @@ const PAUSED = /Actualización de Split en pausa: Split cambió su sistema de re
     );
     a.equal(await p.locator('#offers-list .suite-offer').count(), 3, 'Split and Samuel devices stay listed');
 
+    // The saved Split list may already be sold: its devices are listed as unavailable and cannot be
+    // prepared or used in a sale. Samuel devices keep working.
+    const BLOCKED = /No disponible: la actualización de Split está en pausa/;
+    const splitCards = p.locator('#offers-list .suite-offer[data-provider="split"]');
+    a.equal(await splitCards.count(), 2);
+    for (let i = 0; i < 2; i++) {
+      const card = splitCards.nth(i);
+      a.equal(await card.getAttribute('data-split-paused'), 'true');
+      a.equal(await card.locator('.device-card-status').textContent(), 'No disponible · Split en pausa');
+      a.equal(await card.locator('.device-card-status.is-empty').count(), 1);
+      a.equal(
+        await card.getByRole('button', { name: 'Preparar con mi precio', includeHidden: true }).isDisabled(),
+        true
+      );
+      a.equal(
+        await card.getByRole('button', { name: 'Usar en venta', includeHidden: true }).isDisabled(),
+        true
+      );
+      a.match(await card.locator('.split-paused-hint').textContent(), BLOCKED);
+    }
+    const samuelCard = p.locator('#offers-list .suite-offer[data-provider="samuel"]').first();
+    a.equal(await samuelCard.getAttribute('data-split-paused'), null);
+    a.equal(
+      await samuelCard.getByRole('button', { name: 'Usar en venta', includeHidden: true }).isDisabled(),
+      false
+    );
+
+    // Calling the actions directly (stale button, old draft) is refused too and nothing opens.
+    const splitIds = kept.map((o) => o.id);
+    await p.evaluate((id) => {
+      const o = LunivoProviders.rows(JSON.parse(LunivoSuiteStore.peek('lunivo-suite-preview-v1:local'))).find(
+        (r) => r.id === id
+      );
+      LunivoPrepared.open(o);
+    }, splitIds[0]);
+    a.equal(await p.locator('#prepared-device[open]').count(), 0);
+    a.match((await p.evaluate(() => notices.at(-1)?.message)) || '', BLOCKED);
+
+    // New sale: the Split options are disabled and labelled; forcing one is rejected on confirm.
+    await p.evaluate(() => (location.hash = '#ventas/nueva'));
+    await p.locator('#sales-entry').waitFor();
+    await p.locator('#sale-origin').selectOption('offer');
+    for (const id of splitIds) {
+      const option = p.locator(`#sale-offer option[value="${id}"]`);
+      a.equal(
+        await option.evaluate((el) => el.disabled),
+        true,
+        `Split option disabled: ${await option.textContent()}`
+      );
+      a.match(await option.textContent(), /No disponible \(Split en pausa\)/);
+    }
+    const salesBefore = (await read()).sales.length;
+    await p.evaluate((id) => {
+      const select = document.querySelector('#sale-offer');
+      select.value = id;
+      select.dispatchEvent(new Event('change'));
+    }, splitIds[0]);
+    for (const [k, v] of Object.entries({ client: 'Cliente Split', price: '500' }))
+      await p.locator(`#sale-form [name=${k}]`).fill(v);
+    await p.locator('#sale-confirm').click();
+    await p.waitForFunction(() => /Split está en pausa/.test(notices.at(-1)?.message || ''));
+    a.equal((await read()).sales.length, salesBefore, 'no sale is recorded with the stale Split list');
+    a.equal(await p.evaluate(() => document.activeElement?.id), 'sale-offer');
+
+    // The same form still sells a Samuel device.
+    const samuelId = (await read()).offers.find((o) => o.feedProvider === 'samuel' && o.quantity > 0).id;
+    await p.locator('#sale-offer').selectOption(samuelId);
+    await p.locator('#sale-form [name=price]').fill('500');
+    await p.locator('#sale-confirm').click();
+    await p.locator('#sale-detail').waitFor();
+    a.equal((await read()).sales.length, salesBefore + 1);
+    a.equal((await read()).sales.at(-1).offerId, samuelId);
+    await p.evaluate(() => (location.hash = '#ventas/proveedores'));
+    await p.locator('#offers-list .suite-offer').first().waitFor();
+    await p.screenshot({
+      path: require('./artifacts.cjs').path('lunivo-split-pausado-no-disponible.png'),
+      fullPage: true,
+    });
+
     // Settings explains the pause where the Split key is managed, without offering "Conectar Split".
     await p.locator('#suite-settings').click();
     await p.locator('#feed-settings').waitFor();
@@ -134,7 +215,7 @@ const PAUSED = /Actualización de Split en pausa: Split cambió su sistema de re
     });
     a.deepEqual(errors, []);
     console.log(
-      'PASS Split en pausa: sin consultas automáticas ni manuales, lista guardada intacta, aviso visible; Samuel sigue actualizándose'
+      'PASS Split en pausa: sin consultas automáticas ni manuales, lista guardada intacta, aviso visible; equipos Split no disponibles para preparar ni vender; Samuel sigue actualizándose y vendiéndose'
     );
   } finally {
     await b.close();

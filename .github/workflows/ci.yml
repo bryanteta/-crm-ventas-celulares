@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      # Fails the job if a file over 5 MB or prod.keys/title.keys is committed.
+      - name: Archivos versionados (máx. 5 MB, sin claves)
+        run: npm run check:files
       # Firestore emulator and the Java business engine suites.
       - uses: actions/setup-java@v4
         with:

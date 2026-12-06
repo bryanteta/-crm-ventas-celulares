@@ -49,6 +49,7 @@ export default [
     files: [
       'scripts/test-ui-all.cjs',
       'scripts/sync-version.cjs',
+      'scripts/check-repo-files.cjs',
       'tests/version.test.cjs',
       'tests/suite-store.test.cjs',
       'tests/business-config.test.cjs',

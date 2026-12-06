@@ -19,6 +19,7 @@
     "lint": "eslint .",
     "format": "prettier --write business-config.js sales-core.js receipt-core.js app.js suite.js suite-store.js data-store.js",
     "format:check": "prettier --check business-config.js sales-core.js receipt-core.js app.js suite.js suite-store.js data-store.js",
+    "check:files": "node scripts/check-repo-files.cjs",
     "version:sync": "node scripts/sync-version.cjs"
   },
   "devDependencies": {

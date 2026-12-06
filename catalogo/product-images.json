@@ -9736,6 +9736,26 @@
           "width": 1200,
           "height": 1199,
           "singleDevice": true
+        },
+        {
+          "model": "iPhone 16 Pro Max",
+          "color": "Plata",
+          "officialColor": "whitetitanium",
+          "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pro-max-whitetitanium-select_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "credit": "Apple",
+          "label": "Detalle de cámaras",
+          "singleDevice": true,
+          "path": "assets/products/iphone-16-pro-max-plata-apple-camera-detail.jpg",
+          "sha256": "86ec6aba4912d57d2aa514f8babb72ef0625d3a216e5969f642b7da8a0eb5eff",
+          "width": 1200,
+          "height": 1200,
+          "framing": {
+            "x": 220,
+            "y": 350,
+            "width": 760,
+            "height": 512
+          }
         }
       ],
       "galleryRejectedSources": [

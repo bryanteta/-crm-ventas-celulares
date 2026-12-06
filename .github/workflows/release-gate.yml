@@ -80,6 +80,9 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
+          # Phone density: c_foldingKeepsDraftAndNativeSafeArea resizes with `wm size` in pixels
+          # and expects phone-sized CSS widths.
+          profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: android

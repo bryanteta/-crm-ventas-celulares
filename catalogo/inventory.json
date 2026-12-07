@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-07T02:52:21.668Z",
+  "updatedAt": "2026-12-07T13:07:24.763Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -113,28 +113,6 @@
         "S"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "7cefedcc54922ad43f7b",
-      "manufacturer": "Apple",
-      "model": "iPhone 11 Pro Max",
-      "capacity": "64 GB",
-      "color": "Verde",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 40000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-12T03:15:48.367Z"
     },
     {
       "id": "0130a2f350f82daa2789",
@@ -977,28 +955,6 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "9c33b1cff42383b0d379",
-      "manufacturer": "Apple",
-      "model": "iPhone 14",
-      "capacity": "256 GB",
-      "color": "Lila",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 52000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
       "id": "4004b6f2b5c93a58cef1",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro Max",
@@ -1079,28 +1035,6 @@
       "box": true,
       "ram": "",
       "priceCents": 64500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-30T23:40:50.581Z"
-    },
-    {
-      "id": "66781c66d49477e1547a",
-      "manufacturer": "Apple",
-      "model": "iPhone 15",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 65500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -1217,6 +1151,28 @@
         "T"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
+    },
+    {
+      "id": "046afddfd5920d9ffe16",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro",
+      "capacity": "128 GB",
+      "color": "Titanio natural",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 72500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-07T13:07:24.763Z"
     },
     {
       "id": "98830cd87fab283c8142",
@@ -1923,7 +1879,7 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "fee33e593e82acca7008",
+      "id": "531d26d163d020795d60",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
@@ -1933,7 +1889,7 @@
       "battery": "89%",
       "observations": [],
       "cycles": null,
-      "sim": "Por confirmar",
+      "sim": "SIM física",
       "box": true,
       "ram": "",
       "priceCents": 91000,
@@ -1942,7 +1898,7 @@
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
+      "addedAt": "2026-12-07T13:07:24.763Z"
     },
     {
       "id": "33540239b4b0da92ecff",

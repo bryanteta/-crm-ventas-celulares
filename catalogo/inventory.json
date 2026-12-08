@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-07T13:07:24.763Z",
+  "updatedAt": "2026-12-08T03:03:52.580Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -115,11 +115,33 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "0130a2f350f82daa2789",
+      "id": "7cefedcc54922ad43f7b",
+      "manufacturer": "Apple",
+      "model": "iPhone 11 Pro Max",
+      "capacity": "64 GB",
+      "color": "Verde",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 40000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-08T03:03:52.580Z"
+    },
+    {
+      "id": "424a86163a2ff5bba356",
       "manufacturer": "Apple",
       "model": "iPhone 12",
       "capacity": "64 GB",
-      "color": "Azul",
+      "color": "Negro",
       "condition": "Seminuevo",
       "grade": "A",
       "battery": "100%",
@@ -137,11 +159,11 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "424a86163a2ff5bba356",
+      "id": "0130a2f350f82daa2789",
       "manufacturer": "Apple",
       "model": "iPhone 12",
       "capacity": "64 GB",
-      "color": "Negro",
+      "color": "Azul",
       "condition": "Seminuevo",
       "grade": "A",
       "battery": "100%",
@@ -199,50 +221,6 @@
       "available": true,
       "sourceInitials": [
         "S"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "df907a9ed21534daa25c",
-      "manufacturer": "Apple",
-      "model": "iPhone 12",
-      "capacity": "128 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "96%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 37500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "733b79578a07eaf868be",
-      "manufacturer": "Apple",
-      "model": "iPhone 12 Pro Max",
-      "capacity": "128 GB",
-      "color": "Dorado",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 43000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
@@ -313,55 +291,11 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "a67c6b00abbdca2a0a14",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "128 GB",
-      "color": "Rojo",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 43000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "f0840daf7ab3b87a9e06",
       "manufacturer": "Apple",
       "model": "iPhone 13",
       "capacity": "128 GB",
       "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 43000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-18T21:04:59.619Z"
-    },
-    {
-      "id": "b838d0283d298b8894de",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "128 GB",
-      "color": "Celeste",
       "condition": "Seminuevo",
       "grade": "A+",
       "battery": "100%",
@@ -393,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -503,7 +437,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 20,
+      "quantity": 19,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1153,28 +1087,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "046afddfd5920d9ffe16",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro",
-      "capacity": "128 GB",
-      "color": "Titanio natural",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 72500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-07T13:07:24.763Z"
-    },
-    {
       "id": "98830cd87fab283c8142",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro",
@@ -1239,6 +1151,30 @@
         "T"
       ],
       "addedAt": "2026-12-03T13:37:09.247Z"
+    },
+    {
+      "id": "868ca4595c105261af84",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A+",
+      "battery": "100%",
+      "observations": [
+        "Aviso de pantalla"
+      ],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 78000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-08T03:03:52.580Z"
     },
     {
       "id": "bb15e16f4e14bf6479d7",
@@ -2121,28 +2057,6 @@
       "addedAt": "2026-11-28T21:48:48.822Z"
     },
     {
-      "id": "e0eddd2cbf72f9e04679",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "99%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 123000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-03T13:37:09.247Z"
-    },
-    {
       "id": "a2cddce3aea277e98913",
       "manufacturer": "Apple",
       "model": "iPhone 17 Pro Max",
@@ -2753,7 +2667,7 @@
       "box": null,
       "ram": "",
       "priceCents": 40500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2846,7 +2760,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 6,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"

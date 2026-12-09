@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-09T00:52:05.041Z",
+  "updatedAt": "2026-12-09T12:19:19.657Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -887,28 +887,6 @@
         "J"
       ],
       "addedAt": "2026-11-13T18:05:51.713Z"
-    },
-    {
-      "id": "6f82b212be4a102bd4e8",
-      "manufacturer": "Apple",
-      "model": "iPhone 15",
-      "capacity": "128 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 64500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-30T23:40:50.581Z"
     },
     {
       "id": "24fd7615f4c7920564b0",

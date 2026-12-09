@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 38,
-  "updatedAt": "2026-12-05T04:50:35.203Z",
+  "revision": 40,
+  "updatedAt": "2026-12-08T15:33:37.878Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -64,7 +64,7 @@
       "images": []
     },
     "9a5ef813ef330d3007509ba547d74a6a": {
-      "priceCents": 175000,
+      "priceCents": 169900,
       "images": []
     },
     "a62490e85f6c63c40290c3562bf7fbae": {
@@ -128,7 +128,7 @@
       "images": []
     },
     "54a5dba0a00a1e9c62da63e5798e9a9e": {
-      "priceCents": 175000,
+      "priceCents": 169900,
       "images": []
     }
   }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-08T14:15:29.686Z",
+  "updatedAt": "2026-12-09T00:52:05.041Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -137,50 +137,6 @@
       "addedAt": "2026-12-08T03:03:52.580Z"
     },
     {
-      "id": "424a86163a2ff5bba356",
-      "manufacturer": "Apple",
-      "model": "iPhone 12",
-      "capacity": "64 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 35500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "0130a2f350f82daa2789",
-      "manufacturer": "Apple",
-      "model": "iPhone 12",
-      "capacity": "64 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 35500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "338adb4677baa78fe11f",
       "manufacturer": "Apple",
       "model": "iPhone 12",
@@ -289,28 +245,6 @@
         "S"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "f0840daf7ab3b87a9e06",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 43000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-18T21:04:59.619Z"
     },
     {
       "id": "35526196d32f1b9fc45e",
@@ -437,7 +371,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 19,
+      "quantity": 18,
       "available": true,
       "sourceInitials": [
         "T"
@@ -511,28 +445,6 @@
       "addedAt": "2026-11-12T03:15:48.367Z"
     },
     {
-      "id": "80fe4a86ba2d13b7894c",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "128 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 46500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-12T20:57:38.337Z"
-    },
-    {
       "id": "94198a401063f9855525",
       "manufacturer": "Apple",
       "model": "iPhone 13",
@@ -601,26 +513,26 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "258488b8c7760d04d3f9",
+      "id": "d54b7d2e774ebc690456",
       "manufacturer": "Apple",
-      "model": "iPhone 13 Mini",
-      "capacity": "256 GB",
-      "color": "Azul",
+      "model": "iPhone 13 Pro",
+      "capacity": "128 GB",
+      "color": "Celeste",
       "condition": "Seminuevo",
-      "grade": "",
+      "grade": "A",
       "battery": "100%",
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
       "box": null,
       "ram": "",
-      "priceCents": 40500,
+      "priceCents": 51500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
-        "S"
+        "T"
       ],
-      "addedAt": "2026-11-18T23:26:26.856Z"
+      "addedAt": "2026-12-09T00:52:05.041Z"
     },
     {
       "id": "fb5ddfdeedb722bec531",
@@ -659,7 +571,7 @@
       "box": null,
       "ram": "",
       "priceCents": 51500,
-      "quantity": 5,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"
@@ -681,7 +593,7 @@
       "box": null,
       "ram": "",
       "priceCents": 51500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -909,6 +821,28 @@
         "S"
       ],
       "addedAt": "2026-11-15T04:12:51.201Z"
+    },
+    {
+      "id": "907ece4410553bd3d7af",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "256 GB",
+      "color": "Blanco",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "SIM física",
+      "box": null,
+      "ram": "",
+      "priceCents": 73000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-09T00:52:05.041Z"
     },
     {
       "id": "0942efec16ed0ca4a4f4",
@@ -1615,28 +1549,6 @@
       "addedAt": "2026-11-14T16:05:44.671Z"
     },
     {
-      "id": "00eeff535ee235a710ca",
-      "manufacturer": "Apple",
-      "model": "iPhone 16",
-      "capacity": "128 GB",
-      "color": "Rosado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "89%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 73500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-30T23:40:50.581Z"
-    },
-    {
       "id": "2933f275669a06bc68d5",
       "manufacturer": "Apple",
       "model": "iPhone 16",
@@ -1857,6 +1769,28 @@
         "J"
       ],
       "addedAt": "2026-11-09T08:39:48.595Z"
+    },
+    {
+      "id": "59e096f2c385a8094019",
+      "manufacturer": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "capacity": "256 GB",
+      "color": "Titanio desierto",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "89%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 92000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-09T00:52:05.041Z"
     },
     {
       "id": "8a9d7572bea0b2a45ef5",
@@ -2233,29 +2167,7 @@
       "addedAt": "2026-11-26T23:16:35.759Z"
     },
     {
-      "id": "e3e15656b23bf572f8d4",
-      "manufacturer": "Apple",
-      "model": "iPhone 18 Pro",
-      "capacity": "256 GB",
-      "color": "Celeste",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 158500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "dc0bbae54abdb132435c",
+      "id": "056ad96e838c2224fbee",
       "manufacturer": "Apple",
       "model": "iPhone 18 Pro Max",
       "capacity": "256 GB",
@@ -2268,7 +2180,7 @@
       "sim": "Por confirmar",
       "box": null,
       "ram": "",
-      "priceCents": 173000,
+      "priceCents": 168000,
       "quantity": 9,
       "available": true,
       "sourceInitials": [
@@ -2277,7 +2189,7 @@
       "addedAt": "2026-11-12T20:57:38.337Z"
     },
     {
-      "id": "b079f81b35b53cd4868f",
+      "id": "491e9a0a623b3c24ef9c",
       "manufacturer": "Apple",
       "model": "iPhone 18 Pro Max",
       "capacity": "256 GB",
@@ -2290,7 +2202,7 @@
       "sim": "Por confirmar",
       "box": null,
       "ram": "",
-      "priceCents": 173000,
+      "priceCents": 168000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -2746,28 +2658,6 @@
       "addedAt": "2026-11-11T21:03:51.273Z"
     },
     {
-      "id": "d865dd4ec09e8ec46a7c",
-      "manufacturer": "Samsung",
-      "model": "Samsung S24 Ultra",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Open Box",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 81000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-21T21:43:50.280Z"
-    },
-    {
       "id": "f65453e09ecaa0e3b877",
       "manufacturer": "Samsung",
       "model": "Samsung S24 Ultra",
@@ -2876,28 +2766,6 @@
         "T"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "e2b24c03285e4eed33ae",
-      "manufacturer": "Samsung",
-      "model": "Samsung S25 Ultra",
-      "capacity": "256 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 87000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "c129e4db3cf8f9d653c0",

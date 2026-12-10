@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-10T03:25:39.656Z",
+  "updatedAt": "2026-12-10T18:53:03.013Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -823,6 +823,94 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
+      "id": "0a3749e4b367cb60c67f",
+      "manufacturer": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 59500,
+      "quantity": 9,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
+      "id": "3300137e4e30eba9b27e",
+      "manufacturer": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "capacity": "128 GB",
+      "color": "Celeste",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 59500,
+      "quantity": 4,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
+      "id": "bd58c307d57f383405ab",
+      "manufacturer": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "capacity": "128 GB",
+      "color": "Dorado",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 59500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
+      "id": "d997a467a613c1e85563",
+      "manufacturer": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "capacity": "128 GB",
+      "color": "Blanco",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 59500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
       "id": "16cb065e23393843ed53",
       "manufacturer": "Apple",
       "model": "iPhone 14",
@@ -845,6 +933,28 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
+      "id": "76c2d2b1e20afe8cc8c1",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 58000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
       "id": "dece5148847f90bf8a30",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro",
@@ -865,6 +975,50 @@
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
+    },
+    {
+      "id": "9ee3529b29ffbc284cdd",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 68000,
+      "quantity": 3,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
+      "id": "ece29a61aedb4d110113",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "128 GB",
+      "color": "Morado",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 68000,
+      "quantity": 13,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-10T18:53:03.013Z"
     },
     {
       "id": "4004b6f2b5c93a58cef1",
@@ -991,7 +1145,7 @@
       "box": null,
       "ram": "",
       "priceCents": 63000,
-      "quantity": 12,
+      "quantity": 11,
       "available": true,
       "sourceInitials": [
         "T"
@@ -3118,28 +3272,6 @@
         "S"
       ],
       "addedAt": "2026-11-12T03:15:48.367Z"
-    },
-    {
-      "id": "19d458102e7a9f2b95dd",
-      "manufacturer": "Samsung",
-      "model": "Samsung S26 Ultra",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 121000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-30T23:40:50.581Z"
     },
     {
       "id": "5b6454d8de919caed88b",

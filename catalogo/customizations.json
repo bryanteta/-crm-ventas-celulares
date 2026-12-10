@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 40,
-  "updatedAt": "2026-12-08T15:33:37.878Z",
+  "revision": 41,
+  "updatedAt": "2026-12-09T13:29:28.550Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -129,6 +129,10 @@
     },
     "54a5dba0a00a1e9c62da63e5798e9a9e": {
       "priceCents": 169900,
+      "images": []
+    },
+    "81f8acbbb526fc6f9d08986ea4d9bc43": {
+      "priceCents": 69900,
       "images": []
     }
   }

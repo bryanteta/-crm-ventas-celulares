@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-10T18:53:03.013Z",
+  "updatedAt": "2026-12-11T09:42:18.007Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -393,7 +393,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -779,28 +779,6 @@
       "addedAt": "2026-11-21T16:23:49.472Z"
     },
     {
-      "id": "45b6928ca5d4ed816299",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "512 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 57500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "8e110b00eb933cc837d5",
       "manufacturer": "Apple",
       "model": "iPhone 13 Pro Max",
@@ -955,28 +933,6 @@
       "addedAt": "2026-12-10T18:53:03.013Z"
     },
     {
-      "id": "dece5148847f90bf8a30",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro",
-      "capacity": "256 GB",
-      "color": "Dorado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 63000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-10T03:25:39.656Z"
-    },
-    {
       "id": "9ee3529b29ffbc284cdd",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro Max",
@@ -1013,7 +969,7 @@
       "box": null,
       "ram": "",
       "priceCents": 68000,
-      "quantity": 13,
+      "quantity": 12,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1747,28 +1703,6 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "802bf05da13844ea8120",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "512 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 137,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 85000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-30T23:40:50.581Z"
-    },
-    {
       "id": "2f4a9be93644493d519c",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
@@ -2247,7 +2181,7 @@
       "box": null,
       "ram": "",
       "priceCents": 98000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2473,28 +2407,6 @@
         "T"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "0c9254888a6a55f8dcec",
-      "manufacturer": "Apple",
-      "model": "iPhone 18 Pro",
-      "capacity": "256 GB",
-      "color": "Borgoña",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 5,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 149000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-26T23:16:35.759Z"
     },
     {
       "id": "056ad96e838c2224fbee",
@@ -2819,7 +2731,7 @@
       "box": null,
       "ram": "",
       "priceCents": 29000,
-      "quantity": 9,
+      "quantity": 8,
       "available": true,
       "sourceInitials": [
         "T"
@@ -3142,7 +3054,7 @@
       "addedAt": "2026-11-09T19:10:27.086Z"
     },
     {
-      "id": "c649ef0aefc53eb7a680",
+      "id": "e58347eb72d5bdb8de95",
       "manufacturer": "Samsung",
       "model": "Samsung S26",
       "capacity": "256 GB",
@@ -3155,7 +3067,7 @@
       "sim": "Por confirmar",
       "box": null,
       "ram": "12 GB",
-      "priceCents": 74000,
+      "priceCents": 73000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [

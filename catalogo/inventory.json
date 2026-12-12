@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-11T09:42:18.007Z",
+  "updatedAt": "2026-12-12T02:55:07.066Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -291,28 +291,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "35526196d32f1b9fc45e",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "128 GB",
-      "color": "Verde",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 43000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "c69b47ddb118eac6d063",
       "manufacturer": "Apple",
       "model": "iPhone 13",
@@ -349,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 17,
+      "quantity": 16,
       "available": true,
       "sourceInitials": [
         "T"
@@ -371,7 +349,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 7,
+      "quantity": 6,
       "available": true,
       "sourceInitials": [
         "T"
@@ -415,7 +393,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 17,
+      "quantity": 15,
       "available": true,
       "sourceInitials": [
         "T"
@@ -557,28 +535,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "d54b7d2e774ebc690456",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "128 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 51500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-09T00:52:05.041Z"
-    },
-    {
       "id": "fb5ddfdeedb722bec531",
       "manufacturer": "Apple",
       "model": "iPhone 13 Pro",
@@ -616,28 +572,6 @@
       "ram": "",
       "priceCents": 51500,
       "quantity": 4,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-02T11:17:20.941Z"
-    },
-    {
-      "id": "36711028bc785039ed9d",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "128 GB",
-      "color": "Verde",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 51500,
-      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2233,28 +2167,6 @@
       "addedAt": "2026-11-28T21:48:48.822Z"
     },
     {
-      "id": "a2cddce3aea277e98913",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Anaranjado",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "98%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 123000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-03T13:37:09.247Z"
-    },
-    {
       "id": "9eb562cbfe093f959385",
       "manufacturer": "Apple",
       "model": "iPhone 17 Pro Max",
@@ -2343,28 +2255,6 @@
       "addedAt": "2026-11-26T23:16:35.759Z"
     },
     {
-      "id": "5bfece2c62e495b4e425",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "97%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 128500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-26T23:16:35.759Z"
-    },
-    {
       "id": "9b7fb1936e4b2d96102e",
       "manufacturer": "Apple",
       "model": "iPhone 17 Pro Max",
@@ -2423,7 +2313,7 @@
       "box": null,
       "ram": "",
       "priceCents": 168000,
-      "quantity": 9,
+      "quantity": 8,
       "available": true,
       "sourceInitials": [
         "T"

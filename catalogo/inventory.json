@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-13T07:31:03.629Z",
+  "updatedAt": "2026-12-13T23:06:11.754Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -1569,6 +1569,28 @@
         "S"
       ],
       "addedAt": "2026-11-15T04:12:51.201Z"
+    },
+    {
+      "id": "802bf05da13844ea8120",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "512 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 137,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 85000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-13T23:06:11.754Z"
     },
     {
       "id": "2f4a9be93644493d519c",

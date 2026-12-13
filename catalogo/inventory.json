@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-12T17:59:40.925Z",
+  "updatedAt": "2026-12-13T07:31:03.629Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -350,28 +350,6 @@
       "ram": "",
       "priceCents": 45500,
       "quantity": 6,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-18T21:04:59.619Z"
-    },
-    {
-      "id": "8089b92f86d26f691dc5",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "256 GB",
-      "color": "Rosado",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 45500,
-      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1519,7 +1497,7 @@
       "box": true,
       "ram": "",
       "priceCents": 84000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
@@ -2255,28 +2233,6 @@
       "addedAt": "2026-11-12T20:57:38.337Z"
     },
     {
-      "id": "491e9a0a623b3c24ef9c",
-      "manufacturer": "Apple",
-      "model": "iPhone 18 Pro Max",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 168000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-27T23:38:16.259Z"
-    },
-    {
       "id": "cf71d0758e28902abff5",
       "manufacturer": "Apple",
       "model": "iPhone 18 Pro Max",
@@ -2810,28 +2766,6 @@
         "T"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "c129e4db3cf8f9d653c0",
-      "manufacturer": "Samsung",
-      "model": "Samsung S25 Ultra",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 105500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "87d950bbd7740111107e",

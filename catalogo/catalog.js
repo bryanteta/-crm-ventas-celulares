@@ -321,10 +321,16 @@
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(specs));
     return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24);
   }
-  async function shareDevice(device){
-    const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('equipo',device.id);url.searchParams.set('version',deviceSignatures.get(device.id));
+  // Link that opens this exact device; shared by the share button and the WhatsApp message.
+  function deviceLink(device){
+    const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('equipo',device.id);
+    if(deviceSignatures.has(device.id))url.searchParams.set('version',deviceSignatures.get(device.id));
     const preview=previewPages[device.id];
     if(preview&&preview.path==='/equipo/'+device.id+'/'){url.pathname=preview.path;url.searchParams.delete('equipo');}
+    return url;
+  }
+  async function shareDevice(device){
+    const url=deviceLink(device);
     if(navigator.share){try{await navigator.share({title:device.model+' · '+device.capacity+' · '+device.color,url:url.href});return;}catch(error){if(error.name==='AbortError')return;}}
     try{await navigator.clipboard.writeText(url.href);shareStatus('Enlace copiado. Ya puedes compartirlo.');}
     catch{window.prompt('Copia el enlace de este dispositivo:',url.href);}
@@ -469,7 +475,8 @@
     if(p.sim&&p.sim!=='Por confirmar')deviceLines.push('📶 '+p.sim);
     if(typeof p.box==='boolean')deviceLines.push('📦 '+(p.box?'Con caja':'Sin caja'));
     if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));
-    const text=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:',deviceLines.join('\n'),paymentLines.join('\n'),'¿Cómo realizo la compra?'].join('\n\n');
+    // The link lets Lunivo find the exact device the customer asked about.
+    const text=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:',deviceLines.join('\n'),'🔗 Ver equipo: '+deviceLink(p).href,paymentLines.join('\n'),'¿Cómo realizo la compra?'].join('\n\n');
     // The direct endpoint preserves Unicode when the short-link redirect does not.
     $('#consult').href='https://api.whatsapp.com/send?phone=50376241930&text='+encodeURIComponent(text);
   }

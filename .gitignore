@@ -41,3 +41,7 @@ title.keys
 # APKs are published in the lunivo-updates branch (folders vX.Y.Z/ at its root,
 # see docs/github-updates.md); nothing here may ignore them.
 !lunivo-updates/**/*.apk
+
+# Preview images made by workers/share/og (uploaded to KV, not kept in Git).
+/workers/share/og/out/
+/workers/share/og/out-square/

@@ -156,6 +156,17 @@ async function previewCards(env){
   try{cardIndex=new Set((await env.BACKUP.get('og:index','json'))||[]);cardIndexAt=Date.now();}catch{cardIndex=cardIndex||new Set();}
   return cardIndex;
 }
+// Square 800x800 versions (og:sq-<photo>, listed in og:square-index) for WhatsApp:
+// its small preview crops wide images to a centered square, cutting the phone
+// and the text. Made with og/make-square.cjs; raise squareVersion after remaking them.
+const squareVersion=1;
+let squareIndex=null,squareIndexAt=0;
+async function squareCards(env){
+  if(squareIndex&&Date.now()-squareIndexAt<10*60*1000)return squareIndex;
+  try{squareIndex=new Set((await env.BACKUP.get('og:square-index','json'))||[]);squareIndexAt=Date.now();}catch{squareIndex=squareIndex||new Set();}
+  return squareIndex;
+}
+const isWhatsApp=request=>/WhatsApp/i.test(request.headers.get('user-agent')||'');
 // Product photos added after the last publish of the static site live in KV:
 // each file under img:<file> and their entries in img:manifest. They are merged
 // into product-images.json (the published entries win) and served from
@@ -195,7 +206,7 @@ async function productPhoto(request,env,ctx,name,extension){
 }
 
 async function previewImage(request,env,ctx,name){
-  const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg?v='+cardVersion,request.url).href);
+  const cache=caches.default,key=new Request(new URL('/og/'+name+'.jpg?v='+(name.startsWith('sq-')?squareVersion:cardVersion),request.url).href);
   const hit=await cache.match(key);if(hit)return hit;
   const bytes=await env.BACKUP.get('og:'+name,'arrayBuffer');
   if(!bytes)return new Response('No encontrado',{status:404});
@@ -204,7 +215,7 @@ async function previewImage(request,env,ctx,name){
   return response;
 }
 
-async function sharePage(env,match){
+async function sharePage(env,match,whatsapp=false){
   const products=(await catalog(env))?.filter(item=>item.available!==false);
   if(!products)return null;
   const paths=sharePaths(products);
@@ -217,7 +228,8 @@ async function sharePage(env,match){
   const picture=images[p.model+'|'+p.color];
   const exact=picture&&/^assets\/products\/[a-z0-9-]+\.(?:png|jpg|webp)$/.test(picture.path);
   const own=!!p.customImages?.length,card=!own&&(exact?(await previewCards(env)).has(cardName(picture.path)):true);
-  const image=own?p.customImages[0].url:origin+'/'+(card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg?v='+cardVersion:picture.path);
+  const square=!own&&whatsapp&&(await squareCards(env)).has('sq-'+(exact?cardName(picture.path):'lunivo'))?'sq-'+(exact?cardName(picture.path):'lunivo'):'';
+  const image=own?p.customImages[0].url:origin+'/'+(square?'og/'+square+'.jpg?v='+squareVersion:card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg?v='+cardVersion:picture.path);
   const target='/?'+new URLSearchParams({equipo:p.id,version:sig});
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -225,7 +237,7 @@ async function sharePage(env,match){
 <meta property="og:type" content="product"><meta property="og:site_name" content="Lunivo"><meta property="og:locale" content="es_SV"><meta property="og:url" content="${escape(url)}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${escape(image)}"><meta property="og:image:secure_url" content="${escape(image)}"><meta property="og:image:alt" content="${escape(exact?p.model+' '+p.color+' · imagen de referencia':'Lunivo · foto de este color pendiente')}">
-${card?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':exact&&!p.customImages?.length?`<meta property="og:image:width" content="${Number(picture.width)}"><meta property="og:image:height" content="${Number(picture.height)}">`:''}
+${square?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">':card?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':exact&&!p.customImages?.length?`<meta property="og:image:width" content="${Number(picture.width)}"><meta property="og:image:height" content="${Number(picture.height)}">`:''}
 <meta property="product:price:amount" content="${(p.priceCents/100).toFixed(2)}"><meta property="product:price:currency" content="USD">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}">
 <script>location.replace(${JSON.stringify(target)});</script></head>
@@ -380,13 +392,13 @@ export default {
       const photo=url.pathname.match(/^\/assets\/products\/([a-z0-9-]{1,160}\.(jpg|png|webp))$/);if(photo)return productPhoto(request,env,ctx,photo[1],photo[2]);
       const share=url.pathname.match(/^\/equipo\/([a-f0-9]{20})\/?$/),named=!share&&url.pathname.match(/^\/equipo\/([a-z0-9][a-z0-9.-]{2,160})\/?$/);
       if(named){
-        const html=await sharePage(env,{slug:named[1].replace(/\/$/,'')}).catch(()=>null);
-        if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','x-content-type-options':'nosniff'}});
+        const html=await sharePage(env,{slug:named[1].replace(/\/$/,'')},isWhatsApp(request)).catch(()=>null);
+        if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','vary':'user-agent','x-content-type-options':'nosniff'}});
         return Response.redirect(url.origin+'/',302);
       }
       if(share){
-        const html=await sharePage(env,{id:share[1]}).catch(()=>null);
-        if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','x-content-type-options':'nosniff'}});
+        const html=await sharePage(env,{id:share[1]},isWhatsApp(request)).catch(()=>null);
+        if(html)return new Response(request.method==='HEAD'?null:html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=60','vary':'user-agent','x-content-type-options':'nosniff'}});
         // Sold or unknown devices: the catalog explains that the device is no longer available.
         const params=new URLSearchParams(url.search);params.set('equipo',share[1]);
         return Response.redirect(url.origin+'/?'+params,302);

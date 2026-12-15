@@ -17,6 +17,10 @@ What it does:
   photo. They are made ahead of time with `og/make.cjs` (Playwright) because the free plan
   cannot render images on request. After making them again, upload them to KV and raise
   `cardVersion` in `src/index.mjs`.
+  WhatsApp gets square 800×800 versions instead (`og:sq-<photo>`, listed in `og:square-index`,
+  plus `og:sq-lunivo`): its small preview crops wide images to a centered square, which cut
+  the phone and the text. Make them with `node og/make-square.cjs` (reads the live catalog
+  photos), upload them and raise `squareVersion`.
 - **Listing** (KV key `listing`): devices marked *Apartado* or *Oculto* and a public comment,
   edited from the admin. Public copy at `/listing.json`. Kept apart from the price edits
   because the installed Android app reads those with a strict format.

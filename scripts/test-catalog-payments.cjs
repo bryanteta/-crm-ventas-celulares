@@ -35,7 +35,7 @@ const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).
   let message=decodeURIComponent(await page.locator('#consult').getAttribute('href'));
   assert(message.includes('Al contado, precio promocional: '+money(p.priceCents)));
   assert(message.includes('Hola 👋 Lunivo, me interesa el siguiente dispositivo:\n\n📲 '+p.model+' - '+p.capacity));
-  assert(message.endsWith('¿Cómo realizo la compra?'));
+  assert(/¿Cómo realizo la compra\?\n\n🔗 Ver equipo: \S+$/.test(message),'the device link closes the message');
   assert(message.includes('⭐️ Estado: '+p.condition));assert(message.includes('Color '+p.color));
   await page.getByLabel('Tasa cero', {exact:false}).check();
   assert.equal(await page.locator('#financing').isVisible(),true);
@@ -99,7 +99,7 @@ const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).
   assert(linkUrl.pathname==='/equipo/'+quote.id+'/'||linkUrl.searchParams.get('equipo')===quote.id,'link names the device: '+link);
   const opened=await browser.newPage();await opened.route('**/inventory.json',r=>r.fulfill({json:{...source,products:[quote]}}));await require('./catalog-test-fixtures.cjs').withoutCustomizations(opened);
   await opened.goto(link);await opened.locator('#details').waitFor({state:'visible'});assert.equal(await opened.locator('#variant').inputValue(),quote.id);await opened.close();
-  const expected=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:','','📲 iPhone 11 Pro Max - 64 GB · T','⭐️ Estado: Seminuevo, categoría A','🔋 Batería 100%','🟢 Color Verde','','🔗 Ver equipo: '+link,'','💰 A tasa cero, precio regular: $418.00','🏦 Banco Cuscatlán · 36 cuotas - $11.61','','¿Cómo realizo la compra?'].join('\n');
+  const expected=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:','','📲 iPhone 11 Pro Max - 64 GB · T','⭐️ Estado: Seminuevo, categoría A','🔋 Batería 100%','🟢 Color Verde','','💰 A tasa cero, precio regular: $418.00','🏦 Banco Cuscatlán · 36 cuotas - $11.61','','¿Cómo realizo la compra?','','🔗 Ver equipo: '+link].join('\n');
   const whatsappUrl=new URL(await sample.locator('#consult').getAttribute('href'));assert.equal(whatsappUrl.origin,'https://api.whatsapp.com');assert.equal(whatsappUrl.pathname,'/send');assert.equal(whatsappUrl.searchParams.get('phone'),'50376241930');assert.equal(whatsappUrl.searchParams.get('text'),expected);assert(whatsappUrl.href.includes('%F0%9F%91%8B'));assert(!whatsappUrl.href.includes('%EF%BF%BD'));
   await sample.getByLabel('Al contado',{exact:false}).check();const cashMessage=new URL(await sample.locator('#consult').getAttribute('href')).searchParams.get('text');assert(cashMessage.includes('💰 Al contado, precio promocional: $380.00'));assert(!cashMessage.includes('🏦'));
   // Supplier percentages must never reach Samsung cards, details, variants or WhatsApp.

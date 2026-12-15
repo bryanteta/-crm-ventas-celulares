@@ -269,7 +269,7 @@ const whatsappLinkPatches=[
   ["  async function shareDevice(device){",
    "  // Same link as the share button: readable page when the manifest has one.\n  function whatsappDeviceLink(device){\n    const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('equipo',device.id);\n    if(deviceSignatures.has(device.id))url.searchParams.set('version',deviceSignatures.get(device.id));\n    const page=previewPages[device.id];\n    if(page&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(page.path||'')){url.pathname=page.path;url.search='';}\n    return url.href;\n  }\n  async function shareDevice(device){"],
   ["deviceLines.join('\\n'),paymentLines.join('\\n'),'¿Cómo realizo la compra?']",
-   "deviceLines.join('\\n'),'🔗 Ver equipo: '+whatsappDeviceLink(p),paymentLines.join('\\n'),'¿Cómo realizo la compra?']"]
+   "deviceLines.join('\\n'),paymentLines.join('\\n'),'¿Cómo realizo la compra?','🔗 Ver equipo: '+whatsappDeviceLink(p)]"]
 ];
 function patchCatalog(code){
   let result=code;

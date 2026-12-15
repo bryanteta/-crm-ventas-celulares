@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-14T10:42:49.997Z",
+  "updatedAt": "2026-12-15T00:16:22.620Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -393,7 +393,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -549,7 +549,7 @@
       "box": null,
       "ram": "",
       "priceCents": 51500,
-      "quantity": 4,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -823,6 +823,28 @@
       "addedAt": "2026-12-10T18:53:03.013Z"
     },
     {
+      "id": "dece5148847f90bf8a30",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro",
+      "capacity": "256 GB",
+      "color": "Dorado",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 63000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-15T00:16:22.620Z"
+    },
+    {
       "id": "9ee3529b29ffbc284cdd",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro Max",
@@ -859,7 +881,7 @@
       "box": null,
       "ram": "",
       "priceCents": 68000,
-      "quantity": 12,
+      "quantity": 11,
       "available": true,
       "sourceInitials": [
         "T"
@@ -991,7 +1013,7 @@
       "box": null,
       "ram": "",
       "priceCents": 63000,
-      "quantity": 11,
+      "quantity": 10,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1021,28 +1043,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "a909ec2becf3a00729ea",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Plus",
-      "capacity": "128 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 67500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-10T03:51:26.155Z"
-    },
-    {
       "id": "5e43396ca823c28764c6",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro",
@@ -1057,7 +1057,7 @@
       "box": null,
       "ram": "",
       "priceCents": 70500,
-      "quantity": 7,
+      "quantity": 5,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1131,7 +1131,7 @@
       "addedAt": "2026-12-03T13:37:09.247Z"
     },
     {
-      "id": "66bd15f9d9af2ce8b737",
+      "id": "d1ddc23e0f106ba42b3a",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro",
       "capacity": "256 GB",
@@ -1141,7 +1141,7 @@
       "battery": "100%",
       "observations": [],
       "cycles": 0,
-      "sim": "Por confirmar",
+      "sim": "SIM física",
       "box": true,
       "ram": "",
       "priceCents": 73500,
@@ -1150,7 +1150,7 @@
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-10T03:25:39.656Z"
+      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "868ca4595c105261af84",
@@ -1549,28 +1549,6 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "2f4a9be93644493d519c",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "512 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 85000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-10T03:25:39.656Z"
-    },
-    {
       "id": "41b63312ffcb17a4fcf6",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
@@ -1749,28 +1727,6 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "d9b2c6ad6bf3a39c09af",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro",
-      "capacity": "256 GB",
-      "color": "Titanio desierto",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "86%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 81000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-02T11:17:20.941Z"
-    },
-    {
       "id": "e68809455fb9983a533e",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro",
@@ -1837,28 +1793,6 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "531d26d163d020795d60",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro Max",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "89%",
-      "observations": [],
-      "cycles": null,
-      "sim": "SIM física",
-      "box": true,
-      "ram": "",
-      "priceCents": 91000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-07T13:07:24.763Z"
-    },
-    {
       "id": "33540239b4b0da92ecff",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
@@ -1903,26 +1837,26 @@
       "addedAt": "2026-12-09T00:52:05.041Z"
     },
     {
-      "id": "8a9d7572bea0b2a45ef5",
+      "id": "b26bcb79bf515322800a",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
-      "color": "Dorado",
+      "color": "Negro",
       "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "95%",
+      "grade": "",
+      "battery": "91%",
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
-      "box": null,
+      "box": true,
       "ram": "",
-      "priceCents": 98000,
+      "priceCents": 92000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
-        "T"
+        "J"
       ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
+      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "852b2642af996cd00e79",
@@ -2497,6 +2431,28 @@
       "addedAt": "2026-11-18T23:26:26.856Z"
     },
     {
+      "id": "72e90066d9a1c803dd2d",
+      "manufacturer": "Samsung",
+      "model": "Samsung S21 Ultra",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A+",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 37000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-15T00:16:22.620Z"
+    },
+    {
       "id": "a230efa19c9f0985709f",
       "manufacturer": "Samsung",
       "model": "Samsung S22 Ultra",
@@ -2513,7 +2469,7 @@
       "box": null,
       "ram": "",
       "priceCents": 40500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2543,6 +2499,28 @@
         "T"
       ],
       "addedAt": "2026-11-27T23:38:16.259Z"
+    },
+    {
+      "id": "c8c149825dd48c9ad286",
+      "manufacturer": "Samsung",
+      "model": "Samsung S22 Ultra",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "B",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 40500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "642f2d13ee7c138134da",
@@ -2584,7 +2562,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 4,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"

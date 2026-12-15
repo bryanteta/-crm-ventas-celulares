@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-15T08:04:10.505Z",
+  "updatedAt": "2026-12-15T16:42:59.332Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -199,28 +199,6 @@
       "available": true,
       "sourceInitials": [
         "T"
-      ],
-      "addedAt": "2026-12-10T03:25:39.656Z"
-    },
-    {
-      "id": "863c97b7eae020e82319",
-      "manufacturer": "Apple",
-      "model": "iPhone 12",
-      "capacity": "64 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 35500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
     },
@@ -437,7 +415,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 2,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -689,28 +667,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "f15d5cbe31bff3fed3ee",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "256 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 55500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "88a31aff37fb083f493a",
       "manufacturer": "Apple",
       "model": "iPhone 13 Pro",
@@ -887,28 +843,6 @@
         "T"
       ],
       "addedAt": "2026-12-10T18:53:03.013Z"
-    },
-    {
-      "id": "dece5148847f90bf8a30",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro",
-      "capacity": "256 GB",
-      "color": "Dorado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 63000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "9ee3529b29ffbc284cdd",
@@ -1195,28 +1129,6 @@
         "T"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "15b4e3857357460607fd",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro",
-      "capacity": "128 GB",
-      "color": "Plata",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 72500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
     },
     {
       "id": "98830cd87fab283c8142",
@@ -2741,6 +2653,28 @@
         "T"
       ],
       "addedAt": "2026-12-15T00:16:22.620Z"
+    },
+    {
+      "id": "596e7864fffd1a4f0df3",
+      "manufacturer": "Samsung",
+      "model": "Samsung S22 Ultra",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "B+",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 43000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-15T16:42:59.332Z"
     },
     {
       "id": "642f2d13ee7c138134da",

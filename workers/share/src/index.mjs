@@ -262,8 +262,18 @@ const listingPatches=[
   ["    if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));",
    "    if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));\n    if(p.listingNote)deviceLines.push('💬 Comentario: '+p.listingNote);\n    if(p.listingStatus==='reserved')deviceLines.push('⏳ En la web aparece como apartado');"]
 ];
+// The uploaded catalog page predates the device link in the WhatsApp message.
+// Add it so Lunivo can open the exact device the customer asked about. Skipped
+// once the static site carries it (catalog.js then builds it with deviceLink).
+const whatsappLinkPatches=[
+  ["  async function shareDevice(device){",
+   "  // Same link as the share button: readable page when the manifest has one.\n  function whatsappDeviceLink(device){\n    const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('equipo',device.id);\n    if(deviceSignatures.has(device.id))url.searchParams.set('version',deviceSignatures.get(device.id));\n    const page=previewPages[device.id];\n    if(page&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(page.path||'')){url.pathname=page.path;url.search='';}\n    return url.href;\n  }\n  async function shareDevice(device){"],
+  ["deviceLines.join('\\n'),paymentLines.join('\\n'),'¿Cómo realizo la compra?']",
+   "deviceLines.join('\\n'),paymentLines.join('\\n'),'¿Cómo realizo la compra?','🔗 Ver equipo: '+whatsappDeviceLink(p)]"]
+];
 function patchCatalog(code){
   let result=code;
+  if(!code.includes('🔗 Ver equipo')&&whatsappLinkPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of whatsappLinkPatches)result=result.replace(from,()=>to);
   if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
   // Readable link from the manifest; the old numbered link stays as fallback.
   if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");

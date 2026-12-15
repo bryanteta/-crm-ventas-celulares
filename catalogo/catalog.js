@@ -476,7 +476,7 @@
     if(typeof p.box==='boolean')deviceLines.push('📦 '+(p.box?'Con caja':'Sin caja'));
     if(p.observations.length)deviceLines.push('📝 Observaciones: '+p.observations.join(', '));
     // The link lets Lunivo find the exact device the customer asked about.
-    const text=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:',deviceLines.join('\n'),'🔗 Ver equipo: '+deviceLink(p).href,paymentLines.join('\n'),'¿Cómo realizo la compra?'].join('\n\n');
+    const text=['Hola 👋 Lunivo, me interesa el siguiente dispositivo:',deviceLines.join('\n'),paymentLines.join('\n'),'¿Cómo realizo la compra?','🔗 Ver equipo: '+deviceLink(p).href].join('\n\n');
     // The direct endpoint preserves Unicode when the short-link redirect does not.
     $('#consult').href='https://api.whatsapp.com/send?phone=50376241930&text='+encodeURIComponent(text);
   }

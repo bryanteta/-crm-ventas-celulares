@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-17T02:49:36.022Z",
+  "updatedAt": "2026-12-17T09:02:24.472Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -437,7 +437,7 @@
       "box": null,
       "ram": "",
       "priceCents": 46500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "J"
@@ -533,28 +533,6 @@
         "T"
       ],
       "addedAt": "2026-12-02T11:17:20.941Z"
-    },
-    {
-      "id": "e45d51d3d4c199e7901e",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "128 GB",
-      "color": "Verde",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 54500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "db1e9d1225ebe2ed1fa9",
@@ -889,28 +867,6 @@
       "addedAt": "2026-12-15T08:04:10.505Z"
     },
     {
-      "id": "74ccbc67c95e8e48c0ea",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro Max",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "SIM física",
-      "box": true,
-      "ram": "",
-      "priceCents": 73500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
       "id": "ac716c976f8ddc5a9fb4",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro Max",
@@ -1101,34 +1057,12 @@
       "box": true,
       "ram": "",
       "priceCents": 72500,
-      "quantity": 2,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "d1ddc23e0f106ba42b3a",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "SIM física",
-      "box": true,
-      "ram": "",
-      "priceCents": 73500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-15T00:16:22.620Z"
+      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "bb15e16f4e14bf6479d7",

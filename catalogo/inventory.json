@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-16T22:36:33.492Z",
+  "updatedAt": "2026-12-17T02:49:36.022Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -571,7 +571,7 @@
       "box": null,
       "ram": "",
       "priceCents": 55500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -755,28 +755,6 @@
         "J"
       ],
       "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "16cb065e23393843ed53",
-      "manufacturer": "Apple",
-      "model": "iPhone 14",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 45000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
       "id": "76c2d2b1e20afe8cc8c1",

@@ -15,6 +15,7 @@
     "test:catalog": "node scripts/test-public-catalog.cjs",
     "test:catalog-theme": "node scripts/test-catalog-theme.cjs",
     "test:catalog-payments": "node scripts/test-catalog-payments.cjs",
+    "test:catalog-compat": "node scripts/test-catalog-compat.cjs",
     "test:catalog-gallery": "node scripts/test-catalog-gallery.cjs",
     "test:catalog-series": "node scripts/test-catalog-series.cjs",
     "lint": "eslint .",

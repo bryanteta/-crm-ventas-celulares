@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-17T09:02:24.472Z",
+  "updatedAt": "2026-12-17T15:45:44.226Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -327,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 6,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"
@@ -349,7 +349,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 14,
+      "quantity": 10,
       "available": true,
       "sourceInitials": [
         "T"
@@ -372,28 +372,6 @@
       "ram": "",
       "priceCents": 45500,
       "quantity": 3,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-02T11:17:20.941Z"
-    },
-    {
-      "id": "921d2199d4cc69de06d1",
-      "manufacturer": "Apple",
-      "model": "iPhone 13",
-      "capacity": "256 GB",
-      "color": "Rojo",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 45500,
-      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -571,7 +549,7 @@
       "box": null,
       "ram": "",
       "priceCents": 55500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1013,7 +991,7 @@
       "box": null,
       "ram": "",
       "priceCents": 70500,
-      "quantity": 5,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"

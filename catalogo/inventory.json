@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-17T15:45:44.226Z",
+  "updatedAt": "2026-12-17T20:03:38.301Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -2387,28 +2387,6 @@
         "T"
       ],
       "addedAt": "2026-11-27T23:38:16.259Z"
-    },
-    {
-      "id": "c8c149825dd48c9ad286",
-      "manufacturer": "Samsung",
-      "model": "Samsung S22 Ultra",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "B",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 40500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "596e7864fffd1a4f0df3",

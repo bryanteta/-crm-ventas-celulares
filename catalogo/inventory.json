@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-17T20:03:38.301Z",
+  "updatedAt": "2026-12-17T22:18:18.026Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -91,28 +91,6 @@
         "J"
       ],
       "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "df37acea46f4a5806579",
-      "manufacturer": "Apple",
-      "model": "iPhone 11",
-      "capacity": "128 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 34500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
       "id": "3f08aa1e76a9ca65373f",
@@ -327,7 +305,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 4,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -371,7 +349,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -527,7 +505,7 @@
       "box": null,
       "ram": "",
       "priceCents": 55500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2317,28 +2295,6 @@
         "T"
       ],
       "addedAt": "2026-11-18T23:26:26.856Z"
-    },
-    {
-      "id": "72e90066d9a1c803dd2d",
-      "manufacturer": "Samsung",
-      "model": "Samsung S21 Ultra",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 37000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-15T00:16:22.620Z"
     },
     {
       "id": "a230efa19c9f0985709f",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-19T14:45:19.017Z",
+  "updatedAt": "2026-12-19T18:56:00.530Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -1281,11 +1281,11 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "41b63312ffcb17a4fcf6",
+      "id": "e1abc51ff6d67bb1f99e",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
       "capacity": "256 GB",
-      "color": "Plata",
+      "color": "Titanio natural",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -1303,11 +1303,11 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "e1abc51ff6d67bb1f99e",
+      "id": "41b63312ffcb17a4fcf6",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
       "capacity": "256 GB",
-      "color": "Titanio natural",
+      "color": "Plata",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -1380,28 +1380,6 @@
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 73500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "e5b4dc85ce469317131a",
-      "manufacturer": "Apple",
-      "model": "iPhone 16",
-      "capacity": "128 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "89%",
-      "observations": [],
-      "cycles": null,
-      "sim": "SIM física",
       "box": true,
       "ram": "",
       "priceCents": 73500,
@@ -1503,7 +1481,7 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "e68809455fb9983a533e",
+      "id": "e662fdda52468a6ef33b",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro",
       "capacity": "128 GB",
@@ -1516,7 +1494,7 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 83500,
+      "priceCents": 80500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -1921,28 +1899,6 @@
       "addedAt": "2026-11-12T20:57:38.337Z"
     },
     {
-      "id": "c23babe7164a9cd261cf",
-      "manufacturer": "Apple",
-      "model": "iPhone 18 Pro Max",
-      "capacity": "256 GB",
-      "color": "Borgoña",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 175900,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-12T20:57:38.337Z"
-    },
-    {
       "id": "8ddd1b674797abe981b3",
       "manufacturer": "Apple",
       "model": "iPhone 18 Pro Max",
@@ -1979,7 +1935,7 @@
       "box": null,
       "ram": "",
       "priceCents": 176500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "J"
@@ -2253,30 +2209,6 @@
       "addedAt": "2026-11-27T23:38:16.259Z"
     },
     {
-      "id": "9c1d3618c960ed5fc8b8",
-      "manufacturer": "Samsung",
-      "model": "Samsung S22 Ultra",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "B",
-      "battery": "100%",
-      "observations": [
-        "Desgaste visible"
-      ],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 40500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-27T23:38:16.259Z"
-    },
-    {
       "id": "764bc24264ec287274c8",
       "manufacturer": "Samsung",
       "model": "Samsung S24 Ultra",
@@ -2313,7 +2245,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 10,
+      "quantity": 8,
       "available": true,
       "sourceInitials": [
         "T"

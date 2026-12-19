@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-18T23:45:49.545Z",
+  "updatedAt": "2026-12-19T02:45:01.941Z",
   "products": [
     {
       "id": "b6e631e24592f2ebcee2",
@@ -1193,28 +1193,6 @@
       "addedAt": "2026-12-10T03:25:39.656Z"
     },
     {
-      "id": "e48bb35fe89f853e1d7e",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "256 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "SIM física",
-      "box": true,
-      "ram": "",
-      "priceCents": 84000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
       "id": "248b5701468baa09d170",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
@@ -1257,6 +1235,28 @@
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
+    },
+    {
+      "id": "36440278097b6c466c47",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Plata",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "SIM física",
+      "box": true,
+      "ram": "",
+      "priceCents": 84500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-19T02:45:01.941Z"
     },
     {
       "id": "8baf46b870ae4c69daff",

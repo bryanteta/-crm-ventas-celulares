@@ -283,6 +283,9 @@ function patchCatalog(code){
   if(listingPatches.every(([from])=>code.split(from).length===2))for(const [from,to]of listingPatches)result=result.replace(from,()=>to);
   // Readable link from the manifest; the old numbered link stays as fallback.
   if(result.includes(shareLine))result=result.replace(shareLine,()=>shareLine+"else if(preview&&/^\\/equipo\\/[a-z0-9.-]+\\/?$/.test(preview.path||'')){url.pathname=preview.path;url.search='';}");
+  // Pages whose URL has a query (?equipo=…, ?utm_…) skip the home page route,
+  // so the script adds the warranty strip when the page came without it.
+  if(!code.includes('perks-bar'))result+='\n;(function(){if(document.querySelector(\'.perks-bar\'))return;var h=document.querySelector(\'header.header\');if(h)h.insertAdjacentHTML(\'beforebegin\','+JSON.stringify(perksBar)+');})();\n';
   // Swatch for colors added after the last publish of the static site.
   if(!result.includes("'Verde menta':"))result=result.replace("Verde:'#799582',",()=>"Verde:'#799582','Verde menta':'#a8d5ba',");
   return result;
@@ -295,6 +298,28 @@ const listingStyles=`
 :root[data-theme="dark"] .card.is-reserved .availability{background:#3a2c0b;color:#fcd34d}
 @media(max-width:720px){.card .listing-note{font-size:10px}}
 `;
+// Warranty and gift strip above the header (same markup and rules as
+// catalogo/index.html and catalogo/hero.css). Added here until the static
+// site carries it; skipped once the uploaded page already has it.
+const perksBar='<aside class="perks-bar" aria-label="Garantía y regalos al comprar en Lunivo"><ul class="perks-list"><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>1 año de garantía</strong> en teléfonos nuevos</span></li><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>3 meses de garantía</strong> en seminuevos</span></li><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4m4 0s1.5-4 4-4a2 2 0 0 1 0 4"/></svg><span><strong>De regalo:</strong> cargador completo (cubo y cable) y protector de pantalla</span></li></ul></aside>';
+const perksStyles=`
+/* Warranty and gift strip shown above the header. */
+.perks-bar{max-width:1200px;margin:12px auto 0;padding:0 32px}
+.perks-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 26px;margin:0;padding:11px 18px;list-style:none;border:1px solid #d4e3fa;border-radius:14px;background:#eaf2ff;color:var(--ink);font-size:12px;line-height:1.5}
+.perks-list li{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.perks-list .ui-icon{flex:0 0 16px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.perks-list strong{font-weight:750}
+:root[data-theme="dark"] .perks-list{border-color:#2a3c57;background:#13223a}
+@media(max-width:720px){
+ .perks-bar{margin-top:10px;padding:0 20px}
+ .perks-list{flex-direction:column;align-items:flex-start;gap:6px;padding:11px 14px;font-size:11.5px}
+ .perks-list li{align-items:flex-start}
+ .perks-list .ui-icon{margin-top:1px}
+}
+@media(max-width:400px){.perks-bar{padding:0 14px}}
+`;
+const pageHeader='<header class="header">';
+function patchPage(html){return html.includes('perks-bar')||html.split(pageHeader).length!==2?html:html.replace(pageHeader,()=>perksBar+'\n'+pageHeader);}
 // Ask the static site for the whole file: a "not modified" answer would let the
 // browser keep its old copy, which lacks the changes added here.
 function fullRequest(request){const headers=new Headers(request.headers);headers.delete('if-none-match');headers.delete('if-modified-since');return new Request(request.url,{method:request.method,headers});}
@@ -302,7 +327,14 @@ async function stylesheet(request,env){
   const response=await env.ASSETS.fetch(fullRequest(request));
   if(!response.ok||request.method!=='GET')return response;
   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.delete('last-modified');headers.set('cache-control','no-cache');
-  return new Response((await response.text())+listingStyles,{status:response.status,headers});
+  const text=await response.text();
+  return new Response(text+listingStyles+(text.includes('.perks-bar')?'':perksStyles),{status:response.status,headers});
+}
+async function homePage(request,env){
+  const response=await env.ASSETS.fetch(fullRequest(request));
+  if(!response.ok||request.method!=='GET'||!(response.headers.get('content-type')||'').includes('text/html'))return response;
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');headers.delete('last-modified');headers.set('cache-control','no-cache');
+  return new Response(patchPage(await response.text()),{status:response.status,headers});
 }
 async function catalogScript(request,env){
   const response=await env.ASSETS.fetch(fullRequest(request));
@@ -381,6 +413,7 @@ export default {
       if(adminFiles[url.pathname])return adminFile(request,url.pathname);
       if(url.pathname==='/listing.json')return listingFile(request,env,ctx);
       const og=url.pathname.match(/^\/og\/([a-z0-9-]{1,120})\.jpg$/);if(og)return previewImage(request,env,ctx,og[1]);
+      if(url.pathname==='/'||url.pathname==='/index.html')return homePage(request,env);
       if(url.pathname==='/styles.css')return stylesheet(request,env);
       if(url.pathname==='/product-images.json')return imageManifest(request,env);
       const photo=url.pathname.match(/^\/assets\/products\/([a-z0-9-]{1,160}\.(jpg|png|webp))$/);if(photo)return productPhoto(request,env,ctx,photo[1],photo[2]);

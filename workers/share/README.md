@@ -27,6 +27,9 @@ What it does:
   *Apartado* tag, comments in cards, details and WhatsApp), the readable share links, and
   "Consultar stock" only for devices whose provider stopped answering (`sourceCheckedAt`
   from `lunivo-inventory`). Each change applies only if the uploaded file still matches.
+- **Warranty strip** (`/`, `/index.html`, plus `/styles.css` and `/catalog.js`): adds the
+  warranty and gift notice above the header until the static site carries it. Routes do not
+  match URLs with a query (`?equipo=`, `?utm_…`), so catalog.js adds it there too.
 - **Backup** (KV namespace `lunivo-respaldo`, binding `BACKUP`): every 30 minutes the live
   inventory and price edits are copied to KV; `/inventory.json` and `/customizations.json`
   are served from there when the inventory service fails.

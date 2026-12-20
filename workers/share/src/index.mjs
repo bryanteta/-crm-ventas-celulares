@@ -301,22 +301,26 @@ const listingStyles=`
 // Warranty and gift strip above the header (same markup and rules as
 // catalogo/index.html and catalogo/hero.css). Added here until the static
 // site carries it; skipped once the uploaded page already has it.
-const perksBar='<aside class="perks-bar" aria-label="Garantía y regalos al comprar en Lunivo"><ul class="perks-list"><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>1 año de garantía</strong> en teléfonos nuevos</span></li><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>3 meses de garantía</strong> en seminuevos</span></li><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4m4 0s1.5-4 4-4a2 2 0 0 1 0 4"/></svg><span><strong>De regalo:</strong> cargador completo (cubo y cable) y protector de pantalla</span></li></ul></aside>';
+const perksBar='<aside class="perks-bar" aria-label="Garantía y regalos al comprar en Lunivo"><ul class="perks-list"><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Garantía:</strong> 1 año en <span class="perks-wide">teléfonos </span>nuevos<span class="perks-sep" aria-hidden="true"> · </span>3 meses en seminuevos</span></li><li><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4m4 0s1.5-4 4-4a2 2 0 0 1 0 4"/></svg><span><strong>De regalo:</strong> cargador <span class="perks-wide">completo </span>(cubo y cable) y protector de pantalla</span></li></ul></aside>';
 const perksStyles=`
-/* Warranty and gift strip shown above the header. */
+/* Warranty and gift strip shown above the header. Phones get a thin full-width band. */
 .perks-bar{max-width:1200px;margin:12px auto 0;padding:0 32px}
-.perks-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 26px;margin:0;padding:11px 18px;list-style:none;border:1px solid #d4e3fa;border-radius:14px;background:#eaf2ff;color:var(--ink);font-size:12px;line-height:1.5}
+.perks-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 30px;margin:0;padding:11px 18px;list-style:none;border:1px solid #d4e3fa;border-radius:14px;background:#eaf2ff;color:var(--ink);font-size:12px;line-height:1.5}
 .perks-list li{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .perks-list .ui-icon{flex:0 0 16px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .perks-list strong{font-weight:750}
+.perks-sep{margin:0 2px;font-weight:700;color:var(--accent)}
 :root[data-theme="dark"] .perks-list{border-color:#2a3c57;background:#13223a}
 @media(max-width:720px){
- .perks-bar{margin-top:10px;padding:0 20px}
- .perks-list{flex-direction:column;align-items:flex-start;gap:6px;padding:11px 14px;font-size:11.5px}
- .perks-list li{align-items:flex-start}
- .perks-list .ui-icon{margin-top:1px}
+ .perks-bar{max-width:none;margin:0;padding:0}
+ .perks-list{flex-direction:column;gap:3px;padding:8px 12px;border:0;border-radius:0;background:#14213b;color:#fff;font-size:11px;line-height:1.45;text-align:center}
+ .perks-list li{display:block;text-wrap:balance}
+ .perks-list .ui-icon{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;stroke:#8bc0ff}
+ .perks-sep{color:#8bc0ff}
+ .perks-wide{display:none}
+ :root[data-theme="dark"] .perks-list{background:#16263f;border-bottom:1px solid #2a3c57}
 }
-@media(max-width:400px){.perks-bar{padding:0 14px}}
+@media(max-width:350px){.perks-list{font-size:10.5px;padding:7px 10px}}
 `;
 const pageHeader='<header class="header">';
 function patchPage(html){return html.includes('perks-bar')||html.split(pageHeader).length!==2?html:html.replace(pageHeader,()=>perksBar+'\n'+pageHeader);}

@@ -14,7 +14,7 @@ const fs=require('node:fs');
 
  await page.goto(base);await page.waitForFunction(()=>document.querySelector('#products').getAttribute('aria-busy')==='false');
  assert.equal(await page.locator('#headline').innerText(),'Recíbelo\nRevísalo\nPaga');assert.match(await page.locator('.hero-delivery-note').innerText(),/Pago contra entrega.*•.*Sin anticipos/);
- const perks=await page.locator('.perks-bar li').allInnerTexts();assert.deepEqual(perks,['1 año de garantía en teléfonos nuevos','3 meses de garantía en seminuevos','De regalo: cargador completo (cubo y cable) y protector de pantalla']);
+ const perks=await page.locator('.perks-bar li').allInnerTexts();assert.deepEqual(perks.map(t=>t.replace(/\s+/g,' ').trim()),['Garantía: 1 año en teléfonos nuevos · 3 meses en seminuevos','De regalo: cargador completo (cubo y cable) y protector de pantalla']);
  const selectedHero=await page.locator('.hero-pick:not([hidden])').evaluateAll(cards=>cards.map(c=>({id:c.dataset.productId,model:c.dataset.featuredModel,color:c.dataset.featuredColor,reference:c.dataset.reference,src:c.querySelector('img').getAttribute('src'),alt:c.querySelector('img').alt})));
  const heroImages=JSON.parse(fs.readFileSync('catalogo/product-images.json','utf8')).products;
  assert.equal(selectedHero.length,2);assert.doesNotMatch(await page.locator('.hero-collection').innerText(),/Consultar disponibilidad/i);

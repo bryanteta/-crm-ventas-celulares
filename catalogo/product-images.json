@@ -10452,6 +10452,26 @@
           "width": 1200,
           "height": 1200,
           "singleDevice": true
+        },
+        {
+          "model": "iPhone 16",
+          "color": "Celeste",
+          "officialColor": "teal",
+          "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-teal-select-202409_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "credit": "Apple",
+          "label": "Detalle de cámaras",
+          "singleDevice": true,
+          "path": "assets/products/iphone-16-celeste-apple-camera-detail.jpg",
+          "sha256": "316d5ded9fcf223829af19c67521abef8bd0bbcd3df256b1b4f272a051970c45",
+          "width": 1200,
+          "height": 1200,
+          "framing": {
+            "x": 237,
+            "y": 331,
+            "width": 726,
+            "height": 539
+          }
         }
       ],
       "galleryRejectedSources": [

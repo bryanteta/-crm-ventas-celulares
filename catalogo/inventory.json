@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-21T23:10:25.678Z",
+  "updatedAt": "2026-12-21T23:16:38.959Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -181,11 +181,11 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "3a70f5610effc7abb928",
+      "id": "072a790886646f1d4565",
       "manufacturer": "Apple",
       "model": "iPhone 12 Pro Max",
       "capacity": "256 GB",
-      "color": "Titanio natural",
+      "color": "Color por confirmar",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -200,7 +200,7 @@
       "sourceInitials": [
         "S"
       ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
+      "addedAt": "2026-12-21T23:16:14.461Z"
     },
     {
       "id": "676d1431b765cd743243",
@@ -557,11 +557,11 @@
       "addedAt": "2026-11-21T16:23:49.472Z"
     },
     {
-      "id": "1c9fa81dd2f27fbd1ed7",
+      "id": "33d81a31e4159bcc5d2c",
       "manufacturer": "Apple",
       "model": "iPhone 13 Pro",
       "capacity": "512 GB",
-      "color": "Titanio natural",
+      "color": "Color por confirmar",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -576,7 +576,7 @@
       "sourceInitials": [
         "S"
       ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
+      "addedAt": "2026-12-21T23:16:14.461Z"
     },
     {
       "id": "0a3749e4b367cb60c67f",

@@ -110,7 +110,7 @@ test('color images never fall back to a different finish or a model-wide color l
 });
 
 test('explicit supplier colors survive the public projection, including Lila and Glaciar',()=>{
- for(const [raw,expected] of [['Lila','Lila'],['LILAC','Lila'],['Lavanda','Lila'],['Glaciar','Glaciar'],['Glacier','Glaciar'],['Titanium Black','Negro'],['Titanio negro','Negro'],['Titanio natural','Titanio natural']]){
+ for(const [raw,expected] of [['Lila','Lila'],['LILAC','Lila'],['Lavanda','Lila'],['Glaciar','Glaciar'],['Glacier','Glaciar'],['GLACIAL','Glaciar'],['Titanium Black','Negro'],['Titanio negro','Negro'],['Titanio natural','Titanio natural']]){
   const s=snapshot();s.providers.samuel.rows[0].color=raw;
   assert(buildCatalog(s).products.some(p=>p.color===expected),raw);
  }

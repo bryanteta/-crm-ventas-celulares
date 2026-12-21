@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-21T23:36:52.780Z",
+  "updatedAt": "2026-12-21T23:48:04.102Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -973,28 +973,6 @@
         "J"
       ],
       "addedAt": "2026-12-21T22:55:45.440Z"
-    },
-    {
-      "id": "5e43396ca823c28764c6",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 70500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "98830cd87fab283c8142",

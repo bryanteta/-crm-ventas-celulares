@@ -17,6 +17,8 @@ What it does:
   photo. They are made ahead of time with `og/make.cjs` (Playwright) because the free plan
   cannot render images on request. After making them again, upload them to KV and raise
   `cardVersion` in `src/index.mjs`.
+  Devices whose photos were chosen in the admin get a card named `c-<16 hex of sha256(first
+  photo URL)>`, made with `og/make-custom.cjs`; until one exists, their first photo is used.
 - **Listing** (KV key `listing`): devices marked *Apartado* or *Oculto* and a public comment,
   edited from the admin. Public copy at `/listing.json`. Kept apart from the price edits
   because the installed Android app reads those with a strict format.

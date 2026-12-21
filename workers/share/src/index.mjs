@@ -216,15 +216,18 @@ async function sharePage(env,match){
   const description=(p.listingStatus==='reserved'?'Apartado · ':'')+[p.condition,p.color,p.grade?'Categoría '+p.grade:'',p.manufacturer==='Samsung'?'Batería en excelentes condiciones':p.battery?'Batería '+p.battery:'',...(p.observations||[]),p.listingNote||''].filter(Boolean).join(' · ')+'. Precio promocional al contado. Catálogo actualizado en tiempo real.';
   const picture=images[p.model+'|'+p.color];
   const exact=picture&&/^assets\/products\/[a-z0-9-]+\.(?:png|jpg|webp)$/.test(picture.path);
-  const own=!!p.customImages?.length,card=!own&&(exact?(await previewCards(env)).has(cardName(picture.path)):true);
-  const image=own?p.customImages[0].url:origin+'/'+(card?'og/'+(exact?cardName(picture.path):'lunivo')+'.jpg?v='+cardVersion:picture.path);
+  // Photos chosen in the admin get their own card, named after the first photo's
+  // address (c-<sha256 prefix>), once one has been made and listed in og:index.
+  const own=!!p.customImages?.length,cards=await previewCards(env),ownCard=own?'c-'+await hex(p.customImages[0].url,16):'';
+  const card=own?cards.has(ownCard):exact?cards.has(cardName(picture.path)):true;
+  const image=own&&!card?p.customImages[0].url:origin+'/'+(card?'og/'+(own?ownCard:exact?cardName(picture.path):'lunivo')+'.jpg?v='+cardVersion:picture.path);
   const target='/?'+new URLSearchParams({equipo:p.id,version:sig});
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${escape(url)}">
 <meta property="og:type" content="product"><meta property="og:site_name" content="Lunivo"><meta property="og:locale" content="es_SV"><meta property="og:url" content="${escape(url)}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
-<meta property="og:image" content="${escape(image)}"><meta property="og:image:secure_url" content="${escape(image)}"><meta property="og:image:alt" content="${escape(exact?p.model+' '+p.color+' · imagen de referencia':'Lunivo · foto de este color pendiente')}">
+<meta property="og:image" content="${escape(image)}"><meta property="og:image:secure_url" content="${escape(image)}"><meta property="og:image:alt" content="${escape(exact||own?p.model+' '+p.color+' · imagen de referencia':'Lunivo · foto de este color pendiente')}">
 ${card?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':exact&&!p.customImages?.length?`<meta property="og:image:width" content="${Number(picture.width)}"><meta property="og:image:height" content="${Number(picture.height)}">`:''}
 <meta property="product:price:amount" content="${(p.priceCents/100).toFixed(2)}"><meta property="product:price:currency" content="USD">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}">

@@ -52,7 +52,7 @@ function describe(provider, r) {
   if(notListed(r.model))return null;
   if (r.price<=0) throw Error('No se publican equipos sin un precio válido.');
   const device=modelName(r.model);
-  if(r.color.trim()&&colorName(r.color)==='Color por confirmar')throw Error('El proveedor declara un color que el catálogo todavía no reconoce. Revisa su equivalencia antes de publicar; se conserva la lista anterior.');
+  if(r.color.trim()&&colorName(r.color)==='Color por confirmar')throw Error('El proveedor declara un color que el catálogo todavía no reconoce ('+JSON.stringify(String(r.color).trim().slice(0,40))+' en '+JSON.stringify(String(r.model).trim().slice(0,60))+'). Revisa su equivalencia antes de publicar; se conserva la lista anterior.');
   const storage=(r.capacity+' '+r.model+' '+r.notes).match(/\b(\d{2,4})\s*GB|\b([1-8])\s*TB/i);
   const shorthand=r.notes.match(/\b(64|128|256|512|1024)\s*\/\s*(?:100|[1-9]?\d)\s*%/);
   const capacity=storage ? `${storage[1]||storage[2]} ${storage[1]?'GB':'TB'}` : shorthand ? `${shorthand[1]} GB` : 'Capacidad por confirmar';

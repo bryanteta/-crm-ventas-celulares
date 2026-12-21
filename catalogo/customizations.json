@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 75,
-  "updatedAt": "2026-12-14T17:58:45.387Z",
+  "revision": 81,
+  "updatedAt": "2026-12-21T01:37:59.510Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -249,6 +249,103 @@
     },
     "0187a58af59feb676a88ba704c91228d": {
       "priceCents": 39900,
+      "images": []
+    },
+    "e9257a9a856782c063db4431cd7d3f19": {
+      "priceCents": 19900,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphoneXSmax_spacegray__dm2cub991bau_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-xs-max-space-gray-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-xs-max-space-gray-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        }
+      ]
+    },
+    "12c2c1bf7d82abac6629cd2fa91139a7": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone13_pro_max_silver__dbfz7im067e6_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-13-pro-max-silver-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-13-pro-max-silver-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        },
+        {
+          "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-13-pro-max-silver-select_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 4"
+        }
+      ]
+    },
+    "2d16a341c3bba6ef7beadc78b644ecf8": {
+      "priceCents": 62500,
+      "images": [
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/22835E228CDE9515A0492305F0D454D88F5011DA7B3D701C9C537A3B539EBFF345616D132B43B0D0717D4244E6E9C9EBCD65DA111BE5DEAEC6E3090C5ABCE76CD848E9338EDCF2E693AF092E69D963A1A0CA385B8C67E4E298CCEFBB4B25E5B9924CBB788DF079E708C1E94B35BCD57147B5589E2C235D4DFC8C058F95B9CC7633DAB9DE1D5FA5D905215A2E0DA1FD44",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/A6D93A36111ADA93029A0B999F80187A48A6961124EDDC5622286DA201ABC4072B00AA4BBB2A4AF3FF71A9C02B325E35313AF1A6A20D3333157DEF390230E9B5B83380FDEF7ACFCF5B810C94C3008FE91E265834567D1EB57D6748721D990F6D8267A6D529921F3E0F6926D0BE2F28FFF12E28EACB4EB7BFFA0FB7AEA5F78029AC8CB2C5E0D477B0811D9FD973F7929C",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/6AB31C2E3A6A0A527F6A0D75A9128A69188DB6B507B51D70A97C4BBF3AE7C386D457EFE5A7A0DE122F5CC6AFFB0FE6A0AE8499647ECAA44A5D4B823FC2EC976723BD84C11698B6B7854CECDF759978E12FE3F08AAD42E5EB175687B8095E04513CE8A7EFF53B4E6D4DD8D629924B9F96841A3B98DC44B7205E50662293629758CE7F5EC0E0681BF7A0C9D263E09F9E61",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 3"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/1143F1DE55E34682C795E402FCB56987208E7AD5DE2DBD845C919EADBE1E65ACDFC9305DF0EFB8ADD7625841707520CD97B95E3A0AAC2DAD9F0444E8AEB572AF2A410FC06FDEF54846634543FFBFB6A1262061A2249C12FC0013907ABBB1305A804182AB563477E8D09ED8CD79242FBBB12CDEAB937B278ADB3F14DE5DCAF8E97D596293D737FD65CB92145F9A7784B2",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 4"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/235DFD4D1D85EC515C5D2730FB2121B80F96EAB9576C8686C7697E746D1B17EFCE4579692C3E4E311A677A65F4176FB88A95EFBA74F082034A219021488512651B10B1FA0CD0B44D7917419BB587A998A375C8EBB888428058E7EBFA683F04AB9F62322AB834B6599DF5678DF466FD744BF4E4AECC1183DE3AD8BD7A4277FD8821A85DD8143B8291D369298571454EC4",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 5"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/44B76DF8DFF581378885B71214C4F3244A8647C558CCC9D6EBC9EA10DD82129461041D29A886CBFF91E91730AC69B0A42DDA586D138639A73EDEA567044F06398573FA13194814059AC062FF6EA268382EEC69212DA92A8A9A819C5BA004D6B073A21DA16BAD37666AEA8E1973380E65B28A8BA86D252C0AA99022080C4F12EF9562EC18D6B0EF49E1A7163B22693A2C",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 6"
+        }
+      ]
+    },
+    "56e7a13a56be0601b9e6044d500fc1ef": {
+      "priceCents": 72500,
       "images": []
     }
   }

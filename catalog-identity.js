@@ -25,6 +25,7 @@ function modelName(raw) {
   }
   throw unknownModel();
 }
+const TITANIUM_IPHONES=/^iPhone 1[56] Pro(?: Max)?$/;
 function colorName(raw) {
   const colors = {blanco:'Blanco',white:'Blanco',negro:'Negro',black:'Negro',morado:'Morado',purple:'Morado',lila:'Lila',lilac:'Lila',lavanda:'Lila',lavender:'Lila',glaciar:'Glaciar',glacier:'Glaciar',glacial:'Glaciar',verde:'Verde',green:'Verde',menta:'Verde menta',mint:'Verde menta',dorado:'Dorado',gold:'Dorado',azul:'Azul',blue:'Azul',rojo:'Rojo',red:'Rojo',celeste:'Celeste',amarillo:'Amarillo',yellow:'Amarillo',rosado:'Rosado',pink:'Rosado',rosa:'Rosado',desert:'Titanio desierto',gris:'Gris',gray:'Gris',grey:'Gris',anaranjado:'Anaranjado',naranja:'Anaranjado',orange:'Anaranjado',silver:'Plata',plata:'Plata',burgundy:'Borgoña',natural:'Titanio natural',titanio:'Titanio natural'};
   const clean=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -81,7 +82,10 @@ function describe(provider, r) {
   if(/\bpuntos?\s+negros?\b/i.test(r.notes)&&/\bpantalla\b/i.test(r.notes))observations.push('Puntos negros en pantalla');
   if(/\bpantalla\s+(?:reemplazad[ao]|cambiad[ao])\b/i.test(r.notes))observations.push('Pantalla reemplazada');
   if(/\bincluye\b.{0,30}\bcable\b/i.test(r.notes))observations.push('Cable incluido');
-  const specs={...device,capacity,color:colorName(r.color||r.notes),condition,grade,battery,observations,cycles,sim,box,ram};
+  // Titanium only exists on iPhone 15/16 Pro and Pro Max: on other iPhones the real
+  // color is unknown, so it is published as "Color por confirmar" instead.
+  const declared=colorName(r.color||r.notes),color=/^Titanio/.test(declared)&&device.manufacturer==='Apple'&&!TITANIUM_IPHONES.test(device.model)?'Color por confirmar':declared;
+  const specs={...device,capacity,color,condition,grade,battery,observations,cycles,sim,box,ram};
   const priceCents=suggestedPrice(r.price);
   // Match the app's complete available units: never replace a different price.
   // Different source descriptions may carry details we cannot safely publish.

@@ -93,7 +93,7 @@ test('seminuevo is the default, preserving new and open box condition and the co
  const s=snapshot();let out=buildCatalog(s);assert(out.products.every(p=>p.condition==='Seminuevo'));
  s.providers.samuel.rows[0].category='Nuevo';s.providers.split.rows[0].category='Open Box';
  out=buildCatalog(s);assert.deepEqual(new Set(out.products.map(p=>p.condition)),new Set(['Nuevo','Open Box']));
- s.providers.samuel.rows[0].color='Titanio';out=buildCatalog(s);assert(out.products.some(p=>p.color==='Titanio natural'));
+ s.providers.samuel.rows[0].color='Titanio';s.providers.samuel.rows[0].model='IPHONE 15 PRO MAX 256GB';out=buildCatalog(s);assert(out.products.some(p=>p.color==='Titanio natural'));
 });
 test('color images never fall back to a different finish or a model-wide color lineup',()=>{
  const fs=require('node:fs');const m=JSON.parse(fs.readFileSync('catalogo/product-images.json','utf8'));
@@ -109,9 +109,17 @@ test('color images never fall back to a different finish or a model-wide color l
  assert.notEqual(m.products['Samsung Z Flip 4|Blanco'].path,m.products['Samsung Z Flip 4|Amarillo'].path);
 });
 
+test('titanium on an iPhone that never had it is published as an unconfirmed color and reported',()=>{
+ const s=snapshot();s.providers.split.rows[0]={...make('split'),model:'IPHONE 12 PRO MAX 256GB',color:'TITANIO',notes:'256GB · Seminuevo'};
+ s.providers.samuel.rows[0]={...make('samuel'),model:'IPHONE 15 PRO MAX 256GB',color:'TITANIO',notes:'256GB · Seminuevo'};
+ const notices=[],products=buildCatalog(s,Date.now(),null,[],notices).products;
+ assert.equal(products.find(p=>p.model==='iPhone 12 Pro Max').color,'Color por confirmar');
+ assert.equal(products.find(p=>p.model==='iPhone 15 Pro Max').color,'Titanio natural');
+ assert.deepEqual(notices,[{provider:'split',model:'iPhone 12 Pro Max',reported:'TITANIO'}]);
+});
 test('explicit supplier colors survive the public projection, including Lila and Glaciar',()=>{
  for(const [raw,expected] of [['Lila','Lila'],['LILAC','Lila'],['Lavanda','Lila'],['Glaciar','Glaciar'],['Glacier','Glaciar'],['GLACIAL','Glaciar'],['Titanium Black','Negro'],['Titanio negro','Negro'],['Titanio natural','Titanio natural']]){
-  const s=snapshot();s.providers.samuel.rows[0].color=raw;
+  const s=snapshot();s.providers.samuel.rows[0].color=raw;if(/^Titanio/.test(expected))s.providers.samuel.rows[0].model='IPHONE 15 PRO MAX 256GB';
   assert(buildCatalog(s).products.some(p=>p.color===expected),raw);
  }
  const s=snapshot();s.providers.split.rows[0]={...make('split'),model:'IPHONE 14 PLUS 128GB',color:'Lila',notes:'128GB · Batería 100% · Seminuevo'};

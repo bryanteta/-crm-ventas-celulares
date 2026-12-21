@@ -9251,6 +9251,70 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-15-green.png"
       ]
     },
+    "iPhone 15|Verde menta": {
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone15_green__f6r83449uoyi_large_2x.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "credit": "Apple",
+      "officialColor": "green",
+      "model": "iPhone 15",
+      "color": "Verde menta",
+      "path": "assets/products/iphone-15-verde.jpg",
+      "sha256": "0787b7adc368decff93c72644d5808e7856635a61821b0bb2bf266eeb7096d2f",
+      "width": 612,
+      "height": 760,
+      "gallery": [
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-15-green-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-15/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 15",
+          "color": "Verde menta",
+          "path": "assets/products/iphone-15-verde-view-183e6fdbbf.png",
+          "sha256": "76906eb82110f1662bbb531c58dd3b545b8d4cc0de8a21329f65332821557e58",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-15-green-front.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-15/",
+          "credit": "Swappie",
+          "label": "Frente",
+          "model": "iPhone 15",
+          "color": "Verde menta",
+          "path": "assets/products/iphone-15-verde-view-9e4c3971db.png",
+          "sha256": "f9fb33f49a1591f6693c632cf04b43fece8ccdfef66223ddf07b4c5bdb1a7fc6",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "model": "iPhone 15",
+          "color": "Verde menta",
+          "officialColor": "green",
+          "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-15-green-select-202309_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "credit": "Apple",
+          "label": "Detalle de cámaras",
+          "singleDevice": true,
+          "path": "assets/products/iphone-15-verde-apple-camera-detail.jpg",
+          "sha256": "f3581b4ad4a79caeac5ae952b9b87d8afb7539d106c99ba97738ff457d6ae15c",
+          "width": 1200,
+          "height": 1200,
+          "framing": {
+            "x": 237,
+            "y": 331,
+            "width": 726,
+            "height": 539
+          }
+        }
+      ],
+      "galleryRejectedSources": [
+        "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-15-green-202412?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+        "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-15-green.png"
+      ]
+    },
     "iPhone 16 Plus|Azul": {
       "model": "iPhone 16 Plus",
       "color": "Azul",
@@ -10345,6 +10409,53 @@
       "galleryRejectedSources": [
         "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-16-white-202509?wid=1200&hei=1200&fmt=jpeg&qlt=90",
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-white.png"
+      ]
+    },
+    "iPhone 16|Celeste": {
+      "model": "iPhone 16",
+      "color": "Celeste",
+      "officialColor": "teal",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone16_teal__fkzqehm57iai_large.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-16-teal",
+      "credit": "Apple",
+      "path": "assets/products/iphone-16-celeste.jpg",
+      "sha256": "37605dd73978a8faf9d70998e86ed4d8d1c78867577cba12ff829f3361672bcc",
+      "width": 306,
+      "height": 380,
+      "gallery": [
+        {
+          "model": "iPhone 16",
+          "color": "Celeste",
+          "officialColor": "pink",
+          "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone16_teal__fkzqehm57iai_large_2x.jpg",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+          "sourceSelector": ".image-compare-iphone-16-pink",
+          "credit": "Apple",
+          "path": "assets/products/iphone-16-celeste-view-08124e4479.jpg",
+          "sha256": "e324ebb20a3c53393f2e41d6d47e96b6bb28ffdf855f06d0cd35388995de481d",
+          "width": 612,
+          "height": 760,
+          "label": "Vista general en alta resolución"
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-teal-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-16/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 16",
+          "color": "Celeste",
+          "path": "assets/products/iphone-16-celeste-view-b9f7ec2ddb.png",
+          "sha256": "02533f82e241dfc91b666962636d96cde930758bfeaeb43cd8d1495520197b27",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        }
+      ],
+      "galleryRejectedSources": [
+        "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16-teal-front.png"
       ]
     },
     "iPhone 16|Negro": {
@@ -11998,16 +12109,6 @@
     "iPhone 13 Pro|Titanio natural": {
       "model": "iPhone 13 Pro",
       "color": "Titanio natural",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 15|Verde menta": {
-      "model": "iPhone 15",
-      "color": "Verde menta",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 16|Celeste": {
-      "model": "iPhone 16",
-      "color": "Celeste",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }

@@ -27,6 +27,7 @@
     { "pattern": "lunivosv.com/assets/products/iphone-17-lila*", "zone_name": "lunivosv.com" },
     { "pattern": "lunivosv.com/assets/products/iphone-16-pro-max-plata*", "zone_name": "lunivosv.com" },
     { "pattern": "lunivosv.com/assets/products/iphone-12-pro-max-azul*", "zone_name": "lunivosv.com" },
+    { "pattern": "lunivosv.com/assets/products/iphone-16-celeste*", "zone_name": "lunivosv.com" },
     { "pattern": "www.lunivosv.com/", "zone_name": "lunivosv.com" },
     { "pattern": "www.lunivosv.com/index.html", "zone_name": "lunivosv.com" },
     { "pattern": "www.lunivosv.com/equipo/*", "zone_name": "lunivosv.com" },
@@ -42,6 +43,7 @@
     { "pattern": "www.lunivosv.com/assets/products/iphone-17-negro*", "zone_name": "lunivosv.com" },
     { "pattern": "www.lunivosv.com/assets/products/iphone-17-lila*", "zone_name": "lunivosv.com" },
     { "pattern": "www.lunivosv.com/assets/products/iphone-16-pro-max-plata*", "zone_name": "lunivosv.com" },
-    { "pattern": "www.lunivosv.com/assets/products/iphone-12-pro-max-azul*", "zone_name": "lunivosv.com" }
+    { "pattern": "www.lunivosv.com/assets/products/iphone-12-pro-max-azul*", "zone_name": "lunivosv.com" },
+    { "pattern": "www.lunivosv.com/assets/products/iphone-16-celeste*", "zone_name": "lunivosv.com" }
   ]
 }

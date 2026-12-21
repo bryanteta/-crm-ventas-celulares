@@ -12066,23 +12066,38 @@
     }
   },
   "unavailable": {
+    "Samsung S23 Ultra|Rosado": {
+      "model": "Samsung S23 Ultra",
+      "color": "Rosado",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 12 Pro Max|Color por confirmar": {
+      "model": "iPhone 12 Pro Max",
+      "color": "Color por confirmar",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 12 Pro Max|Titanio natural": {
+      "model": "iPhone 12 Pro Max",
+      "color": "Titanio natural",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 13 Pro Max|Blanco": {
+      "model": "iPhone 13 Pro Max",
+      "color": "Blanco",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
     "iPhone 13 Pro|Color por confirmar": {
       "model": "iPhone 13 Pro",
       "color": "Color por confirmar",
       "reason": "Color sin confirmar"
     },
-    "iPhone 17 Air|Plata": {
-      "model": "iPhone 17 Air",
-      "color": "Plata",
+    "iPhone 13 Pro|Titanio natural": {
+      "model": "iPhone 13 Pro",
+      "color": "Titanio natural",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     },
     "iPhone 14 Pro Max|Blanco": {
       "model": "iPhone 14 Pro Max",
-      "color": "Blanco",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 13 Pro Max|Blanco": {
-      "model": "iPhone 13 Pro Max",
       "color": "Blanco",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     },
@@ -12091,24 +12106,14 @@
       "color": "Plata",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     },
+    "iPhone 17 Air|Plata": {
+      "model": "iPhone 17 Air",
+      "color": "Plata",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
     "iPhone XS Max|Negro": {
       "model": "iPhone XS Max",
       "color": "Negro",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "Samsung S23 Ultra|Rosado": {
-      "model": "Samsung S23 Ultra",
-      "color": "Rosado",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 12 Pro Max|Titanio natural": {
-      "model": "iPhone 12 Pro Max",
-      "color": "Titanio natural",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 13 Pro|Titanio natural": {
-      "model": "iPhone 13 Pro",
-      "color": "Titanio natural",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }

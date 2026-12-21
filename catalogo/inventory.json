@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-21T23:33:42.616Z",
+  "updatedAt": "2026-12-21T23:36:52.780Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -47,28 +47,6 @@
         "S"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "7cd042fe600d6a06673e",
-      "manufacturer": "Apple",
-      "model": "iPhone 11",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 34000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "646735998aa79be3c77d",

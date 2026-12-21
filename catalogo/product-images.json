@@ -4962,6 +4962,48 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-11-black.png"
       ]
     },
+    "iPhone 12 Pro Max|Azul": {
+      "model": "iPhone 12 Pro Max",
+      "color": "Azul",
+      "officialColor": "pacific blue",
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone12_pro_max_pacific_blue__i251ea884ei6_large_2x.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "sourceStylesheet": "https://www.apple.com/v/iphone/compare/an/built/styles/overview.built.css",
+      "sourceSelector": ".image-compare-iphone-12-pro-max-pacificblue",
+      "credit": "Apple",
+      "path": "assets/products/iphone-12-pro-max-azul.jpg",
+      "sha256": "4b8625e3f8f0bc1c9f95a367541b6b1960288b14963f30469fc227dd5071df4a",
+      "width": 612,
+      "height": 760,
+      "gallery": [
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-12-pro-max-pacific-blue-back.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-12-pro-max/",
+          "credit": "Swappie",
+          "label": "Reverso",
+          "model": "iPhone 12 Pro Max",
+          "color": "Azul",
+          "path": "assets/products/iphone-12-pro-max-azul-view-5fc05402b7.png",
+          "sha256": "68de116ebf81a623b9e15c7158c2e3f2dbc168ceec25363063cfa7e613264ac2",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        },
+        {
+          "sourceImage": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-12-pro-max-pacific-blue-front.png",
+          "sourcePage": "https://swappie.com/us/iphone/iphone-12-pro-max/",
+          "credit": "Swappie",
+          "label": "Frente",
+          "model": "iPhone 12 Pro Max",
+          "color": "Azul",
+          "path": "assets/products/iphone-12-pro-max-azul-view-a9cabf9f13.png",
+          "sha256": "02b97ffbc05bc2be803b40d07fca0b2d95bce026f1a3f91718bcdb2e430d23ed",
+          "width": 1200,
+          "height": 1200,
+          "singleDevice": true
+        }
+      ]
+    },
     "iPhone 12 Pro Max|Dorado": {
       "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone12_pro_max_gold__bknb963nzyqa_large_2x.jpg",
       "sourcePage": "https://www.apple.com/iphone/compare/",
@@ -11951,11 +11993,6 @@
     "iPhone 12 Pro Max|Titanio natural": {
       "model": "iPhone 12 Pro Max",
       "color": "Titanio natural",
-      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
-    },
-    "iPhone 12 Pro Max|Azul": {
-      "model": "iPhone 12 Pro Max",
-      "color": "Azul",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     },
     "iPhone 13 Pro|Titanio natural": {

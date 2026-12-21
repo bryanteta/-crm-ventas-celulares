@@ -82,13 +82,13 @@ export function sourceFromSnapshot(name,snapshot){
   const checkedAt=times.reduce((a,b)=>Date.parse(a)<=Date.parse(b)?a:b);
   return {checkedAt,products:snapshot.products.filter(p=>Array.isArray(p.sourceInitials)&&p.sourceInitials.length&&p.sourceInitials.every(i=>mine.includes(i))).map(({addedAt,...p})=>p)};
 }
-export async function collectSources(token,{fetcher=fetch,now=Date.now,previous=null,skipped=[],saved={},splitPageKey=''}={}){
+export async function collectSources(token,{fetcher=fetch,now=Date.now,previous=null,skipped=[],notices=[],saved={},splitPageKey=''}={}){
   const results=await Promise.allSettled(PROVIDERS.map(name=>readSource(name,token,fetcher,splitPageKey)));
   const checked=now(),checkedAt=new Date(checked).toISOString(),parts={},fresh=[],failed=[];
   results.forEach((result,i)=>{
     const name=PROVIDERS[i];
     if(result.status==='fulfilled'){
-      try{const built=catalog.buildCatalog({version:1,checkedAt,providers:{samuel:EMPTY,split:EMPTY,[name]:result.value}},checked,null,skipped);parts[name]={checkedAt,products:built.products};fresh.push(name);return;}
+      try{const built=catalog.buildCatalog({version:1,checkedAt,providers:{samuel:EMPTY,split:EMPTY,[name]:result.value}},checked,null,skipped,notices);parts[name]={checkedAt,products:built.products};fresh.push(name);return;}
       catch{}
     }
     failed.push(name);

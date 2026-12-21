@@ -8,9 +8,10 @@ const reportedModel=raw=>String(raw).replace(/[$€]\s*\d[\d.,]*|\d[\d.,]*\s*(?:
 // Rows with an unrecognized phone model are left out of this publication and
 // reported in `skipped` ({provider, model}) so the workflow log and the
 // Worker's /health show them. Any other refusal still fails the whole build.
-// Titanium finishes exist only on iPhone 15 Pro/Pro Max and 16 Pro/Pro Max. Other
-// iPhones with one are published as "Color por confirmar" and reported in `notices`
-// with the supplier's own short color text, so the color can be reviewed.
+// Colors are read with catalog-colors.js. A row whose color was guessed from a typo
+// ('corrected'), not understood ('unknown') or does not exist on that model
+// ('model') is still published and reported in `notices` with the supplier's
+// short color text, so the dictionary can be completed.
 function buildCatalog(snapshot, now=Date.now(), previous=null, skipped=[], notices=[]) {
   const checked=Date.parse(snapshot?.checkedAt);
   if (snapshot?.version!==1 || !Number.isFinite(checked) || checked>now+300000 || now-checked>24*60*60*1000) throw Error('Usa una captura completa de las últimas 24 horas.');
@@ -23,7 +24,7 @@ function buildCatalog(snapshot, now=Date.now(), previous=null, skipped=[], notic
       catch(error){if(error?.code!=='unknown-model')throw error;skipped.push({provider,model:reportedModel(r.model)});continue;}
       if(!item)continue;
       const {specs,priceCents,mergeKey:key,sourceInitial}=item;
-      if(specs.color==='Color por confirmar'&&/^Titanio/.test(colorName(r.color||r.notes)))notices.push({provider,model:specs.model,reported:reportedModel(r.color||r.notes)});
+      if(item.colorNotice)notices.push({provider,model:specs.model,...item.colorNotice,reported:reportedModel(item.colorNotice.reported)});
       const existing=products.get(key);
       if(existing){existing.quantity+=r.quantity;if(!existing.sourceInitials.includes(sourceInitial)){existing.sourceInitials.push(sourceInitial);existing.sourceInitials.sort((a,b)=>'TSJ'.indexOf(a)-'TSJ'.indexOf(b));}}
       else products.set(key,{id:createHash('sha256').update(key).digest('hex').slice(0,20),...specs,priceCents,quantity:r.quantity,available:true,sourceInitials:[sourceInitial]});

@@ -44,5 +44,10 @@ test('unknown phone rows are skipped with a warning while other refusals still k
  const split=rows=>({rows,total:rows.reduce((n,r)=>n+r.quantity,0)});
  const published=catalog.buildCatalog({...s,providers:{...s.providers,split:split([...s.providers.split.rows,{...base,id:'feed-split:new',model:'Nothing Phone (3) $499.00'}])}},Date.now(),null,skipped);
  assert.deepEqual(skipped,[{provider:'split',model:'Nothing Phone 3'}],'the report never carries prices or symbols');assert(published.products.length>0);
- assert.throws(()=>catalog.buildCatalog({...s,providers:{...s.providers,split:split([...s.providers.split.rows,{...base,id:'feed-split:color',color:'Fucsia neón'}])}}),/color/,'an unknown color still refuses to publish');
+ const notices=[],withColor=catalog.buildCatalog({...s,providers:{...s.providers,split:split([...s.providers.split.rows,{...base,id:'feed-split:color',color:'Fucsia neón'}])}},Date.now(),null,[],notices);
+ assert.equal(withColor.products.length,catalog.buildCatalog(s).products.length+1,'an unknown color is published as one more unit instead of freezing the list');
+ assert.deepEqual(notices.map(n=>[n.kind,n.reported]),[['unknown','Fucsia neón']]);
+ const grouped=identity.group(entries(s).concat([{provider:'split',row:{...base,id:'feed-split:color',color:'Fucsia neón'}}]));
+ assert.equal(grouped.rows.get('feed-split:color').specs.color,'Color por confirmar','the app prices it the same way');
+ assert.throws(()=>catalog.buildCatalog({...s,providers:{...s.providers,split:split([...s.providers.split.rows,{...base,id:'feed-split:free',price:0}])}}),'other refusals still keep the previous catalog');
 });

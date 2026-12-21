@@ -69,3 +69,14 @@ La app y la web usan los **mismos** precios: el Worker del catálogo es la únic
 - **Sin puente Android** (vista previa en navegador) no se muestran ni se consultan precios web.
 
 Activación: desplegar el Worker con el endpoint `/admin/session` e instalar la nueva versión de la app. Pruebas: `tests/catalog-identity.test.cjs` (misma identidad que el catálogo público), `workers/catalog/admin.test.mjs` (sesión), `tests/web-prices-ui.cjs` (app ↔ Worker real en ambos sentidos), `CatalogHttpTest` e `InventoryBridgeCatalogTest` (Android).
+
+## Colores de los proveedores
+
+Los colores se traducen con un solo diccionario, `catalog-colors.js`, que usan la web (GitHub y el Worker) y la app Android. Cada color publicado («Celeste», «Glaciar»…) tiene la lista de palabras con las que lo escriben los proveedores, en minúsculas y sin acentos. Las frases de varias palabras («Titanio negro», «Azul Pacífico») van aparte y ganan sobre las palabras sueltas.
+
+- **Errores de escritura:** si la columna de color no trae ninguna palabra conocida, se corrige un error de una letra («Celete» → Celeste; dos letras desde 8 letras). Nunca se adivina si la palabra queda cerca de dos colores distintos, ni en las observaciones.
+- **Color desconocido:** ese equipo se publica como «Color por confirmar» y el resto de la lista sigue actualizándose. Antes un solo color desconocido detenía toda la lista del proveedor.
+- **Color que no existe en ese modelo** (titanio fuera del iPhone 15/16 Pro): «Color por confirmar», según `onlyOn` del diccionario.
+- **Dónde se ven los avisos:** en `/health` del Worker (`colorNotices`, solo modelo y el texto corto del color, nunca precios) y como avisos en la ejecución de GitHub «Actualizar catálogo». Para que un aviso desaparezca, agrega la palabra al diccionario.
+
+Pruebas: `tests/public-catalog.test.cjs` y `workers/catalog/test.mjs`.

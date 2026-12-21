@@ -1,4 +1,4 @@
-(function(root,factory){const core=factory(typeof module==='object'&&module.exports?require('./sales-core.js'):root.LunivoSalesCore);if(typeof module==='object'&&module.exports)module.exports=core;else root.LunivoCatalogIdentity=core;})(typeof window==='object'?window:globalThis,(sales)=>{
+(function(root,factory){const node=typeof module==='object'&&module.exports,core=factory(node?require('./sales-core.js'):root.LunivoSalesCore,node?require('./catalog-colors.js'):root.LunivoCatalogColors);if(typeof module==='object'&&module.exports)module.exports=core;else root.LunivoCatalogIdentity=core;})(typeof window==='object'?window:globalThis,(sales,dictionary)=>{
 'use strict';
 // Shared by the public catalog (Worker and GitHub build) and the Android app so
 // both compute the same published product, ID and customization key per row.
@@ -25,15 +25,57 @@ function modelName(raw) {
   }
   throw unknownModel();
 }
-const TITANIUM_IPHONES=/^iPhone 1[56] Pro(?: Max)?$/;
-function colorName(raw) {
-  const colors = {blanco:'Blanco',white:'Blanco',negro:'Negro',black:'Negro',morado:'Morado',purple:'Morado',lila:'Lila',lilac:'Lila',lavanda:'Lila',lavender:'Lila',glaciar:'Glaciar',glacier:'Glaciar',glacial:'Glaciar',verde:'Verde',green:'Verde',menta:'Verde menta',mint:'Verde menta',dorado:'Dorado',gold:'Dorado',azul:'Azul',blue:'Azul',rojo:'Rojo',red:'Rojo',celeste:'Celeste',amarillo:'Amarillo',yellow:'Amarillo',rosado:'Rosado',pink:'Rosado',rosa:'Rosado',desert:'Titanio desierto',gris:'Gris',gray:'Gris',grey:'Gris',anaranjado:'Anaranjado',naranja:'Anaranjado',orange:'Anaranjado',silver:'Plata',plata:'Plata',burgundy:'Borgoña',natural:'Titanio natural',titanio:'Titanio natural'};
-  const clean=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  if(/\b(?:titanio|titanium)\s*(?:gris|gray|grey)\b|\b(?:gris|gray|grey)\s*(?:titanium|titanio)\b/.test(clean))return 'Gris';
-  if(/\b(?:titanio|titanium)\s*(?:negro|black)\b|\b(?:black|negro)\s*(?:titanium|titanio)\b/.test(clean))return 'Negro';
-  if(/\b(?:titanio|titanium)\s*(?:desierto|desert)\b|\bdesert\s*titanium\b/.test(clean))return 'Titanio desierto';
-  const words=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]+/g)||[];
-  return [...new Set(words.map(w=>colors[w]).filter(Boolean))].join(' / ') || 'Color por confirmar';
+// Colors come from catalog-colors.js, the dictionary shared with the app.
+const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const WORDS=new Map(),IGNORE=new Set(dictionary.ignore);
+for(const [name,words] of Object.entries(dictionary.colors))for(const w of words)WORDS.set(w,name);
+const PHRASES=dictionary.phrases.map(([name,list])=>[name,list.map(f=>new RegExp('(?:^|[^a-z])'+f.split(' ').join('\\s*')+'(?![a-z])'))]);
+// Damerau-Levenshtein distance, stopping early past `limit`.
+function distance(a,b,limit){
+  if(Math.abs(a.length-b.length)>limit)return limit+1;
+  const d=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[a.length][b.length];
+}
+// One typo for words of 4 to 7 letters, two from 8 letters. Shorter words and
+// words close to two different colors are never guessed.
+function guess(word){
+  if(word.length<4||IGNORE.has(word))return null;
+  const limit=word.length>=8?2:1;let best=null,colors=new Set(),score=limit+1;
+  for(const [known,name] of WORDS){if(known.length<4)continue;const n=distance(word,known,limit);if(n<score){score=n;colors=new Set([name]);best=known;}else if(n===score)colors.add(name);}
+  return score<=limit&&colors.size===1?{word:best,color:[...colors][0]}:null;
+}
+// Read a color text. `fuzzy` corrects typos; it is used only on the color column,
+// never on free notes. Returns the published name and the corrected words.
+function readColor(raw,fuzzy=false){
+  const clean=plain(raw),corrected=[];
+  for(const [name,list] of PHRASES)if(list.some(r=>r.test(clean)))return {color:name,corrected};
+  const words=clean.match(/[a-z]+/g)||[],found=[];
+  for(const w of words){const name=WORDS.get(w);if(name&&!found.includes(name))found.push(name);}
+  // Typos are only guessed when no word was recognized, so a correct color is
+  // never joined by a guess from a nearby word.
+  if(!found.length&&fuzzy)for(const w of words){const g=guess(w);if(g){if(!found.includes(g.color))found.push(g.color);corrected.push({from:w,to:g.word});}}
+  return {color:found.join(' / ')||'Color por confirmar',corrected};
+}
+const colorName=raw=>readColor(raw).color;
+// Colors that only exist on some models of a brand (titanium on iPhone 15/16 Pro).
+function fitsModel(color,device){
+  return color.split(' / ').every(c=>{const only=dictionary.onlyOn[c];return !only||only.manufacturer!==device.manufacturer||only.models.includes(device.model);});
+}
+// The color a row publishes, plus a notice when it was not read word for word.
+// An unknown color never stops the catalog: that unit is published as
+// "Color por confirmar" and reported so its spelling can be added to the dictionary.
+function deviceColor(r,device){
+  const declared=String(r.color||'').trim(),read=declared?readColor(declared,true):readColor(r.notes||'');
+  const reported=declared.slice(0,40);
+  if(!fitsModel(read.color,device))return {color:'Color por confirmar',notice:{kind:'model',reported,color:read.color}};
+  if(declared&&read.color==='Color por confirmar')return {color:read.color,notice:{kind:'unknown',reported}};
+  if(read.corrected.length)return {color:read.color,notice:{kind:'corrected',reported,color:read.color}};
+  return {color:read.color,notice:null};
 }
 function conditionName(category, notes, model) {
   function classify(value) {
@@ -53,7 +95,6 @@ function describe(provider, r) {
   if(notListed(r.model))return null;
   if (r.price<=0) throw Error('No se publican equipos sin un precio válido.');
   const device=modelName(r.model);
-  if(r.color.trim()&&colorName(r.color)==='Color por confirmar')throw Error('El proveedor declara un color que el catálogo todavía no reconoce ('+JSON.stringify(String(r.color).trim().slice(0,40))+' en '+JSON.stringify(String(r.model).trim().slice(0,60))+'). Revisa su equivalencia antes de publicar; se conserva la lista anterior.');
   const storage=(r.capacity+' '+r.model+' '+r.notes).match(/\b(\d{2,4})\s*GB|\b([1-8])\s*TB/i);
   const shorthand=r.notes.match(/\b(64|128|256|512|1024)\s*\/\s*(?:100|[1-9]?\d)\s*%/);
   const capacity=storage ? `${storage[1]||storage[2]} ${storage[1]?'GB':'TB'}` : shorthand ? `${shorthand[1]} GB` : 'Capacidad por confirmar';
@@ -82,9 +123,7 @@ function describe(provider, r) {
   if(/\bpuntos?\s+negros?\b/i.test(r.notes)&&/\bpantalla\b/i.test(r.notes))observations.push('Puntos negros en pantalla');
   if(/\bpantalla\s+(?:reemplazad[ao]|cambiad[ao])\b/i.test(r.notes))observations.push('Pantalla reemplazada');
   if(/\bincluye\b.{0,30}\bcable\b/i.test(r.notes))observations.push('Cable incluido');
-  // Titanium only exists on iPhone 15/16 Pro and Pro Max: on other iPhones the real
-  // color is unknown, so it is published as "Color por confirmar" instead.
-  const declared=colorName(r.color||r.notes),color=/^Titanio/.test(declared)&&device.manufacturer==='Apple'&&!TITANIUM_IPHONES.test(device.model)?'Color por confirmar':declared;
+  const {color,notice:colorNotice}=deviceColor(r,device);
   const specs={...device,capacity,color,condition,grade,battery,observations,cycles,sim,box,ram};
   const priceCents=suggestedPrice(r.price);
   // Match the app's complete available units: never replace a different price.
@@ -93,7 +132,7 @@ function describe(provider, r) {
   const descriptionIdentity=r.notes.normalize('NFC').trim().toLocaleLowerCase('es').replace(/\s+/g,' ');
   const key=JSON.stringify({...specs,priceCents,descriptionIdentity});
   const sourceInitial=provider==='samuel'?'T':r.ownerId==='javier'?'J':'S';
-  return {specs,priceCents,mergeKey:key,sourceInitial};
+  return {specs,priceCents,mergeKey:key,sourceInitial,colorNotice};
 }
 // Group rows exactly like the public catalog: units with the same merge key
 // share one product and the providers that offer it. Unpublishable rows are
@@ -111,5 +150,5 @@ function group(entries) {
   }
   return {products,rows,skipped};
 }
-return {modelName,colorName,conditionName,describe,group,notListed};
+return {modelName,colorName,readColor,conditionName,describe,group,notListed};
 });

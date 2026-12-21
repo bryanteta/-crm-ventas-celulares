@@ -30,9 +30,14 @@ test('requires both valid recent sources and rejects free-form model names',()=>
  assert.equal(modelName('SAMSUNG Z FLIP 6 256GB 12 RAM').model,'Samsung Z Flip 6');
  assert.equal(modelName('IPHONE 16 NORMAL 128GB - 2 CICLOS OPEN BOX').model,'iPhone 16');
 });
-test('unrecognized declared colors stop publication; private notes are never exported',()=>{
- const s=snapshot();s.providers.samuel.rows[0].color='A color not yet supported';assert.throws(()=>buildCatalog(s),/color/);
- s.providers.samuel.rows[0].color='<script>Samuel key</script>';assert.throws(()=>buildCatalog(s),/color/);
+test('unrecognized declared colors are published as unconfirmed and reported; private notes are never exported',()=>{
+ const s=snapshot();s.providers.samuel.rows[0].color='A color not yet supported';
+ let notices=[],first=buildCatalog(s,Date.now(),null,[],notices);
+ assert.equal(first.products.filter(p=>p.color==='Color por confirmar').length,1,'only that unit loses its color');
+ assert(first.products.length>1,'the rest of the list is still published');
+ assert.deepEqual(notices.map(n=>[n.kind,n.reported]),[['unknown','A color not yet supported']]);
+ s.providers.samuel.rows[0].color='<script>Samuel key</script>';notices=[];first=buildCatalog(s,Date.now(),null,[],notices);
+ assert.doesNotMatch(JSON.stringify(first)+notices[0].reported,/[<>]/,'notices never carry markup');
  for(const p of Object.values(s.providers)){p.rows[0].color='Negro';p.rows[0].category='private';p.rows[0].notes='Sold by Javier, cost 475';}
  const out=buildCatalog(s);assert.equal(out.products[0].color,'Negro');assert.equal(out.products[0].condition,'Seminuevo');assert.doesNotMatch(JSON.stringify(out),/script|private|Javier|475/);
 });
@@ -115,7 +120,31 @@ test('titanium on an iPhone that never had it is published as an unconfirmed col
  const notices=[],products=buildCatalog(s,Date.now(),null,[],notices).products;
  assert.equal(products.find(p=>p.model==='iPhone 12 Pro Max').color,'Color por confirmar');
  assert.equal(products.find(p=>p.model==='iPhone 15 Pro Max').color,'Titanio natural');
- assert.deepEqual(notices,[{provider:'split',model:'iPhone 12 Pro Max',reported:'TITANIO'}]);
+ assert.deepEqual(notices,[{provider:'split',model:'iPhone 12 Pro Max',kind:'model',reported:'TITANIO',color:'Titanio natural'}]);
+ const {colorMessage}=require('../scripts/build-public-catalog.cjs');
+ assert.equal(colorMessage({...notices[0]}),'iPhone 12 Pro Max se publica como «Color por confirmar»: Split escribió "TITANIO" y ese modelo no se fabricó en titanio natural.');
+ assert.equal(colorMessage({provider:'samuel',model:'iPhone 16',kind:'corrected',reported:'Celete',color:'Celeste'}),'iPhone 16 se publica como «Celeste»: TecnoShop escribió "Celete". Si se repite, agrégalo a catalog-colors.js.');
+});
+test('one-letter typos in the color column are corrected and reported, never guessed from notes or next to a correct color',()=>{
+ const {readColor}=require('../catalog-identity.js');
+ for(const [raw,expected] of [['Celete','Celeste'],['NEGOR','Negro'],['Blnco','Blanco'],['Plta','Plata'],['verd','Verde'],['Amarilo','Amarillo'],['Rosdo','Rosado'],['Dorao','Dorado']]){
+  const r=readColor(raw,true);assert.equal(r.color,expected,raw);assert.equal(r.corrected.length,1,raw);
+ }
+ assert.equal(readColor('Celete').color,'Color por confirmar','typos are only guessed on the color column');
+ for(const raw of ['Azul','Negro mate','Space Gray','Azul Pacífico','Rosa claro','Titanio natural'])assert.deepEqual(readColor(raw,true).corrected,[],raw);
+ assert.equal(readColor('Negro Blnco',true).color,'Negro','a word next to a recognized color is not guessed');
+ for(const raw of ['Red','Gis','Xyz','Tornasol','Claro'])assert.equal(readColor(raw,true).corrected.length,0,raw);
+ const s=snapshot();s.providers.samuel.rows[0].color='Celete';const notices=[];
+ assert(buildCatalog(s,Date.now(),null,[],notices).products.some(p=>p.color==='Celeste'));
+ assert.deepEqual(notices.map(n=>[n.kind,n.reported,n.color]),[['corrected','Celete','Celeste']]);
+});
+test('the shared dictionary keeps every published color name and its supplier spellings',()=>{
+ const dictionary=require('../catalog-colors.js'),{colorName}=require('../catalog-identity.js');
+ for(const [name,words] of Object.entries(dictionary.colors))for(const w of words){
+  assert.equal(w,w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),'dictionary words are written lower case without accents: '+w);
+  assert.equal(colorName(w),name,w);
+ }
+ for(const [raw,expected] of [['Starlight','Blanco'],['Midnight','Negro'],['Grafito','Negro'],['Teal','Celeste'],['Verde menta','Verde menta'],['Mint Green','Verde menta'],['Titanio azul','Azul'],['Blanco titanio','Blanco'],['Coral','Anaranjado'],['Borgoña','Borgoña']])assert.equal(colorName(raw),expected,raw);
 });
 test('explicit supplier colors survive the public projection, including Lila and Glaciar',()=>{
  for(const [raw,expected] of [['Lila','Lila'],['LILAC','Lila'],['Lavanda','Lila'],['Glaciar','Glaciar'],['Glacier','Glaciar'],['GLACIAL','Glaciar'],['Titanium Black','Negro'],['Titanio negro','Negro'],['Titanio natural','Titanio natural']]){

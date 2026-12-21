@@ -8,7 +8,11 @@ const reportedModel=raw=>String(raw).replace(/[$€]\s*\d[\d.,]*|\d[\d.,]*\s*(?:
 // Rows with an unrecognized phone model are left out of this publication and
 // reported in `skipped` ({provider, model}) so the workflow log and the
 // Worker's /health show them. Any other refusal still fails the whole build.
-function buildCatalog(snapshot, now=Date.now(), previous=null, skipped=[]) {
+// Titanium finishes exist only on iPhone 15 Pro/Pro Max and 16 Pro/Pro Max. Other
+// models with one are published as before and reported in `notices` with the
+// supplier's own short color text, so the color can be reviewed.
+const titaniumModels=/^iPhone 1[56] Pro(?: Max)?$/;
+function buildCatalog(snapshot, now=Date.now(), previous=null, skipped=[], notices=[]) {
   const checked=Date.parse(snapshot?.checkedAt);
   if (snapshot?.version!==1 || !Number.isFinite(checked) || checked>now+300000 || now-checked>24*60*60*1000) throw Error('Usa una captura completa de las últimas 24 horas.');
   const products=new Map();
@@ -20,6 +24,7 @@ function buildCatalog(snapshot, now=Date.now(), previous=null, skipped=[]) {
       catch(error){if(error?.code!=='unknown-model')throw error;skipped.push({provider,model:reportedModel(r.model)});continue;}
       if(!item)continue;
       const {specs,priceCents,mergeKey:key,sourceInitial}=item;
+      if(/^Titanio/.test(specs.color)&&specs.manufacturer==='Apple'&&!titaniumModels.test(specs.model))notices.push({provider,model:specs.model,color:specs.color,reported:reportedModel(r.color)});
       const existing=products.get(key);
       if(existing){existing.quantity+=r.quantity;if(!existing.sourceInitials.includes(sourceInitial)){existing.sourceInitials.push(sourceInitial);existing.sourceInitials.sort((a,b)=>'TSJ'.indexOf(a)-'TSJ'.indexOf(b));}}
       else products.set(key,{id:createHash('sha256').update(key).digest('hex').slice(0,20),...specs,priceCents,quantity:r.quantity,available:true,sourceInitials:[sourceInitial]});

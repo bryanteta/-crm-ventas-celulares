@@ -11947,6 +11947,31 @@
       "model": "Samsung S23 Ultra",
       "color": "Rosado",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 12 Pro Max|Titanio natural": {
+      "model": "iPhone 12 Pro Max",
+      "color": "Titanio natural",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 12 Pro Max|Azul": {
+      "model": "iPhone 12 Pro Max",
+      "color": "Azul",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 13 Pro|Titanio natural": {
+      "model": "iPhone 13 Pro",
+      "color": "Titanio natural",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 15|Verde menta": {
+      "model": "iPhone 15",
+      "color": "Verde menta",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 16|Celeste": {
+      "model": "iPhone 16",
+      "color": "Celeste",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-22T02:17:09.189Z",
+  "updatedAt": "2026-12-22T16:59:51.351Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -571,12 +571,36 @@
       "box": null,
       "ram": "",
       "priceCents": 59500,
-      "quantity": 6,
+      "quantity": 5,
       "available": true,
       "sourceInitials": [
         "T"
       ],
       "addedAt": "2026-12-10T18:53:03.013Z"
+    },
+    {
+      "id": "313195a4d636b8d2cfc2",
+      "manufacturer": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [
+        "Aviso de batería"
+      ],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 59500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-12-22T16:59:51.351Z"
     },
     {
       "id": "d997a467a613c1e85563",
@@ -769,28 +793,6 @@
       "box": true,
       "ram": "",
       "priceCents": 70500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "ac716c976f8ddc5a9fb4",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro Max",
-      "capacity": "256 GB",
-      "color": "Dorado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 73500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -1477,28 +1479,6 @@
         "J"
       ],
       "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "74dca796f219395e5896",
-      "manufacturer": "Apple",
-      "model": "iPhone 16",
-      "capacity": "256 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "87%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 74500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
     },
     {
       "id": "2933f275669a06bc68d5",
@@ -2425,28 +2405,6 @@
         "S"
       ],
       "addedAt": "2026-12-21T22:55:45.440Z"
-    },
-    {
-      "id": "764bc24264ec287274c8",
-      "manufacturer": "Samsung",
-      "model": "Samsung S24 Ultra",
-      "capacity": "256 GB",
-      "color": "Gris",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 75500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-11T21:03:51.273Z"
     },
     {
       "id": "327928a453347738eca4",

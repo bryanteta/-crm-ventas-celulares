@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-22T16:59:51.351Z",
+  "updatedAt": "2026-12-22T21:54:17.323Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -327,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -415,7 +415,7 @@
       "box": null,
       "ram": "",
       "priceCents": 51500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -481,7 +481,7 @@
       "box": null,
       "ram": "",
       "priceCents": 55500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1967,28 +1967,6 @@
       "addedAt": "2026-12-03T13:37:09.247Z"
     },
     {
-      "id": "9b7fb1936e4b2d96102e",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Anaranjado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "97%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 128500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
       "id": "9f28188187c56ca44b8b",
       "manufacturer": "Apple",
       "model": "iPhone 17 Pro Max",
@@ -2231,28 +2209,6 @@
       "addedAt": "2026-11-27T23:38:16.259Z"
     },
     {
-      "id": "93920810ed0125b44a56",
-      "manufacturer": "Apple",
-      "model": "iPhone XR",
-      "capacity": "128 GB",
-      "color": "Blanco",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 28000,
-      "quantity": 5,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-27T23:38:16.259Z"
-    },
-    {
       "id": "09b42312ab5030520e48",
       "manufacturer": "Apple",
       "model": "iPhone XR",
@@ -2290,6 +2246,28 @@
       "ram": "",
       "priceCents": 28000,
       "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "T"
+      ],
+      "addedAt": "2026-11-27T23:38:16.259Z"
+    },
+    {
+      "id": "93920810ed0125b44a56",
+      "manufacturer": "Apple",
+      "model": "iPhone XR",
+      "capacity": "128 GB",
+      "color": "Blanco",
+      "condition": "Seminuevo",
+      "grade": "A",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": null,
+      "ram": "",
+      "priceCents": 28000,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2449,28 +2427,6 @@
         "S"
       ],
       "addedAt": "2026-12-18T23:45:49.545Z"
-    },
-    {
-      "id": "f65453e09ecaa0e3b877",
-      "manufacturer": "Samsung",
-      "model": "Samsung S24 Ultra",
-      "capacity": "512 GB",
-      "color": "Gris",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 83500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-11-12T03:15:48.367Z"
     },
     {
       "id": "a77a1452a26c917b6daa",

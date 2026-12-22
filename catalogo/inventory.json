@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-21T23:48:04.102Z",
+  "updatedAt": "2026-12-22T02:17:09.189Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -1369,11 +1369,11 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "41b63312ffcb17a4fcf6",
+      "id": "e1abc51ff6d67bb1f99e",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
       "capacity": "256 GB",
-      "color": "Plata",
+      "color": "Titanio natural",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -1391,11 +1391,11 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "e1abc51ff6d67bb1f99e",
+      "id": "41b63312ffcb17a4fcf6",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
       "capacity": "256 GB",
-      "color": "Titanio natural",
+      "color": "Plata",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -1919,28 +1919,6 @@
         "J"
       ],
       "addedAt": "2026-11-28T21:48:48.822Z"
-    },
-    {
-      "id": "a9f51a87b58b935840ab",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "256 GB",
-      "color": "Anaranjado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "92%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 121000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
     },
     {
       "id": "9eb562cbfe093f959385",

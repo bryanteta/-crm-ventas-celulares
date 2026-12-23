@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-22T21:54:17.323Z",
+  "updatedAt": "2026-12-23T02:13:00.315Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -261,7 +261,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 14,
+      "quantity": 13,
       "available": true,
       "sourceInitials": [
         "T"
@@ -283,7 +283,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 3,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"

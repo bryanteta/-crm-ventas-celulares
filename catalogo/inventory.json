@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-23T08:55:07.548Z",
+  "updatedAt": "2026-12-23T16:30:27.137Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -239,7 +239,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 9,
+      "quantity": 8,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1459,26 +1459,26 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "62313960302124a7ec6c",
+      "id": "74dca796f219395e5896",
       "manufacturer": "Apple",
       "model": "iPhone 16",
-      "capacity": "128 GB",
-      "color": "Rosado",
+      "capacity": "256 GB",
+      "color": "Celeste",
       "condition": "Seminuevo",
       "grade": "",
-      "battery": "88%",
+      "battery": "87%",
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 73500,
+      "priceCents": 74500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
+      "addedAt": "2026-12-23T16:30:27.137Z"
     },
     {
       "id": "2933f275669a06bc68d5",

@@ -4968,6 +4968,40 @@
         "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-11-black.png"
       ]
     },
+    "iPhone 11|Rojo": {
+      "sourceImage": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone11_red__b22porlgz2qa_large_2x.jpg",
+      "sourcePage": "https://www.apple.com/iphone/compare/",
+      "credit": "Apple",
+      "officialColor": "red",
+      "model": "iPhone 11",
+      "color": "Rojo",
+      "path": "assets/products/iphone-11-rojo.jpg",
+      "sha256": "5b1b48720fc6f54fe5cc5f758513da3cdf009a9cfbafc05e045413af1183eb11",
+      "width": 612,
+      "height": 760,
+      "gallery": [
+        {
+          "model": "iPhone 11",
+          "color": "Rojo",
+          "officialColor": "red",
+          "sourceImage": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone11-red-select-2019_AV2?wid=1200&hei=1200&fmt=jpeg&qlt=90",
+          "sourcePage": "https://www.apple.com/iphone/compare/",
+          "credit": "Apple",
+          "label": "Detalle de cámaras",
+          "singleDevice": true,
+          "path": "assets/products/iphone-11-rojo-apple-camera-detail.jpg",
+          "sha256": "5895e19b0dc8bc94a3eff561f77bb8baf0e231bcdcd6c7504d7dcce81aeed221",
+          "width": 1200,
+          "height": 1200,
+          "framing": {
+            "x": 202,
+            "y": 362,
+            "width": 797,
+            "height": 477
+          }
+        }
+      ]
+    },
     "iPhone 12 Pro Max|Azul": {
       "model": "iPhone 12 Pro Max",
       "color": "Azul",
@@ -12140,6 +12174,36 @@
     "iPhone XS Max|Negro": {
       "model": "iPhone XS Max",
       "color": "Negro",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 16e|Blanco": {
+      "model": "iPhone 16e",
+      "color": "Blanco",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 17e|Blanco": {
+      "model": "iPhone 17e",
+      "color": "Blanco",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "iPhone 18 Pro Max|Glaciar": {
+      "model": "iPhone 18 Pro Max",
+      "color": "Glaciar",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S23 Ultra|Verde": {
+      "model": "Samsung S23 Ultra",
+      "color": "Verde",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S24|Negro": {
+      "model": "Samsung S24",
+      "color": "Negro",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S25 FE|Gris": {
+      "model": "Samsung S25 FE",
+      "color": "Gris",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }

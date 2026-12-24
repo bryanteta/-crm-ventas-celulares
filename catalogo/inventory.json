@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-24T08:11:08.838Z",
+  "updatedAt": "2026-12-24T15:46:52.517Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -911,28 +911,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "7651f39440e20e5263cb",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Plus",
-      "capacity": "128 GB",
-      "color": "Rosado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 69500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
-    },
-    {
       "id": "98830cd87fab283c8142",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro",
@@ -1527,50 +1505,6 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
-      "id": "e662fdda52468a6ef33b",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "93%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 80500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "40b979f3761dfd2444dd",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "92%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 81500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
-    },
-    {
       "id": "432ab04359c29b70468a",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro",
@@ -1921,28 +1855,6 @@
         "T"
       ],
       "addedAt": "2026-12-03T13:37:09.247Z"
-    },
-    {
-      "id": "9f28188187c56ca44b8b",
-      "manufacturer": "Apple",
-      "model": "iPhone 17 Pro Max",
-      "capacity": "512 GB",
-      "color": "Anaranjado",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 140000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
     },
     {
       "id": "abd8f34b43de2c8ff36d",

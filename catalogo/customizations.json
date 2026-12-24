@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 81,
-  "updatedAt": "2026-12-21T01:37:59.510Z",
+  "revision": 95,
+  "updatedAt": "2026-12-24T20:17:34.185Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -64,7 +64,7 @@
       "images": []
     },
     "9a5ef813ef330d3007509ba547d74a6a": {
-      "priceCents": 169900,
+      "priceCents": 167500,
       "images": []
     },
     "a62490e85f6c63c40290c3562bf7fbae": {
@@ -347,6 +347,247 @@
     "56e7a13a56be0601b9e6044d500fc1ef": {
       "priceCents": 72500,
       "images": []
+    },
+    "3f5f7bd7651dc05a72994f0b32e1236f": {
+      "priceCents": 67500,
+      "images": []
+    },
+    "a5cfb8634dfaa037e5b8a263da957b13": {
+      "priceCents": 165000,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone_18_pro_max_glacier__f6f28qwmryuu_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-18-pro-max-glacier-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-18-pro-max-glacier-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        }
+      ]
+    },
+    "e536ffd34de78749c5789c609a34439b": {
+      "priceCents": 167500,
+      "images": []
+    },
+    "11d8128ae2765103b88e11ae69dd9c30": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone11_red__b22porlgz2qa_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-11-red-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-11-red-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        }
+      ]
+    },
+    "d7072b4c85b3865e5f146207d5bc4848": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone16e_white__qfwztyphaj2u_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16e-white-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-16e-white-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        }
+      ]
+    },
+    "1f3b6c51e45ab09231d9c78839d00a5d": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone17e_white__dznzme1jxvki_large_2x.jpg",
+          "width": 612,
+          "height": 760,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17e-white-back.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://assets.swappie.com/cdn-cgi/image/width=1200,height=1200,fit=contain,format=webp,quality=85/swappie-iphone-17e-white-front.png",
+          "width": 1200,
+          "height": 1200,
+          "label": "Vista 3"
+        }
+      ]
+    },
+    "cb4043669bd5860ac264456cd7389708": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145858?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145859?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145860?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 3"
+        },
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145861?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 4"
+        },
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145862?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 5"
+        },
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s918uzgaxaa/gallery/us-galaxy-s23-s918-sm5s918uzgaxaa-thumb-549145846?$900_900_PNG$",
+          "width": 900,
+          "height": 900,
+          "label": "Vista 6"
+        }
+      ]
+    },
+    "292310d1fdac47918c3370b412bb841e": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://images.samsung.com/is/image/samsung/p6pim/us/sm5s921uzkaxaa/gallery/us-galaxy-s24-563942-sm5s921uzkaxaa-548942581?$product-details-jpg$",
+          "width": 1920,
+          "height": 1280,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/4D8910905E375F44B3BDF7930A29C79CCB18F50138217BFB1569F2B60C767E6DA795DCFEFC890DAF1853346DC7D9A277911A42BB1461A00D55A963DE709C9D3F7B62416335166C9ECE02476F7FA6D61E89B2C4AB664B84EEA0CCD3AAC73CE203A6C4E84A8360601D3C87D9BD9BCE9D67FCFFAFF2250488F3A5F26B4B199E757F",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/F5FCF0632E43FC1B2E12C55F8BE6F6C57D2D5847F865025A6C9A4A642A06A73BE2E9D5B09C68569E7117C4929C6AFB472D90472E50B4C5FD9ACE4014289B83948879A2FC23A37CD487518054062E60AA2315F47E3B8FFFB144E5777EB71F7474A21808E669454952AF0224373C081FF2B1C194371E6F4222A6A19FCDA0C0A678",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/DCAD87CE5CD11D60DDF8984688267D6C72739105C53098A52C9AC05FA8D09AFFA73DED2EDD13E9576F4786978B69B15A7830946934A8ABF62311550BDDC05C26C78F0BC6F4C24975183BD0652216FFEE490256413569242B107017DA5EC0C47B400B979DAA0F881BF21059E4A100E8D4571A2300152B11DB69A34CDF641F11F7",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 3"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/6EB4766055F66C9BA9B0EB67ADC264D907288D3BAE403D79B792650D6BC6E84AF55871DDCE7813BB937988F29DF8FD69E481DC7785E6C6C7722D0FB4B14AE688B0E1DA5A0EDE8E1CF39F3FE9F7FCA500DAC91D9CE0C6D9FC283C5DEACE68E4A5CF9A85F92A060D0AD83F461CD79CA4E0E93FF58D48E2C0681F995155C325F4CED5060D1B0D1A7C83B89F0B833E44D90B",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 4"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/2C0C3EF19040908795B4C250425812FC4F1CFCCC5295D8DC1DF0E4A0BB18053F893DDE6E20D0DEA889649EE999909A2B2B9483B1EC529F63D2AA2CB3C38E518B7538B3ADF7E139CD06A52CA4B14147B6900484AE55489CF752B551C2F70F0D3652AC46B60621218F51D4F1F94C41B3AC19DE0361FFB9EACE998906C46A741BDFCB346405E38DB999980F6B84F447384F",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 5"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/4FA4B985965DE9387C6C2A55FB0871CFAA1AAD644D024F9297BE8F34F0287FFC431BFC32B5A35ABED1A37F111BF5B448C7D85E158D9A23865D63CDA7B992DBB7DEBEA43BC474D2B0D858E2ADAF312D172435DCA172DBC02FCA5F73BE2B3D0EF592C79F2B619B0F160B172A3D56CEA0D623B675AF6376D8CEEAE9D94EF0AF32F1",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 6"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/FB09422E598A102B3AC0882FF70E43754809BD5A9EDE2228075394963B90D3F86AAF13758EA3B050E5AA2DBB6938BD6ADA74DD75F6A5B9AED43F79139CA26DFE52411D9D3369E105AE851754DEC6D6F3CA6AF0B3B9E597FFA93A480DAC75672FD5A2011ECACB6523CD468F5EFE5F996A148291EAE855BDA420006CAA49E103A7",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 7"
+        }
+      ]
+    },
+    "bbba7b1b928213cf1336166084b1015b": {
+      "priceCents": null,
+      "images": [
+        {
+          "url": "https://lunivosv.com/assets/products/samsung-s25-fe-negro.png",
+          "width": 1920,
+          "height": 1280,
+          "label": "Vista 1"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/242BE37161752BC905675C0A68C0CCB54BD0EB959C5A0CF40F2C4478323BB61B1D939799BEA8C28B7DF8D4C156CE2F029BEE1F544F15124B30747C32DE4C04B2A9714274B4D5F9D99EE6C2E6EE9A07F31769C0B05A662291F32C958238BEB8D9A26037B9D76F7D8EBC49CE756181C9AF8FCAEDAF276CD27B5DC597AC05EC88E6",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 2"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/BF0B7953E5E3140FC594DA1CD931BEDA9783D88A1E1558138E64F27E01C3FB01B434ABEDBB7E9E72A2335CE339F9332E4FB985B6F18C0A2D8A359399E377B269CE4E3BD3BCD10839998D4CEC98F42EFA709B99DD25CC949EACDA65C8DFB74CAA061069A31906F821DF9E37422410FC1AAA5BB7DCF5CC7A60A10BF40F1E97B84F",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 3"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/B47BE42B4C5571C07AFFD13F74D9B7B3B3013C743241FBB8943E0E71CDCFFE2BB30DC59E28DCF793C45F76FF849C5494DB4894C2A0496DC950D289B4F4D687A7F1BC348EFB7DF63B81A522FFB1640D60FB4E6C4D0070527871614CDA3BC04A3B19492C7493A6F458E0C368D2BE0694F9FD10A8825291E01E2555ED2A4458368937319F8A9B41A22119E6A7D444ADCBEF",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 4"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/AB1C14B235B1FA2D6742E7A45F4B069021B4B4C17AF1863720E0ECAA8BA2845D9C4E0865B3133BC05EE61DA9AFB6EE047BCDD2F9512A90E8175B604D45C053CD9DB4278E84AC7F864353CE0D7F344DB67FF94C90168B4069110AC651F9A92BC0E8DB6E0EFE8DCA61B7C1C8591678EC2B068F2915708C596C2BC23057E6C4630884D0C514996638059FDF720A085457EE",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 5"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/91ECC88BB7C40A1B6375971E07449EBA5D769DBE14B01E0947D39CDA4ADA64D60E1BA627E927C9D1898F20D3139D5B60B05C1B77252A32F67E138BDFFB3ACD675BC1E0A74B4875FF108BD83464BC3207E77C63568C2E3AA42929A3D20DE77AA468DE3394558ABA518F137C396A6A4A0B78133C615B18AA8F00A91DADAB5AD26CB9D3C55620BC0E533A2A9FC89D884C73",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 6"
+        },
+        {
+          "url": "https://api.samsungmobilepress.com/api/v1/file/8C046FB3258887EDF33BED036A5BA2DE3D2D63BA44041584E8C1E82F08EB4ABAA1B94C17F3466616886A78C6CD245999966EB36E31FE6CDA076537FD8FB5158447BF4275912AC7CC729A7018225DB6A023727AAECCC073767289CF97DA4AF4C824A4384AFC2487087F3FC9F3F8AD374CFE3FF46BE5234D7486AB5A0D40E45914397EEA1A93AA96701356E3DC82AD9410",
+          "width": 800,
+          "height": 533,
+          "label": "Vista 7"
+        }
+      ]
     }
   }
 }

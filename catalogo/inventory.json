@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-24T20:54:41.004Z",
+  "updatedAt": "2026-12-25T01:15:31.158Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -1569,28 +1569,6 @@
         "T"
       ],
       "addedAt": "2026-12-06T00:56:11.632Z"
-    },
-    {
-      "id": "e662fdda52468a6ef33b",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "93%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 80500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
     },
     {
       "id": "432ab04359c29b70468a",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-25T15:16:08.008Z",
+  "updatedAt": "2026-12-25T20:42:22.198Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -823,28 +823,6 @@
       "addedAt": "2026-12-24T20:54:41.004Z"
     },
     {
-      "id": "4289898b21300efcd2d1",
-      "manufacturer": "Apple",
-      "model": "iPhone 15",
-      "capacity": "128 GB",
-      "color": "Rosado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 65500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
       "id": "96882c2d946f6bb61c68",
       "manufacturer": "Apple",
       "model": "iPhone 15 Plus",
@@ -1305,28 +1283,6 @@
       "addedAt": "2026-11-15T04:12:51.201Z"
     },
     {
-      "id": "83d368a8ebfaecb2e44e",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "512 GB",
-      "color": "Titanio natural",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 85000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
       "id": "41b63312ffcb17a4fcf6",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
@@ -1571,6 +1527,28 @@
       "addedAt": "2026-12-06T00:56:11.632Z"
     },
     {
+      "id": "e662fdda52468a6ef33b",
+      "manufacturer": "Apple",
+      "model": "iPhone 16 Pro",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "93%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 80500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-25T20:42:22.198Z"
+    },
+    {
       "id": "432ab04359c29b70468a",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro",
@@ -1593,7 +1571,7 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "90ea8e250da9d15cc6f1",
+      "id": "2ef51666b1295cb09c65",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
@@ -1606,7 +1584,7 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 89500,
+      "priceCents": 88500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -1615,7 +1593,7 @@
       "addedAt": "2026-12-15T08:04:10.505Z"
     },
     {
-      "id": "33540239b4b0da92ecff",
+      "id": "199ef3c030856a404963",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
@@ -1628,7 +1606,7 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 92000,
+      "priceCents": 91000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
@@ -1637,7 +1615,7 @@
       "addedAt": "2026-11-09T08:39:48.595Z"
     },
     {
-      "id": "59e096f2c385a8094019",
+      "id": "a7346a53c561b465657f",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
@@ -1650,7 +1628,7 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 92000,
+      "priceCents": 91000,
       "quantity": 2,
       "available": true,
       "sourceInitials": [
@@ -1659,7 +1637,7 @@
       "addedAt": "2026-12-09T00:52:05.041Z"
     },
     {
-      "id": "b26bcb79bf515322800a",
+      "id": "53f313c7296c9157c81c",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
       "capacity": "256 GB",
@@ -1672,7 +1650,7 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 92000,
+      "priceCents": 91000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [

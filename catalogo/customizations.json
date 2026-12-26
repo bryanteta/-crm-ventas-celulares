@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 95,
-  "updatedAt": "2026-12-24T20:17:34.185Z",
+  "revision": 115,
+  "updatedAt": "2026-12-26T15:32:24.573Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -588,6 +588,78 @@
           "label": "Vista 7"
         }
       ]
+    },
+    "97f498f177f37b362a24931b88fa2f0b": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "ddd159553f43b66770bbf349c5a16408": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "0491d44ddb2d6ddc1b5f224118bf1caa": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "ad49a6e3742743e2e4f5649c2dde6473": {
+      "priceCents": 65000,
+      "images": []
+    },
+    "39baa2e9ae5aec84bc1bd2d4a938d691": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "4280606e62c806bb4b16c9ba05fb4f70": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "389c8716d82728916435d3b5c0cfcef4": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "a3604e837de2fb0ca400af53f0705bd2": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "de24f42d152bfb6e0f4aee028612fb71": {
+      "priceCents": 84500,
+      "images": []
+    },
+    "8975c7f73ab2e5850052a9b46be3c756": {
+      "priceCents": 84500,
+      "images": []
+    },
+    "e19b59da715b130b161df2b632cfa258": {
+      "priceCents": 84500,
+      "images": []
+    },
+    "3e041fb6eb0c86e306ac88996ce68637": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "31895aba764e0315fc6f7b608b7962f1": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "dfbc76c256fe9edbcf1f4a9dc142f90f": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "5a9040850667f662e8c12fafcfc19bba": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "d23bc35d29a232170d12ef9128e112fe": {
+      "priceCents": 82500,
+      "images": []
+    },
+    "8d432821d2e3fc3045da8a3b1af47a6a": {
+      "priceCents": 79900,
+      "images": []
+    },
+    "b225c69489d56c9e14ad522b64b70710": {
+      "priceCents": 47500,
+      "images": []
     }
   }
 }

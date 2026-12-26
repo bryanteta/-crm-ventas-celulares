@@ -90,7 +90,9 @@ Validación: `npm run test:catalog-theme` comprueba modo claro predeterminado in
 
 Es un cambio de estilo: la estructura, los textos y los controles del catálogo son los de siempre. Los colores y adornos están en `catalogo/new-year.css`, que se carga después de los demás estilos: azul marino sobre blanco con detalles dorados en modo claro, y dorado sobre azul medianoche en modo oscuro. El fondo dorado de toda la página es un mosaico SVG incluido en esa misma hoja. Los fuegos artificiales y destellos de la portada son SVG dentro de `index.html`; quedan quietos si el teléfono pide reducir el movimiento. El saludo usa la tipografía Great Vibes (licencia OFL), incluida en `catalogo/assets/fonts/`. El botón «Hablemos» lleva el ícono de WhatsApp en dorado. El único texto distinto es el saludo de la portada, «Feliz Año 2027» en lugar de «Encuéntralo en Lunivo».
 
-Para retirarlo al terminar la temporada, revierte los commits del tema.
+En lunivosv.com está publicado desde el 26 de diciembre de 2026 en el Worker `empty-sunset-29f9`, versión `cbf92414-1a5f-4319-9b4b-41ae94dbce02`. Los archivos del sitio son los mismos del 28 de noviembre (compilados desde `33acc37`); el Worker entrega por encima la portada, `theme.js`, `new-year.css` y la tipografía, y esas rutas están en `run_worker_first`. Fusionar esta rama en `main` no cambia lunivosv.com, solo GitHub Pages.
+
+Para retirarlo de lunivosv.com, vuelve a activar en Cloudflare la versión anterior del Worker, `70ba9c97-ceb6-4e83-a962-d56da9e047ad`. En el repositorio, revierte los commits del tema.
 
 ## Comprobaciones de actualización y presentación
 

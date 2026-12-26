@@ -106,7 +106,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .viewer-activity>span:first-child{background:var(--ny-spark)}
 .viewer-bubble svg{color:var(--accent)}
 .version-option,.brands button:not([aria-pressed="true"]){background:var(--surface)}
-.card-visual,.samsung .card-visual,:root[data-theme="dark"] .card-visual{border-top:2px solid var(--ny-spark)}
+/* The gold line only shows under the cursor; its space is reserved so nothing moves. */
+.card-visual{border-top:2px solid transparent;transition:border-color .16s}
+@media(hover:hover){.card:hover .card-visual{border-top-color:var(--ny-spark)}}
 .card-prices .price,.detail-price strong{color:var(--ink)}
 :root[data-theme="dark"] :is(.card-prices .price,.detail-price strong:not(.is-regular)){color:var(--promo)}
 

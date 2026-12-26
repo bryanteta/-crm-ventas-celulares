@@ -88,7 +88,7 @@ Validación: `npm run test:catalog-theme` comprueba modo claro predeterminado in
 
 ## Tema de Año Nuevo 2027
 
-Es un cambio de estilo: la estructura, los textos y los controles del catálogo son los de siempre. Los colores y adornos están en `catalogo/new-year.css`, que se carga después de los demás estilos: azul marino sobre blanco con detalles dorados en modo claro, y dorado sobre azul medianoche en modo oscuro. Los fuegos artificiales y destellos son SVG dentro de `index.html`; quedan quietos si el teléfono pide reducir el movimiento. El único texto distinto es la etiqueta de la portada, «Año Nuevo 2027» en lugar de «Encuéntralo en Lunivo».
+Es un cambio de estilo: la estructura, los textos y los controles del catálogo son los de siempre. Los colores y adornos están en `catalogo/new-year.css`, que se carga después de los demás estilos: azul marino sobre blanco con detalles dorados en modo claro, y dorado sobre azul medianoche en modo oscuro. Los fuegos artificiales y destellos son SVG dentro de `index.html`; quedan quietos si el teléfono pide reducir el movimiento. El saludo usa la tipografía Great Vibes (licencia OFL), incluida en `catalogo/assets/fonts/`. El único texto distinto es el saludo de la portada, «Feliz Año 2027» en lugar de «Encuéntralo en Lunivo».
 
 Para retirarlo al terminar la temporada, revierte los commits del tema.
 

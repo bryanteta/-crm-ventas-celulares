@@ -1,15 +1,16 @@
 /* Año Nuevo 2027. Colours and ornaments only: the layout, texts and controls stay
    as they were. Light: the usual navy on white with champagne gold details.
    Dark: gold on midnight blue. Loaded last. */
+@font-face{font-family:'Great Vibes';src:url('assets/fonts/great-vibes.woff2') format('woff2');font-display:swap}
 :root{
  --ink:#14213b;--muted:#646a78;--accent:#8f6614;--border:#e9e3d5;--surface:#fff;--bg:#faf8f3;
  --promo:#86600f;--promo-bg:#fbf3df;
- --ny-solid:#14213b;--ny-on-solid:#fff;--ny-line:#e3cb92;--ny-spark:#c79a3c;--ny-soft:#fbf3df;--ny-artboard:#fff;--ny-glow:#d9ae4a33;
+ --ny-solid:#14213b;--ny-on-solid:#fff;--ny-line:#e3cb92;--ny-spark:#c79a3c;--ny-soft:#fbf3df;--ny-glow:#d9ae4a33;
 }
 :root[data-theme="dark"]{
  --ink:#f6f1e6;--muted:#aca797;--accent:#e6bf66;--border:#2a2c3b;--surface:#11131f;--bg:#05080f;
  --promo:#e6bf66;--promo-bg:#2a2415;
- --ny-solid:#e6bf66;--ny-on-solid:#15110a;--ny-line:#6d5a30;--ny-spark:#d9b159;--ny-soft:#29251c;--ny-artboard:#f3efe7;--ny-glow:#e6bf6638;
+ --ny-solid:#e6bf66;--ny-on-solid:#15110a;--ny-line:#6d5a30;--ny-spark:#d9b159;--ny-soft:#29251c;--ny-glow:#e6bf6638;
  --ny-metal:linear-gradient(100deg,#d8ae54,#f6d98a 50%,#d8ae54);
 }
 .ny-sprite{position:absolute}
@@ -45,20 +46,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 :root[data-theme="dark"] .back-to-top:hover{background:#2b271d}
 
 /* Cover */
-.hero.hero-showcase{border-color:var(--ny-line);background:radial-gradient(ellipse at 84% 48%,#fbe9bf,transparent 58%),linear-gradient(120deg,#fff 5%,#fffcf5 75%)}
-:root[data-theme="dark"] .hero.hero-showcase{border-color:#c39c4b;background:radial-gradient(ellipse at 80% 45%,#3b301a,transparent 55%),linear-gradient(120deg,#11131f,#0d0f1a)}
-.hero-kicker{justify-self:start;width:max-content;gap:6px;padding:5px 11px 5px 9px;border:1px solid var(--ny-line);border-radius:99px;background:var(--ny-soft)}
-.ny-icon{flex:none}
+.hero.hero-showcase{border-color:var(--ny-line);background:linear-gradient(120deg,#fff 40%,#fdf6e6)}
+:root[data-theme="dark"] .hero.hero-showcase{border-color:#c39c4b;background:linear-gradient(120deg,#0f111c 40%,#17151a)}
+/* The padding keeps the swashes inside the box, where the gradient is painted. */
+.hero-kicker{display:block;justify-self:start;width:max-content;margin:-8px 0 0 -10px;padding:6px 14px 6px 10px;color:var(--accent);font-family:'Great Vibes',cursive;font-size:46px;font-weight:400;line-height:1.15;letter-spacing:0}
+.hero-kicker+.hero-title{margin-top:12px}
+@media(max-width:720px){.hero-kicker{margin:-8px 0 -12px -10px;font-size:37px}.hero-kicker+.hero-title{margin-top:0}}
 .hero-title span,:root[data-theme="dark"] .hero-title span{color:var(--accent)}
 @supports((-webkit-background-clip:text) or (background-clip:text)){
- .hero-title span,:root[data-theme="dark"] .hero-title span{background:linear-gradient(100deg,#8f6614,#ba892b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
- :root[data-theme="dark"] .hero-title span{background-image:linear-gradient(100deg,#dcb157,#f8dd94)}
+ .hero-kicker,.hero-title span,:root[data-theme="dark"] .hero-title span{background:linear-gradient(100deg,#8f6614,#ba892b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ :root[data-theme="dark"] :is(.hero-kicker,.hero-title span){background-image:linear-gradient(100deg,#dcb157,#f8dd94)}
 }
 .hero-delivery-dot{color:var(--accent)}
 :root[data-theme="dark"] .hero-advice{color:#ead9b4}
 :root[data-theme="dark"] .hero-advice:hover{color:var(--accent)}
-.hero-halo,:root[data-theme="dark"] .hero-halo{background:radial-gradient(circle,var(--ny-glow),transparent 74%);border-color:var(--ny-line)}
+.hero-halo,:root[data-theme="dark"] .hero-halo{background:none;border-color:var(--ny-line)}
 .hero-halo::before,:root[data-theme="dark"] .hero-halo::before{border-color:var(--ny-line)}
+.hero-pick,:root[data-theme="dark"] .hero-pick,.card:hover,:root[data-theme="dark"] .card:hover{box-shadow:none}
 .hero-pick{border-color:var(--ny-line)}
 :root[data-theme="dark"] .hero-pick{background:#11131f;border-color:#c39c4b}
 :root[data-theme="dark"] .hero-pick figcaption{border-color:#2a2c3b}
@@ -105,10 +109,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .card-visual,.samsung .card-visual,:root[data-theme="dark"] .card-visual{border-top:2px solid var(--ny-spark)}
 .card-prices .price,.detail-price strong{color:var(--ink)}
 :root[data-theme="dark"] :is(.card-prices .price,.detail-price strong:not(.is-regular)){color:var(--promo)}
-/* The official photos have a white backdrop; multiply lets the warm artboard show through. */
-:root[data-theme="dark"] :is(.card-visual,.photo-frame){background:var(--ny-artboard)}
-:root[data-theme="dark"] .photo-frame .photo-crop,:root[data-theme="dark"] .product-image,:root[data-theme="dark"] .image-caption{background:transparent}
-:root[data-theme="dark"] .product-image{mix-blend-mode:multiply}
 
 /* Details, help and footer */
 .gallery-zoom-hint,:root[data-theme="dark"] .gallery-zoom-hint{color:#6a4d10;background:#fbf4e2;border-color:#ead8a9}

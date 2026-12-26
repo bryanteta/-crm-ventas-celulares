@@ -53,8 +53,8 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8800/catalogo/';
    assert(rect.x>=card.x&&rect.x+rect.width<=card.x+card.width,'share stays inside card at '+width);
    assert(rect.height>=44,'touch target');
    assert.equal(await share.innerText(),'Compartir');
-   const summary=await page.locator('.card .summary').first().boundingBox(),colors=await page.locator('.card .color-options').first().boundingBox();
-   assert(rect.y>=summary.y+summary.height&&rect.y+rect.height<=colors.y,'share appears below device description at '+width);
+   const badge=await page.locator('.card .condition-badge').first().boundingBox(),photo=await page.locator('.card .card-visual').first().boundingBox();
+   assert(rect.x>=badge.x+badge.width&&rect.y>=photo.y+photo.height,'share sits beside the condition, below the photo, at '+width);
   }
   if(process.env.CATALOG_PREVIEW_TEST_URL){
    const previewPage=await browser.newPage({viewport:{width:390,height:844}}),product=source.products[0];

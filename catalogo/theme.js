@@ -9,7 +9,7 @@
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='dark'?'#0c1220':'#f6f7fb';
+    if(meta)meta.content=theme==='dark'?'#05080f':'#f4f7fd';
     const button=document.getElementById('theme-toggle');
     if(button){const label=theme==='dark'?'Activar modo claro':'Activar modo oscuro';button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-pressed',String(theme==='dark'));}
   }

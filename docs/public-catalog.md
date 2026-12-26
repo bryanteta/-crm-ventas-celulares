@@ -86,6 +86,12 @@ El botón de luna/sol de la cabecera alterna el tema. La primera visita usa modo
 
 Validación: `npm run test:catalog-theme` comprueba modo claro predeterminado incluso en dispositivos oscuros, persistencia manual, sincronización entre pestañas, contraste, diálogo oscuro, footer adaptable y funcionamiento con almacenamiento bloqueado.
 
+## Tema de Año Nuevo 2027
+
+Los colores y adornos de temporada están en `catalogo/new-year.css`, que se carga después de los demás estilos: dorado sobre azul medianoche en modo oscuro y azul real sobre blanco en modo claro. Los fuegos artificiales son SVG dentro de `index.html`, no se descargan imágenes, y quedan quietos si el teléfono pide reducir el movimiento.
+
+El tema también cambia textos y tarjetas en `index.html` y `catalog.js`: etiqueta «Año Nuevo 2027», subtítulo de «Agregados recientemente», botón «WhatsApp», estado del equipo como etiqueta, «Compartir» como ícono y «Tasa cero disponible» bajo el precio. Los puntos de color aparecen en la tarjeta solo cuando hay más de un color. **Para retirarlo al terminar la temporada, revierte el commit que lo agregó**; quitar solo la hoja de estilos deja los textos.
+
 ## Comprobaciones de actualización y presentación
 
 El 8 de noviembre se confirmó que las consultas y publicaciones manuales funcionaban, pero no aparecían ejecuciones con evento `schedule`. Se volvió a registrar el horario (minutos 22 y 52 UTC), y se deshabilitó/habilitó la tarea para reactivar la programación. La tarea también consulta los proveedores al publicar cambios de la portada, código del catálogo o manifiesto de imágenes. Los commits de `GITHUB_TOKEN` no disparan otra tarea, y se mantiene la solicitud explícita de compilación de Pages.

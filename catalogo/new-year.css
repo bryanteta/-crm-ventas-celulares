@@ -30,6 +30,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .contact,.theme-toggle,.search{border-color:var(--ny-line)}
 :root[data-theme="dark"] :is(.contact,.theme-toggle,.search){border-color:#4d4228}
 :root[data-theme="dark"] .theme-toggle{color:var(--accent)}
+.contact{align-items:center;gap:10px}
+.wa-icon{flex:none;fill:#b8862b}
+:root[data-theme="dark"] .wa-icon{fill:var(--accent)}
 .contact:hover,.theme-toggle:hover{border-color:var(--accent)}
 
 /* Buttons and selected options */

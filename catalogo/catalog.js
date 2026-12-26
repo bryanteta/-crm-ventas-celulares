@@ -375,10 +375,10 @@
       const card=$('#card').content.firstElementChild.cloneNode(true);
       card.classList.toggle('samsung',group.manufacturer==='Samsung');card.dataset.versionModel=group.model;
       const device=group.variants.find(v=>v.id===selectedColors.get(group.key))||group.variants[0];
-      card.querySelector('.condition-badge').textContent=device.condition;
+      card.querySelector('.manufacturer').textContent=[group.manufacturer==='Apple'?'iPhone':'Samsung','Lunivo'].join(' · ');
       card.querySelector('.product-name').textContent=group.model;
       card.querySelector('.summary').textContent=[device.capacity,device.color].join(' · ');
-      const details=[device.ram?'RAM '+device.ram:'',device.grade?'Categoría '+device.grade:'','Batería '+batteryText(device),device.cycles!==null&&device.cycles!==undefined?device.cycles+' ciclos':'',device.sim!=='Por confirmar'?device.sim:'',typeof device.box==='boolean'?(device.box?'Con caja':'Sin caja'):'',...device.observations].filter(Boolean);
+      const details=[device.condition,device.ram?'RAM '+device.ram:'',device.grade?'Categoría '+device.grade:'','Batería '+batteryText(device),device.cycles!==null&&device.cycles!==undefined?device.cycles+' ciclos':'',device.sim!=='Por confirmar'?device.sim:'',typeof device.box==='boolean'?(device.box?'Con caja':'Sin caja'):'',...device.observations].filter(Boolean);
       card.querySelector('.variant-specs').textContent=details.join(' · ');
       const image=card.querySelector('.product-image'),picture=pictureFor(device);
       const origins=device.sourceInitials||[],photoCaption=card.querySelector('.image-caption'),originCaption=[device.color,...origins].join(' · ');

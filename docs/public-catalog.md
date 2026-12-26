@@ -88,9 +88,9 @@ Validación: `npm run test:catalog-theme` comprueba modo claro predeterminado in
 
 ## Tema de Año Nuevo 2027
 
-Los colores y adornos de temporada están en `catalogo/new-year.css`, que se carga después de los demás estilos: dorado sobre azul medianoche en modo oscuro y azul real sobre blanco en modo claro. Los fuegos artificiales son SVG dentro de `index.html`, no se descargan imágenes, y quedan quietos si el teléfono pide reducir el movimiento.
+Es un cambio de estilo: la estructura, los textos y los controles del catálogo son los de siempre. Los colores y adornos están en `catalogo/new-year.css`, que se carga después de los demás estilos: azul marino sobre blanco con detalles dorados en modo claro, y dorado sobre azul medianoche en modo oscuro. Los fuegos artificiales y destellos son SVG dentro de `index.html`; quedan quietos si el teléfono pide reducir el movimiento. El único texto distinto es la etiqueta de la portada, «Año Nuevo 2027» en lugar de «Encuéntralo en Lunivo».
 
-El tema también cambia textos y tarjetas en `index.html` y `catalog.js`: etiqueta «Año Nuevo 2027», subtítulo de «Agregados recientemente», botón «WhatsApp», estado del equipo como etiqueta, «Compartir» como ícono y «Tasa cero disponible» bajo el precio. Los puntos de color aparecen en la tarjeta solo cuando hay más de un color. **Para retirarlo al terminar la temporada, revierte el commit que lo agregó**; quitar solo la hoja de estilos deja los textos.
+Para retirarlo al terminar la temporada, revierte los commits del tema.
 
 ## Comprobaciones de actualización y presentación
 

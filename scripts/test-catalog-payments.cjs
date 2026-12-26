@@ -15,12 +15,12 @@ const money=n=>new Intl.NumberFormat('es-SV',{style:'currency',currency:'USD'}).
   config.banks.forEach(b=>{assert.deepEqual(b.installments,terms[b.id]);b.id==='bac'?assert.equal(b.name,'BAC Credomatic'):assert.match(b.name,/^Banco /);});
   await require('./catalog-test-fixtures.cjs').withoutCustomizations(page);await page.goto(base);await page.locator('.card').first().waitFor();
   assert.equal(await page.locator('.promotion-legend').count(),0);
-  const cards=await page.locator('.card').evaluateAll(cards=>cards.map(c=>({id:c.dataset.productId,promo:c.querySelector('.price').textContent,regular:c.querySelector('.regular-price s').textContent,label:c.querySelector('.from').textContent,caption:c.querySelector('.zero-rate').textContent})));
+  const cards=await page.locator('.card').evaluateAll(cards=>cards.map(c=>({id:c.dataset.productId,promo:c.querySelector('.price').textContent,regular:c.querySelector('.regular-price s').textContent,label:c.querySelector('.from').textContent,caption:c.querySelector('.cash-only').textContent})));
   for(const card of cards){
    const product=source.products.find(p=>p.id===card.id);assert(product);
    assert.equal(card.promo,money(product.priceCents));
    assert.equal(card.regular,money(Math.floor((product.priceCents*11+500)/1000)*100));
-   assert.equal(card.label,'Precio promocional');assert.equal(card.caption,'Tasa cero disponible');
+   assert.equal(card.label,'Precio promocional');assert.equal(card.caption,'Precio exclusivo por pago de contado');
   }
   assert(!((await page.locator('body').innerText()).includes('+503 7624 1930')));
   const first=page.locator('.card').first(),firstId=await first.getAttribute('data-product-id');

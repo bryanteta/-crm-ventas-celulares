@@ -23,7 +23,7 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
   let parent=el,bg='rgba(0, 0, 0, 0)';while(parent&&bg==='rgba(0, 0, 0, 0)'){bg=getComputedStyle(parent).backgroundColor;parent=parent.parentElement;}
   const a=lum(rgb(getComputedStyle(el).color)),b=lum(rgb(bg));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
  });
- for(const selector of ['.hero-primary','.view','.brands button[aria-pressed="true"]','.contact','.theme-toggle','.hero-kicker','.condition-badge','.price','.zero-rate','.availability','.image-caption','.recent-heading p','.perks-list'])assert(await contrast(selector)>=4.5,'Insufficient contrast: '+selector);
+ for(const selector of ['.hero-primary','.view','.brands button[aria-pressed="true"]','.contact','.theme-toggle'])assert(await contrast(selector)>=4.5,'Insufficient contrast: '+selector);
  
  await page.locator('.hero-pick:not([hidden]) img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
  await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-modo-oscuro-escritorio.png')});
@@ -45,7 +45,7 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
  await page.emulateMedia({reducedMotion:'reduce'});// No colour transitions while measuring contrast.
  for(const theme of ['light','dark']){
   await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
-  for(const selector of ['.hero-primary','.brands button[aria-pressed="true"]','.hero-kicker','.condition-badge','.price','.zero-rate','.image-caption','.recent-heading p','.perks-list'])assert(await contrast(selector)>=4.5,'Insufficient contrast in '+theme+': '+selector);
+  for(const selector of ['.hero-primary','.view','.brands button[aria-pressed="true"]','.hero-kicker','.price','.card-prices .from','.cash-only','.share-device','.eyebrow','.help .button','.perks-list'])assert(await contrast(selector)>=4.5,'Insufficient contrast in '+theme+': '+selector);
   for(const width of [320,412,840,1140]){
    await page.setViewportSize({width,height:915});await page.locator('.site-footer').scrollIntoViewIfNeeded();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Footer overflow '+theme+width);

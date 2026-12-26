@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-26T18:36:18.987Z",
+  "updatedAt": "2026-12-26T22:26:32.868Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -683,7 +683,7 @@
       "box": true,
       "ram": "",
       "priceCents": 70500,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
@@ -801,11 +801,11 @@
       "addedAt": "2026-11-13T18:05:51.713Z"
     },
     {
-      "id": "6f82b212be4a102bd4e8",
+      "id": "4289898b21300efcd2d1",
       "manufacturer": "Apple",
       "model": "iPhone 15",
       "capacity": "128 GB",
-      "color": "Celeste",
+      "color": "Rosado",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -814,13 +814,13 @@
       "sim": "Por confirmar",
       "box": true,
       "ram": "",
-      "priceCents": 64500,
+      "priceCents": 65500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
+      "addedAt": "2026-12-26T22:26:32.868Z"
     },
     {
       "id": "96882c2d946f6bb61c68",
@@ -1171,28 +1171,6 @@
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
-    },
-    {
-      "id": "bdda378d503840b9a553",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "256 GB",
-      "color": "Titanio natural",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 84000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
       "id": "6d066b96bbb44323d471",

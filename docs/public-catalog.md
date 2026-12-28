@@ -94,6 +94,16 @@ En lunivosv.com está publicado desde el 26 de diciembre de 2026 en el Worker `e
 
 Para retirarlo de lunivosv.com, vuelve a activar en Cloudflare la versión anterior del Worker, `70ba9c97-ceb6-4e83-a962-d56da9e047ad`. En el repositorio, revierte los commits del tema.
 
+## Agente diario de fotos
+
+Una tarea programada de Claude revisa cada día qué equipos visibles no tienen foto. Usa `scripts/publish-catalog-photos.py`:
+
+- `status` muestra lo pendiente. `ready` pasa a lunivosv.com las fotos que el robot de GitHub ya guardó en `main` y que todavía no están en la web. `add` publica una foto oficial de Apple o Samsung revisada por el agente, con sus márgenes recortados. `undo` retira una foto publicada con esta herramienta.
+- Sin `--apply` todo es simulación. Nunca reemplaza una foto existente, no publica equipos con «Color por confirmar» y no toca precios, inventario ni fotos del panel.
+- Los archivos se guardan en KV (`lunivo-respaldo`) como `img:auto-*` y se anotan en `img:manifest`; antes de cada cambio la lista anterior queda en `img:manifest:previous`. El Worker `lunivo-share` los entrega por la ruta `/assets/products/auto-*`.
+
+Pruebas: `python3 -m unittest discover -s tests -p 'test_publish_photos.py'`.
+
 ## Comprobaciones de actualización y presentación
 
 El 8 de noviembre se confirmó que las consultas y publicaciones manuales funcionaban, pero no aparecían ejecuciones con evento `schedule`. Se volvió a registrar el horario (minutos 22 y 52 UTC), y se deshabilitó/habilitó la tarea para reactivar la programación. La tarea también consulta los proveedores al publicar cambios de la portada, código del catálogo o manifiesto de imágenes. Los commits de `GITHUB_TOKEN` no disparan otra tarea, y se mantiene la solicitud explícita de compilación de Pages.

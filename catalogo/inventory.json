@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-28T06:09:50.812Z",
+  "updatedAt": "2026-12-28T16:59:34.560Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -239,7 +239,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 5,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"
@@ -711,28 +711,6 @@
         "J"
       ],
       "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
-      "id": "50c99942d49e5d493a28",
-      "manufacturer": "Apple",
-      "model": "iPhone 15",
-      "capacity": "256 GB",
-      "color": "Verde menta",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 61000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
     },
     {
       "id": "4436dfcd2df17d446be0",
@@ -1349,28 +1327,6 @@
       "addedAt": "2026-12-16T22:36:33.492Z"
     },
     {
-      "id": "a0441fb6170e9f1ddc8a",
-      "manufacturer": "Apple",
-      "model": "iPhone 16",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "86%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 70000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "62313960302124a7ec6c",
       "manufacturer": "Apple",
       "model": "iPhone 16",
@@ -1967,28 +1923,6 @@
       "addedAt": "2026-12-24T20:54:41.004Z"
     },
     {
-      "id": "60f762a39b01c0bd1513",
-      "manufacturer": "Apple",
-      "model": "iPhone 18 Pro",
-      "capacity": "256 GB",
-      "color": "Glaciar",
-      "condition": "Nuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 142000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
-    },
-    {
       "id": "c91e73300ff2d75a95c4",
       "manufacturer": "Apple",
       "model": "iPhone 18 Pro Max",
@@ -2363,26 +2297,26 @@
       "addedAt": "2026-12-24T20:54:41.004Z"
     },
     {
-      "id": "d08bb213f5488abc1612",
+      "id": "764bc24264ec287274c8",
       "manufacturer": "Samsung",
       "model": "Samsung S24 Ultra",
       "capacity": "256 GB",
       "color": "Gris",
       "condition": "Seminuevo",
-      "grade": "",
+      "grade": "A+",
       "battery": "100%",
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
       "box": null,
       "ram": "",
-      "priceCents": 74000,
+      "priceCents": 75500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
-        "S"
+        "T"
       ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
+      "addedAt": "2026-12-28T16:59:34.560Z"
     },
     {
       "id": "327928a453347738eca4",

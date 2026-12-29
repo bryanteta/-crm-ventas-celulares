@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-29T08:15:05.388Z",
+  "updatedAt": "2026-12-29T16:38:45.021Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -665,28 +665,6 @@
         "T"
       ],
       "addedAt": "2026-11-21T16:23:49.472Z"
-    },
-    {
-      "id": "33d81a31e4159bcc5d2c",
-      "manufacturer": "Apple",
-      "model": "iPhone 13 Pro",
-      "capacity": "512 GB",
-      "color": "Color por confirmar",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 56000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-21T23:16:14.461Z"
     },
     {
       "id": "c39376762a54e0a59a45",
@@ -1547,11 +1525,11 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "6d066b96bbb44323d471",
+      "id": "a497f7c2578570c8eba7",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
       "capacity": "256 GB",
-      "color": "Titanio natural",
+      "color": "Negro",
       "condition": "Seminuevo",
       "grade": "",
       "battery": "100%",
@@ -1566,7 +1544,7 @@
       "sourceInitials": [
         "J"
       ],
-      "addedAt": "2026-12-21T22:55:45.440Z"
+      "addedAt": "2026-12-29T16:38:45.021Z"
     },
     {
       "id": "8baf46b870ae4c69daff",

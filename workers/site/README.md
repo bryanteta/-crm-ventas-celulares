@@ -19,3 +19,9 @@ No se pueden cambiar por esta vía: administración, precios, inventario, fotos 
 
 Pruebas: `node --test workers/site/site.test.mjs workers/telegram/*.test.mjs` y
 `python3 -m unittest tests/test_web_change.py`.
+
+## Copia de lo publicado
+
+`published/` guarda los archivos de la última versión publicada desde una sesión de trabajo (2026-12-29:
+filtro de presupuesto, versión `655b192d8857df0dda451bcca4134419`). Es solo un respaldo: la web lee los
+de KV. Para volver a la versión anterior al filtro, pon `active` y `current` en `none`.

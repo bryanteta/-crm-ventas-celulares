@@ -169,7 +169,8 @@
     const grouped=new Map();
     for(const p of products){
       // Keep all variants and stock intact; only color may differ within a card.
-      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...p.observations].sort(),p.priceCents]);
+      // Suppliers never share a card: their initial is shown on it, and their stock would stay hidden behind a color dot.
+      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...(p.sourceInitials||[])].sort(),[...p.observations].sort(),p.priceCents]);
       if(!grouped.has(key))grouped.set(key,[]);
       const buckets=grouped.get(key);
       // Distinct source descriptions can produce separate rows in the same color.

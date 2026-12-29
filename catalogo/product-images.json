@@ -12205,6 +12205,21 @@
       "model": "Samsung S25 FE",
       "color": "Gris",
       "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S24 Ultra|Morado": {
+      "model": "Samsung S24 Ultra",
+      "color": "Morado",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S24 Ultra|Amarillo": {
+      "model": "Samsung S24 Ultra",
+      "color": "Amarillo",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
+    },
+    "Samsung S25 Ultra|Gris": {
+      "model": "Samsung S25 Ultra",
+      "color": "Gris",
+      "reason": "Sin coincidencia oficial verificada; consulta automática pendiente."
     }
   }
 }

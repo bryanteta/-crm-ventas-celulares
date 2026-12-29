@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {CatalogStore} from '../catalog/worker.mjs';
-import bot,{search,parsePrice,alertMissing} from './src/index.mjs';
+import bot,{search,parsePrice,alertMissing,alertNew} from './src/index.mjs';
+import {watch} from './src/health.mjs';
 const adminKey='fixture-admin-key-'.repeat(4),owner=111,stranger=222,code='invitacion-de-prueba-123456';
 globalThis.caches={default:{match:async()=>undefined,put:async()=>{},delete:async()=>true}};
 const shareUrl=new URL('../share/src/',import.meta.url);
@@ -126,7 +127,7 @@ test('an album answered to the question is saved in order, published and can be 
 });
 test('a loose photo is published only after choosing the device',async()=>{
   const s=await setup();let m=await s.photo(3,{caption:'s24 ultra'});assert.match(m.text,/De qué equipo/);assert.equal(m.reply_parameters.message_id,7);assert.deepEqual(saved(s),{});
-  assert.match((await s.tap(press(m,'Cancelar'))).text,/No se publicó nada/);assert.deepEqual(saved(s),{});
+  assert.match((await s.tap(press(m,'Cancelar'))).text,/No se cambió nada/);assert.deepEqual(saved(s),{});
   assert.match((await s.tap(press(m,'S24'))).text,/Ya no encuentro esa foto/);
   assert.match((await s.tap(press(m,'S24'),owner,{photo:sizes(3)})).text,/Foto 1 guardada/);assert.equal(Object.values(saved(s))[0].images.length,1);
   assert.equal(buttons(await s.photo(4)).length,2,'sin nombre ofrece solo el equipo sin foto y Cancelar');
@@ -154,8 +155,89 @@ test('alerts tell once about each device, and can be silenced',async()=>{
   try{
     s.rows.set('public',JSON.stringify({schemaVersion:1,brand:'Lunivo',currency:'USD',updatedAt:new Date().toISOString(),products}));
     const other=await setup();await other.env.ACCESS.put('alerted',s.env.ACCESS.rows.get('alerted'));
-    assert.match((await other.say('/avisos')).text,/silenciados/);assert.equal(await alertMissing(other.env),0);
-    assert.match((await other.say('/avisos')).text,/activados/);other.sent.length=0;
+    const menu=await other.say('/avisos');assert.match((await other.tap(press(menu,'sin foto'))).reply_markup.inline_keyboard[1][0].text,/silenciado/);assert.equal(await alertMissing(other.env),0);
+    assert.match((await other.tap(press(menu,'sin foto'))).reply_markup.inline_keyboard[1][0].text,/activado/);other.sent.length=0;
     assert.equal(await alertMissing(other.env),1);assert.match(other.sent[0].text,/un equipo nuevo sin foto/);
   }finally{products.pop();}
+});
+// Invites someone with the owner's buttons and returns the code of the link.
+const inviteAs=async(s,label)=>/\?start=(\w+)/.exec((await s.tap(press(await s.say('/invitar'),label))).text)[1];
+const guest=333;
+test('new devices are announced once, without repeating what was already there',async()=>{
+  const s=await setup();s.sent.length=0;
+  assert.equal(await alertNew(s.env),0);assert.equal(s.sent.length,0);
+  products.push(device('6','iPhone 16','128 GB','Verde',60000,{quantity:2}),device('7','iPhone 11','64 GB','Rojo',20000,{addedAt:'2026-01-01T00:00:00Z'}));
+  try{
+    const other=await setup();await other.env.ACCESS.put('arrived',s.env.ACCESS.rows.get('arrived'));other.sent.length=0;
+    assert.equal(await alertNew(other.env),1);assert.equal(other.sent.length,1);
+    assert.match(other.sent[0].text,/Llegaron 2 equipos nuevos/);assert.match(other.sent[0].text,/iPhone 16 · 128 GB · Verde · <b>\$600\.00<\/b> \(2\)/);assert.doesNotMatch(other.sent[0].text,/iPhone 11/);
+    assert.equal(await alertNew(other.env),0);
+    // If Telegram fails, the news is kept for the next time.
+    const failed=await setup();await failed.env.ACCESS.put('arrived',s.env.ACCESS.rows.get('arrived'));const working=globalThis.fetch;
+    globalThis.fetch=async()=>Response.json({ok:false},{status:500});assert.equal(await alertNew(failed.env),0);
+    globalThis.fetch=working;assert.equal(await alertNew(failed.env),1);
+  }finally{products.splice(-2);}
+});
+test('a viewer can look but not change anything, not even with copied buttons or replies',async()=>{
+  const s=await setup(),device=press(await s.say('iphone 13 pro'),'Azul'),key=device.slice(2),link=await inviteAs(s,'Solo consultar');
+  const joined=await s.post({message:{chat:{id:guest,type:'private'},from:{id:guest,first_name:'Ana <b>'},text:'/start '+link}});
+  assert(joined.messages.some(m=>m.chat_id===owner&&/Ana &lt;b&gt;<\/b> ya entró/.test(m.text)));
+  assert.match(joined.messages.at(-1).text,/ya puedes consultar/);assert.doesNotMatch(joined.messages.at(-1).text,/cambio|invitar/);
+  const menu=joined.messages.find(m=>m.method==='setMyCommands');assert.equal(menu.scope.chat_id,guest);assert(!menu.commands.some(c=>['cambio','invitar','precios','ocultos'].includes(c.command)));
+  const as={id:guest};let m=await s.tap(device,guest);
+  assert.match(m.text,/\$450\.00/);assert.doesNotMatch(m.text,/Proveedor|automático/);assert.deepEqual(buttons(m).map(b=>b.text),['🔄 Actualizar']);
+  for(const data of [`P|${key}|100|45000`,'s|'+key+'|h','p|'+key,'n|'+key,'f|'+key,'q|'+key,'Q|'+key,'A|'+key,'x|'+key,'u|'+key,'c|'+key,'g|'+key,'W|'+key,'X|'+key,'J|'+key,'U|'+key,'i|manager','k|'+guest,'K|'+owner,'l|0|/ocultos','l|0|/precios'])assert.match((await s.tap(data,guest)).text,/⚠️ .*(solo para consultar)/,data);
+  for(const text of ['/ocultos','/precios'])assert.match((await s.say(text,as)).text,/solo para consultar/);
+  for(const text of ['/cambio pon algo','/cambios','/invitar','/accesos'])assert.match((await s.say(text,as)).text,/quien administra/);
+  for(const kind of ['precio','comentario','ajuste'])assert.match((await s.say('10',{...as,reply:`#${kind}_${key}`})).text,/solo para consultar/);
+  assert.match((await s.photo(1,{...as,reply:'#foto_'+key})).text,/solo para consultar/);assert.deepEqual(saved(s),{});
+  // What is hidden on the web is hidden for a viewer too.
+  await s.tap('s|'+key+'|h');assert.match((await s.tap(device,guest)).text,/ya no está/);assert.match((await s.say('iphone 13 pro',as)).text,/No encontré/);assert.doesNotMatch((await s.say('/resumen',as)).text,/Ocultos/);
+  assert.match((await s.tap('d|'+key)).text,/oculto/);
+});
+test('a manager edits devices but cannot change the design or invite; access can be removed',async()=>{
+  const s=await setup(),device=press(await s.say('iphone 13 pro'),'Azul'),key=device.slice(2),link=await inviteAs(s,'Administrar');
+  assert.match((await s.say('/start '+link,{id:guest})).text,/ya puede administrar/);
+  assert.equal((await s.say('/start '+link,{id:stranger})).text,'Este bot es privado.');
+  await s.tap('s|'+key+'|r',guest);assert.match((await s.tap('d|'+key)).text,/apartado/);
+  for(const data of ['W|'+key,'X|'+key,'J|'+key,'U|'+key,'i|manager','K|'+owner])assert.match((await s.tap(data,guest)).text,/quien administra/,data);
+  assert.match((await s.photo(1,{id:guest,caption:'/cambio usa este fondo'})).text,/quien administra/);
+  assert.match((await s.say('ok',{id:guest,reply:'#ajuste_'+key})).text,/quien administra/);
+  // A second invitation changes what the person can do.
+  assert.match((await s.say('/start '+await inviteAs(s,'Solo consultar'),{id:guest})).text,/ya puedes consultar/);assert.match((await s.tap('p|'+key,guest)).text,/solo para consultar/);
+  const list=await s.say('/accesos');assert.match(list.text,/Sin nombre: solo consulta/);
+  await s.tap(press(await s.tap(press(list,'Quitar a')),'Sí, quitar'));
+  assert.equal((await s.say('iphone',{id:guest})).text,'Este bot es privado.');assert.equal(await s.tap(device,guest),undefined);
+  assert.match((await s.say('iphone')).text,/2 opciones/);
+});
+test('each person chooses their alerts; a viewer starts without the missing-photo one',async()=>{
+  const s=await setup();await s.say('/start '+await inviteAs(s,'Solo consultar'),{id:guest});await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
+  assert.equal(await alertMissing(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);s.sent.length=0;
+  assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner,guest]);
+  const menu=await s.say('/avisos',{id:guest});assert.deepEqual(buttons(menu).map(b=>b.text.slice(0,2)),['🔔','🔕','🔔']);
+  await s.tap(press(menu,'nuevos'),guest);await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
+  assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);
+});
+test('a fall of the web is told once, after three failures, and again when it returns',async()=>{
+  const s=await setup(),telegramOnly=globalThis.fetch,good={'/':'<main id="products">','/catalog.js':'x'.repeat(6000),'/inventory.json':'{"products":[1]}'};
+  let web={},checks=0,time=Date.now();
+  globalThis.fetch=async(url,options)=>{const u=new URL(url);if(u.host!=='lunivosv.com')return telegramOnly(url,options);if(u.pathname==='/')checks++;const reply=web[u.pathname]??good[u.pathname];if(reply==='caida')throw Error('sin conexion');return typeof reply==='number'?new Response('error',{status:reply}):new Response(reply);};
+  const run=async()=>{s.sent.length=0;await watch(s.env,{pause:0,now:()=>time});return s.sent.map(m=>m.text);};
+  assert.deepEqual(await run(),[]);assert.equal(checks,1);
+  for(const [failure,words] of [[{'/':'caida'},/página principal no responde/],[{'/':522},/error 522/],[{'/catalog.js':''},/programa del catálogo no llega bien/],[{'/inventory.json':'{"products":[]}'},/lista de equipos no llega bien/],[{'/':'<h1>Otra página</h1>'},/página principal no llega bien/]]){
+    web=failure;checks=0;const [text]=await run();assert.match(text,words);assert.equal(checks,3);
+    time+=5*60000;assert.deepEqual(await run(),[]);
+    assert.match((await s.say('/web')).text,/🔴/);
+    time+=60*60000;web={};assert.match((await run())[0],/ya funciona<\/b>\nEstuvo con problemas unos 1 h 5 min/);assert.deepEqual(await run(),[]);
+  }
+  assert.match((await s.say('/web')).text,/🟢/);
+  // One hiccup does not alert.
+  web={'/':500};const slow=globalThis.fetch;let n=0;globalThis.fetch=async(url,o)=>{if(new URL(url).pathname==='/'&&++n>1)web={};return slow(url,o);};assert.deepEqual(await run(),[]);
+});
+test('each schedule runs its own job',async()=>{
+  const s=await setup(),telegramOnly=globalThis.fetch,seen=[];
+  globalThis.fetch=async(url,options)=>{const u=new URL(url);if(u.host!=='lunivosv.com')return telegramOnly(url,options);seen.push(u.pathname);return new Response({'/':'id="products"','/catalog.js':'x'.repeat(6000)}[u.pathname]||'{"products":[1]}');};
+  const config=fs.readFileSync(new URL('wrangler.jsonc',import.meta.url),'utf8'),crons=JSON.parse(/"crons": (\[[^\]]+\])/.exec(config)[1]);assert.equal(crons.length,2);
+  s.sent.length=0;await bot.scheduled({cron:crons[0]},s.env);assert.deepEqual(seen,[]);assert.equal(s.sent.length,1);assert(s.env.ACCESS.rows.has('arrived'));
+  s.sent.length=0;await bot.scheduled({cron:crons[1]},s.env);assert.equal(seen.length,3);assert.equal(s.sent.length,0);assert(s.env.ACCESS.rows.has('web-check'));
 });

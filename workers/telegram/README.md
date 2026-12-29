@@ -10,11 +10,20 @@ Bot privado de Telegram para consultar el inventario de la web y cambiar precio,
 - Fotos: se reciben como foto de Telegram (no como archivo, para no publicar la ubicación), se guardan
   en KV como `photo:<hash>.jpg`, se sirven en `/telegram/foto/<hash>.jpg` y se agregan al equipo igual
   que las del panel (hasta ocho). Borrar esas claves de KV rompe las fotos publicadas.
-- Avisos: cada 30 minutos, de 8:10 a. m. a 8:40 p. m. de El Salvador, avisa una vez por cada equipo
-  visible sin foto (`alerted` en KV). `/avisos` los silencia o activa (`alerts-off`).
-- Solo responde en chats privados a las personas autorizadas (KV `lunivo-telegram`, clave `allowed`).
-  Una persona se autoriza con un código de un solo uso: se guarda `invite:<sha256 del código>` y la
-  persona abre `https://t.me/<bot>?start=<código>`.
+- Avisos (cada persona elige los suyos con `/avisos`, clave `prefs`):
+  - Equipos nuevos: cada 30 minutos, de 8:10 a. m. a 8:40 p. m. de El Salvador. Avisa una vez por equipo
+    visible, según la fecha de llegada que usa «Agregados recientemente» (`arrived` en KV).
+  - Equipos sin foto: mismo horario, una vez por equipo (`alerted`).
+  - Caída de la web: cada 5 minutos, día y noche. Abre la portada, `catalog.js` e `inventory.json` por la
+    dirección pública. Avisa tras tres fallos seguidos y otra vez cuando vuelve (`web-down`; la última
+    revisión, cada hora, en `web-check`). El bot también vive en Cloudflare: si falla Cloudflare entero, no
+    puede avisar. `/web` hace la revisión en el momento.
+- Solo responde en chats privados a personas autorizadas, con tres niveles (`src/people.mjs`):
+  - Dueño (`allowed`): todo.
+  - Administrar equipos (`people`): consulta y cambia equipos; no pide cambios de diseño ni invita.
+  - Solo consultar (`people`): no cambia nada ni ve equipos ocultos, proveedor o precio automático.
+  - El dueño invita con `/invitar` (enlace de un solo uso, 7 días, `invite:<sha256 del código>`) y quita
+    accesos con `/accesos`. Los permisos se comprueban en cada mensaje y botón.
 - Telegram firma cada aviso con un secreto derivado de la clave del bot; lo demás se rechaza.
 
 ## Claves (Cloudflare → Workers → lunivo-telegram → Settings → Variables and Secrets, tipo Secret)

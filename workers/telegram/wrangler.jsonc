@@ -1,0 +1,23 @@
+{
+  // Private Telegram bot for Lunivo. See README.md. Deploy: npx wrangler@4.160.1 deploy
+  "name": "lunivo-telegram",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-28",
+  // Lets the bot check lunivosv.com through its public address, like a visitor.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "services": [
+    { "binding": "INVENTORY", "service": "lunivo-inventory" },
+    { "binding": "SHARE", "service": "lunivo-share" }
+  ],
+  "kv_namespaces": [
+    { "binding": "ACCESS", "id": "90606248687149669d282e27a73461b6" },
+    { "binding": "WEB", "id": "dec5b6ecdfda43bea9741acc1a139b64" }
+  ],
+  // New devices and missing photos: every 30 minutes from 8:10 a.m. to 8:40 p.m. in El Salvador.
+  // Is the web working: every 5 minutes, day and night (same text as watchCron in index.mjs).
+  "triggers": { "crons": ["10,40 14-23,0-2 * * *", "*/5 * * * *"] },
+  // Task «Cambios de la web por Telegram». Its key is the secret CLAUDE_FIRE_TOKEN.
+  "vars": { "CLAUDE_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_01E3Cb7KYW6FjFXgjefrNgTY/fire" },
+  "routes": [{ "pattern": "lunivosv.com/telegram/*", "zone_name": "lunivosv.com" }]
+}

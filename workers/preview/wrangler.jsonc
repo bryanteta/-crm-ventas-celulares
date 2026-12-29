@@ -1,0 +1,12 @@
+{
+  // Private look at a saved version before it is published. Deploy: npx wrangler@4.160.1 deploy
+  "name": "lunivo-vista-previa",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "services": [
+    { "binding": "SHARE", "service": "lunivo-share" },
+    { "binding": "SITE", "service": "empty-sunset-29f9" }
+  ]
+}

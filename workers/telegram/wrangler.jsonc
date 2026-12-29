@@ -14,5 +14,7 @@
   ],
   // Every 30 minutes from 8:10 a.m. to 8:40 p.m. in El Salvador.
   "triggers": { "crons": ["10,40 14-23,0-2 * * *"] },
+  // Task «Cambios de la web por Telegram». Its key is the secret CLAUDE_FIRE_TOKEN.
+  "vars": { "CLAUDE_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_01E3Cb7KYW6FjFXgjefrNgTY/fire" },
   "routes": [{ "pattern": "lunivosv.com/telegram/*", "zone_name": "lunivosv.com" }]
 }

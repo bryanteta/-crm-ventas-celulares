@@ -22,7 +22,10 @@ Bot privado de Telegram para consultar el inventario de la web y cambiar precio,
 - `TELEGRAM_BOT_TOKEN`: la que entrega @BotFather.
 - `CATALOG_ADMIN_TOKEN`: la misma clave que abre el panel de administración.
 
+- `CLAUDE_FIRE_TOKEN`: la que entrega el activador API de la tarea «Cambios de la web por Telegram» en
+  claude.ai/code/routines. Solo sirve para iniciar esa tarea. Ver `workers/site/README.md`.
+
 Después de guardarlas o cambiarlas, abrir una vez `https://lunivosv.com/telegram/activar`.
 Para apagar el bot, borrar `TELEGRAM_BOT_TOKEN` o revocarla en @BotFather.
 
-Pruebas: `node --test workers/telegram/bot.test.mjs`. Publicar: `npx wrangler@4.160.1 deploy` en esta carpeta.
+Pruebas: `node --test workers/telegram/*.test.mjs`. Publicar: `npx wrangler@4.160.1 deploy` en esta carpeta.

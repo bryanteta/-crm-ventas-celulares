@@ -166,8 +166,14 @@ def publish(name, files, apply):
         time.sleep(12)
         if site('product-images.json')['products'].get(name, {}).get('sha256') != main['sha256']:
             continue
-        for item, file, _ in files:
-            if hashlib.sha256(fetch(SITE + item['path'])[0]).hexdigest() != item['sha256']:
+        try:
+            served = [hashlib.sha256(fetch(SITE + item['path'])[0]).hexdigest() for item, _, _ in files]
+        except urllib.error.HTTPError as error:
+            if error.code == 404:  # The list can arrive a moment before the picture itself.
+                continue
+            raise
+        for (item, file, _), digest in zip(files, served):
+            if digest != item['sha256']:
                 raise SystemExit('La web no entrega bien ' + file + '. Usa undo para quitarla.')
         print('PUBLICADO y comprobado en lunivosv.com: ' + name)
         return

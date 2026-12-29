@@ -11,7 +11,7 @@ Bot privado de Telegram para consultar el inventario de la web y cambiar precio,
   en KV como `photo:<hash>.jpg`, se sirven en `/telegram/foto/<hash>.jpg` y se agregan al equipo igual
   que las del panel (hasta ocho). Borrar esas claves de KV rompe las fotos publicadas.
 - Avisos (cada persona elige los suyos con `/avisos`, clave `prefs`):
-  - Equipos nuevos: cada 30 minutos, de 8:10 a. m. a 8:40 p. m. de El Salvador. Avisa una vez por equipo
+  - Equipos nuevos, con su proveedor (excepto para «Solo consultar»): cada 30 minutos, de 8:10 a. m. a 8:40 p. m. de El Salvador. Avisa una vez por equipo
     visible, según la fecha de llegada que usa «Agregados recientemente» (`arrived` en KV).
   - Equipos sin foto: mismo horario, una vez por equipo (`alerted`).
   - Caída de la web: cada 5 minutos, día y noche. Abre la portada, `catalog.js` e `inventory.json` por la

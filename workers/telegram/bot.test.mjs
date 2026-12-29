@@ -166,11 +166,11 @@ const guest=333;
 test('new devices are announced once, without repeating what was already there',async()=>{
   const s=await setup();s.sent.length=0;
   assert.equal(await alertNew(s.env),0);assert.equal(s.sent.length,0);
-  products.push(device('6','iPhone 16','128 GB','Verde',60000,{quantity:2}),device('7','iPhone 11','64 GB','Rojo',20000,{addedAt:'2026-01-01T00:00:00Z'}));
+  products.push(device('6','iPhone 16','128 GB','Verde',60000,{quantity:2,sourceInitials:['T','J']}),device('7','iPhone 11','64 GB','Rojo',20000,{addedAt:'2026-01-01T00:00:00Z'}));
   try{
     const other=await setup();await other.env.ACCESS.put('arrived',s.env.ACCESS.rows.get('arrived'));other.sent.length=0;
     assert.equal(await alertNew(other.env),1);assert.equal(other.sent.length,1);
-    assert.match(other.sent[0].text,/Llegaron 2 equipos nuevos/);assert.match(other.sent[0].text,/iPhone 16 · 128 GB · Verde · <b>\$600\.00<\/b> \(2\)/);assert.doesNotMatch(other.sent[0].text,/iPhone 11/);
+    assert.match(other.sent[0].text,/Llegaron 2 equipos nuevos/);assert.match(other.sent[0].text,/iPhone 16 · 128 GB · Verde · <b>\$600\.00<\/b> \(2\)\n   🏪 Proveedor: <b>TecnoShop y Javier<\/b>/);assert.doesNotMatch(other.sent[0].text,/iPhone 11/);
     assert.equal(await alertNew(other.env),0);
     // If Telegram fails, the news is kept for the next time.
     const failed=await setup();await failed.env.ACCESS.put('arrived',s.env.ACCESS.rows.get('arrived'));const working=globalThis.fetch;
@@ -214,6 +214,7 @@ test('each person chooses their alerts; a viewer starts without the missing-phot
   const s=await setup();await s.say('/start '+await inviteAs(s,'Solo consultar'),{id:guest});await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
   assert.equal(await alertMissing(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);s.sent.length=0;
   assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner,guest]);
+  assert.match(s.sent[0].text,/Proveedor: <b>Split \(Saúl\)<\/b>/);assert.doesNotMatch(s.sent[1].text,/Proveedor|Split/);
   const menu=await s.say('/avisos',{id:guest});assert.deepEqual(buttons(menu).map(b=>b.text.slice(0,2)),['🔔','🔕','🔔']);
   await s.tap(press(menu,'nuevos'),guest);await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
   assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);

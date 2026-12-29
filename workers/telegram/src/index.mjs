@@ -235,6 +235,9 @@ export async function alertMissing(env,now=Date.now()){
   if(delivered)await env.ACCESS.put('alerted',JSON.stringify(Object.fromEntries([...Object.entries(before).filter(([,at])=>now-at<30*864e5),...missing.map(v=>[v.key,now])])));
   return delivered?fresh.length:0;
 }
+// Initials used by the inventory service (workers/catalog/service.mjs).
+const suppliers={T:'TecnoShop',S:'Split (Saúl)',J:'Javier'};
+const supplier=v=>(v.p.sourceInitials||[]).map(i=>suppliers[i]||i).join(' y ');
 // Tells once about the devices that entered the inventory. Uses the same date as
 // «Agregados recientemente», so a change of price does not count as new.
 export async function alertNew(env,now=Date.now()){
@@ -246,9 +249,9 @@ export async function alertNew(env,now=Date.now()){
   if(!before){await remember();return 0;}
   const to=await people.recipients(env,'new');if(!to.length){await remember();return 0;}
   const units=fresh.reduce((n,v)=>n+v.quantity,0),shown=fresh.slice(0,20);
-  const text=[`🆕 <b>${units===1?'Llegó un equipo nuevo':'Llegaron '+devices(units)+' nuevos'}</b>`,'',...shown.map(v=>`• ${escape(title(v))} · <b>${money(v.price)}</b>${v.quantity>1?` (${v.quantity})`:''}`),...(fresh.length>shown.length?[`… y ${fresh.length-shown.length} opciones más`]:[]),'','Ya se ven en la web.'].join('\n');
+  const text=role=>[`🆕 <b>${units===1?'Llegó un equipo nuevo':'Llegaron '+devices(units)+' nuevos'}</b>`,'',...shown.map(v=>`• ${escape(title(v))} · <b>${money(v.price)}</b>${v.quantity>1?` (${v.quantity})`:''}${role!=='viewer'&&supplier(v)?`\n   🏪 Proveedor: <b>${escape(supplier(v))}</b>`:''}`),...(fresh.length>shown.length?[`… y ${fresh.length-shown.length} opciones más`]:[]),'','Ya se ven en la web.'].join('\n');
   const reply_markup={inline_keyboard:[...(fresh.length<=5?fresh.map(v=>[button('Ver '+title(v),'d|'+v.key)]):[]),[button('🆕 Ver los de esta semana','l|0|/nuevos')]]};
-  const delivered=await people.tell(env,to,()=>({text,reply_markup}));
+  const delivered=await people.tell(env,to,role=>({text:text(role),reply_markup}));
   if(delivered)await remember();
   return delivered?fresh.length:0;
 }

@@ -11,6 +11,7 @@ async function setup(){
   globalThis.fetch=async(url,options)=>{
     if(String(url).includes('api.anthropic.com')){state.fired.push({headers:options.headers,...JSON.parse(options.body)});return Response.json({claude_code_session_url:'https://claude.ai/code/session_1'},{status:state.fire});}
     if(String(url).includes('/file/bot'))return new Response(new Uint8Array([0xff,0xd8,0xff,1]));
+    if(options.body instanceof FormData){state.sent.push({method:String(url).split('/').pop(),form:options.body});return Response.json({ok:true},{status:state.photos||200});}
     state.sent.push({method:String(url).split('/').pop(),...JSON.parse(options.body)});return Response.json({ok:true,result:{file_path:'a.jpg'}});
   };
   const post=async update=>{state.sent.length=0;await bot.fetch(new Request('https://lunivosv.com/telegram/webhook',{method:'POST',headers:{'x-telegram-bot-api-secret-token':await sha('lunivo-webhook:'+env.TELEGRAM_BOT_TOKEN)},body:JSON.stringify(update)}),env);return state.sent.filter(m=>!['answerCallbackQuery','getFile'].includes(m.method)).at(-1);};
@@ -25,7 +26,7 @@ const press=(message,label)=>{const found=message.reply_markup.inline_keyboard.f
 const ask='/cambio pon el botón de WhatsApp más grande';
 
 test('a request starts one session that only receives its number',async()=>{
-  const s=await setup();const m=await s.say(ask);assert.match(m.text,/Empecé a preparar/);assert.equal(press(m,'Ver cómo va'),'https://claude.ai/code/session_1');
+  const s=await setup();const m=await s.say(ask);assert.match(m.text,/Empecé a preparar/);assert.doesNotMatch(JSON.stringify(m),/claude\.ai/,'la persona no tiene cuenta de Claude');
   assert.equal(s.state.fired[0].text,'Solicitud '+s.last().id);assert.equal(s.state.fired[0].headers.authorization,'Bearer fixture');assert.equal(s.last().text,'pon el botón de WhatsApp más grande');
   assert.match((await s.say('/cambio otra cosa distinta')).text,/Ya hay un cambio en proceso/);assert.equal(s.state.fired.length,1);
   assert.match((await s.say('/cambios')).text,/En proceso/);
@@ -72,4 +73,13 @@ test('cancelled, failed and rejected requests leave the web alone and allow anot
 test('a reference photo travels with the request',async()=>{
   const s=await setup();await s.say(undefined,{photo:[{file_id:'f',width:900,height:900}],caption:ask});
   assert.equal(s.last().photo,true);assert.equal(s.env.WEB.rows.get('input:'+s.last().id).length,4);
+});
+test('the pictures arrive before the buttons, and a failure sending them does not lose the preview',async()=>{
+  for(const [count,status,method] of [[2,200,'sendMediaGroup'],[1,200,'sendPhoto'],[2,500,'sendMediaGroup'],[0,200,null]]){
+    const s=await setup();s.state.photos=status;await s.say(ask);const release=await s.release('a'),names=['1','2'].slice(0,count).map(n=>n.repeat(32));
+    for(const name of names)await s.env.WEB.put('shot:'+name,new Uint8Array([0xff,0xd8,0xff]).buffer);await s.env.WEB.put('shots:'+release,JSON.stringify(names));
+    assert.equal(await s.report({status:'ready',release,summary:'x'}),200);const methods=s.state.sent.map(m=>m.method);
+    assert.deepEqual(methods,[...(method?[method]:[]),'sendMessage']);if(method){const form=s.state.sent[0].form;assert.equal(form.get('chat_id'),'9');assert.equal((form.get(count>1?'p1':'photo')).size,3);}
+    press(s.state.sent.at(-1),'Publicar');await s.say('/cambios');assert.equal(s.state.sent[0].method,method||'sendMessage');
+  }
 });

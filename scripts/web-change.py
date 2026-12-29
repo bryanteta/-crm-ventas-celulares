@@ -4,7 +4,8 @@
   start ID DIR      shows the request and copies the current site files to DIR
   check DIR         compares DIR with the start and applies the safety rules
   preview ID DIR    saves the version and prints its private address
-  send ID DIR --summary TEXT    sends the preview to the person in Telegram
+  send ID DIR --summary TEXT --photos A.jpg [B.jpg …]
+                    sends the preview to the person in Telegram, with one to four pictures
   fail ID --summary TEXT        tells the person why the change was not prepared
 
 Editable files: index.html, styles.css, hero.css, theme.css, new-year.css, seo.css,
@@ -194,6 +195,20 @@ def preview(args):
     print('Vista previa:', f'{PREVIEW}/__ver/{digest(text)}')
 
 
+def save_photos(release, paths):
+    if not 1 <= len(paths) <= 4:
+        sys.exit('Envía de una a cuatro imágenes.')
+    names = []
+    for path in paths:
+        with open(path, 'rb') as file:
+            data = file.read()
+        if not data.startswith((b'\xff\xd8\xff', b'\x89PNG')) or len(data) > 5_000_000:
+            sys.exit(f'{path}: debe ser JPG o PNG de menos de 5 MB.')
+        kv_put('shot:' + digest(data), data)
+        names.append(digest(data))
+    kv_put('shots:' + release, json.dumps(names).encode())
+
+
 def tell(change, **fields):
     body = json.dumps({'id': change['id'], 'key': change['key'], **fields}).encode()
     status, answer = request(BOT, 'POST', body, {'Content-Type': 'application/json'})
@@ -207,6 +222,7 @@ def send(args):
     _, text = checked(args.dir)
     if kv_get('release:' + digest(text)) != text:
         sys.exit('Los archivos cambiaron después de la vista previa. Ejecuta preview y revísala otra vez.')
+    save_photos(digest(text), args.photos)
     tell(change, status='ready', release=digest(text), summary=args.summary)
 
 
@@ -217,11 +233,11 @@ def fail(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name, action, fields in (('start', start, ['id', 'dir']), ('check', check, ['dir']), ('preview', preview, ['id', 'dir']), ('send', send, ['id', 'dir', '--summary']), ('fail', fail, ['id', '--summary'])):
+    for name, action, fields in (('start', start, ['id', 'dir']), ('check', check, ['dir']), ('preview', preview, ['id', 'dir']), ('send', send, ['id', 'dir', '--summary', '--photos']), ('fail', fail, ['id', '--summary'])):
         command = commands.add_parser(name)
         command.set_defaults(action=action)
         for field in fields:
-            command.add_argument(field, **({'required': True} if field.startswith('--') else {}))
+            command.add_argument(field, **({'required': True} if field.startswith('--') else {}), **({'nargs': '+'} if field == '--photos' else {}))
     args = parser.parse_args()
     args.action(args)
 

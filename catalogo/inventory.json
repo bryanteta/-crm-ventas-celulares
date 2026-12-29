@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-29T16:38:45.021Z",
+  "updatedAt": "2026-12-29T22:29:32.145Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -19,7 +19,7 @@
       "box": null,
       "ram": "",
       "priceCents": 31500,
-      "quantity": 8,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "T"
@@ -261,7 +261,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -283,7 +283,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 12,
+      "quantity": 10,
       "available": true,
       "sourceInitials": [
         "T"
@@ -305,7 +305,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 6,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -327,7 +327,7 @@
       "box": null,
       "ram": "",
       "priceCents": 43000,
-      "quantity": 6,
+      "quantity": 4,
       "available": true,
       "sourceInitials": [
         "T"
@@ -393,7 +393,7 @@
       "box": null,
       "ram": "",
       "priceCents": 45500,
-      "quantity": 7,
+      "quantity": 6,
       "available": true,
       "sourceInitials": [
         "T"
@@ -547,7 +547,7 @@
       "box": null,
       "ram": "",
       "priceCents": 51500,
-      "quantity": 17,
+      "quantity": 12,
       "available": true,
       "sourceInitials": [
         "T"
@@ -747,7 +747,7 @@
       "box": null,
       "ram": "",
       "priceCents": 59500,
-      "quantity": 8,
+      "quantity": 5,
       "available": true,
       "sourceInitials": [
         "T"
@@ -769,7 +769,7 @@
       "box": null,
       "ram": "",
       "priceCents": 59500,
-      "quantity": 20,
+      "quantity": 19,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1167,7 +1167,7 @@
       "box": null,
       "ram": "",
       "priceCents": 63000,
-      "quantity": 8,
+      "quantity": 6,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1311,31 +1311,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "3d9baf5f092f5c0bab06",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "512 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [
-        "Aviso de pantalla",
-        "Aviso de cámara"
-      ],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 83000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
       "id": "eb31179be84754d4ebe8",
       "manufacturer": "Apple",
       "model": "iPhone 15 Pro Max",
@@ -1406,30 +1381,6 @@
       "ram": "",
       "priceCents": 83000,
       "quantity": 2,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "9766ae84db27988b95f8",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "512 GB",
-      "color": "Azul",
-      "condition": "Seminuevo",
-      "grade": "A",
-      "battery": "100%",
-      "observations": [
-        "Aviso de pantalla"
-      ],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 83000,
-      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
@@ -1811,28 +1762,6 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
-      "id": "2ef51666b1295cb09c65",
-      "manufacturer": "Apple",
-      "model": "iPhone 16 Pro Max",
-      "capacity": "256 GB",
-      "color": "Plata",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "84%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 88500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
-    },
-    {
       "id": "199ef3c030856a404963",
       "manufacturer": "Apple",
       "model": "iPhone 16 Pro Max",
@@ -1869,12 +1798,34 @@
       "box": true,
       "ram": "",
       "priceCents": 91000,
-      "quantity": 2,
+      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
       ],
       "addedAt": "2026-12-09T00:52:05.041Z"
+    },
+    {
+      "id": "b1cc7ae87ddd13b010bf",
+      "manufacturer": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "capacity": "256 GB",
+      "color": "Titanio desierto",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "88%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 91000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-29T22:29:32.145Z"
     },
     {
       "id": "3d76b3486c4cde363f52",
@@ -2495,48 +2446,26 @@
       "addedAt": "2026-12-29T01:02:29.264Z"
     },
     {
-      "id": "83166c1d884809892885",
+      "id": "c8c149825dd48c9ad286",
       "manufacturer": "Samsung",
-      "model": "Samsung S23 Ultra",
-      "capacity": "256 GB",
-      "color": "Rosado",
+      "model": "Samsung S22 Ultra",
+      "capacity": "128 GB",
+      "color": "Negro",
       "condition": "Seminuevo",
-      "grade": "A+",
+      "grade": "B",
       "battery": "100%",
       "observations": [],
       "cycles": null,
       "sim": "Por confirmar",
       "box": null,
       "ram": "",
-      "priceCents": 60000,
+      "priceCents": 40500,
       "quantity": 1,
       "available": true,
       "sourceInitials": [
         "T"
       ],
-      "addedAt": "2026-12-29T08:15:05.388Z"
-    },
-    {
-      "id": "384197276b3dc1616326",
-      "manufacturer": "Samsung",
-      "model": "Samsung S23 Ultra",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 60000,
-      "quantity": 6,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-29T08:15:05.388Z"
+      "addedAt": "2026-12-29T22:29:32.145Z"
     },
     {
       "id": "f88a3b22a2904d8b91f0",
@@ -2559,28 +2488,6 @@
         "S"
       ],
       "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
-      "id": "24e9b1171e6ced119a1b",
-      "manufacturer": "Samsung",
-      "model": "Samsung S23 Ultra",
-      "capacity": "512 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 63000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-29T08:15:05.388Z"
     },
     {
       "id": "53e4f7beec9145409279",
@@ -2663,7 +2570,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 11,
+      "quantity": 8,
       "available": true,
       "sourceInitials": [
         "T"

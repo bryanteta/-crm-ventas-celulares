@@ -1,0 +1,13 @@
+{
+  // Private Telegram bot for Lunivo. See README.md. Deploy: npx wrangler@4.160.1 deploy
+  "name": "lunivo-telegram",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": false,
+  "services": [
+    { "binding": "INVENTORY", "service": "lunivo-inventory" },
+    { "binding": "SHARE", "service": "lunivo-share" }
+  ],
+  "kv_namespaces": [{ "binding": "ACCESS", "id": "90606248687149669d282e27a73461b6" }],
+  "routes": [{ "pattern": "lunivosv.com/telegram/*", "zone_name": "lunivosv.com" }]
+}

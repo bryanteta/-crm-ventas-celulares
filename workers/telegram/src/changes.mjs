@@ -65,6 +65,11 @@ export async function report(env,body){
     await send({text:`⚠️ <b>No preparé el cambio</b>\n«${short(change.text)}»\n\n${escape(summary)}\n\nLa web sigue igual.`});
     await save(env,{...change,status:'failed',summary});return {status:200,text:'Avisado'};
   }
+  // Missing device photos are published by their own tool, so there is nothing to approve here.
+  if(body.status==='done'){
+    await send({text:`✅ <b>Pedido atendido</b>\n«${short(change.text)}»\n\n${escape(summary)}`});
+    await save(env,{...change,status:'done',summary});return {status:200,text:'Avisado'};
+  }
   if(body.status!=='ready'||!await complete(env,body.release))return {status:400,text:'La versión no está completa'};
   const next={...change,status:'ready',release:body.release,summary};
   await save(env,next);await sendPhotos(env,next);await send(ready(next));return {status:200,text:'Vista previa enviada'};
@@ -106,7 +111,7 @@ export async function status(env){
   if(change.status==='ready'){await sendPhotos(env,change);return ready(change);}
   if(change.status==='published'&&await active(env)===change.release)return published(change).edit;
   if(open(change))return {text:`🛠 En proceso desde hace ${Math.max(1,Math.round((Date.now()-change.at)/60000))} min:\n«${short(change.text)}»`,reply_markup:{inline_keyboard:[[button('✖️ Cancelar','X|'+change.id)]]}};
-  return {text:`Último cambio: «${short(change.text)}»\nEstado: ${{working:'no terminó',failed:'no se pudo preparar',cancelled:'descartado',undone:'deshecho',published:'publicado antes'}[change.status]||change.status}.`};
+  return {text:`Último cambio: «${short(change.text)}»\nEstado: ${{working:'no terminó',failed:'no se pudo preparar',cancelled:'descartado',undone:'deshecho',done:'atendido',published:'publicado antes'}[change.status]||change.status}.`};
 }
 export async function adjust(env,chat,key,text){
   const parent=await read(env,key);if(!parent?.release)throw new UserError('Ese cambio ya no existe. Pídelo de nuevo con /cambio.');

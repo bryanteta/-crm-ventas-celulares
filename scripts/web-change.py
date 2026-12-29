@@ -6,6 +6,7 @@
   preview ID DIR    saves the version and prints its private address
   send ID DIR --summary TEXT --photos A.jpg [B.jpg …]
                     sends the preview to the person in Telegram, with one to four pictures
+  done ID --summary TEXT        tells the person the result of a request for device photos
   fail ID --summary TEXT        tells the person why the change was not prepared
 
 Editable files: index.html, styles.css, hero.css, theme.css, new-year.css, seo.css,
@@ -230,10 +231,14 @@ def fail(args):
     tell(load_change(args.id), status='failed', summary=args.summary)
 
 
+def done(args):
+    tell(load_change(args.id), status='done', summary=args.summary)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name, action, fields in (('start', start, ['id', 'dir']), ('check', check, ['dir']), ('preview', preview, ['id', 'dir']), ('send', send, ['id', 'dir', '--summary', '--photos']), ('fail', fail, ['id', '--summary'])):
+    for name, action, fields in (('start', start, ['id', 'dir']), ('check', check, ['dir']), ('preview', preview, ['id', 'dir']), ('send', send, ['id', 'dir', '--summary', '--photos']), ('done', done, ['id', '--summary']), ('fail', fail, ['id', '--summary'])):
         command = commands.add_parser(name)
         command.set_defaults(action=action)
         for field in fields:

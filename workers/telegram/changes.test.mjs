@@ -83,3 +83,8 @@ test('the pictures arrive before the buttons, and a failure sending them does no
     press(s.state.sent.at(-1),'Publicar');await s.say('/cambios');assert.equal(s.state.sent[0].method,method||'sendMessage');
   }
 });
+test('a request for device photos ends with its result and never changes the version of the web',async()=>{
+  const s=await setup();await s.say('/cambio pon fotos a los teléfonos que no tienen');assert.equal(await s.report({status:'done',summary:'Puse 3 fotos'}),200);
+  assert.match(s.state.sent.at(-1).text,/atendido[\s\S]*Puse 3 fotos/);assert.equal(s.env.WEB.rows.get('active'),undefined);assert.match((await s.say('/cambios')).text,/atendido/);
+  assert.match((await s.tap('W|'+s.last().id)).text,/ya no está listo/);assert.match((await s.say(ask)).text,/Empecé/);
+});

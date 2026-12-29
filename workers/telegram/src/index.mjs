@@ -1,23 +1,14 @@
 // Private Telegram bot for Lunivo: look up devices and edit price, status and
 // comment. Every read and write goes through the same admin API as the web
 // panel, so its validation, conflict checks and key also apply here.
+import * as changes from './changes.mjs';
+import {UserError,button,encoder,escape,hex,telegram} from './core.mjs';
 const site='https://lunivosv.com',pageSize=8;
-const encoder=new TextEncoder();
-const hex=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const webhookSecret=env=>hex('lunivo-webhook:'+env.TELEGRAM_BOT_TOKEN);
-const escape=value=>String(value??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const money=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 // Same rule as regularPrice in catalogo/catalog.js.
 const regular=cents=>Number((BigInt(cents)*11n+500n)/1000n)*100;
-class UserError extends Error{}
 
-async function telegram(env,method,body={}){
-  const response=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-  const data=await response.json().catch(()=>({}));
-  // Editing a message to the same text is not a failure.
-  if(!data.ok&&!/message is not modified/.test(data.description||''))throw Error('Telegram '+method+': '+(data.description||response.status));
-  return data.result;
-}
 async function api(service,path,env,method='GET',body){
   let response,data;
   try{
@@ -78,7 +69,6 @@ export function parsePrice(text){
 const title=v=>[v.p.model,v.p.capacity,v.p.color].filter(Boolean).join(' · ');
 const devices=n=>n===1?'1 equipo':n+' equipos';
 const mark=v=>v.item?.status==='hidden'?'🙈 ':v.item?.status==='reserved'?'⏳ ':'';
-const button=(text,data)=>({text,callback_data:data});
 
 function list(variants,heading,command,page){
   const pages=Math.max(1,Math.ceil(variants.length/pageSize)),current=Math.min(Math.max(0,page),pages-1);
@@ -137,7 +127,7 @@ function summary({variants,catalog}){
     ...(below.length?[`⚠️ Por debajo del precio automático: ${below.length}`]:[]),'',`Inventario actualizado: ${escape(updated)}${catalog.cached?' (el proveedor no respondió después)':''}`].join('\n'),
     reply_markup:{inline_keyboard:[[button('🆕 Nuevos','l|0|/nuevos'),button('⏳ Apartados','l|0|/apartados')],[button('🙈 Ocultos','l|0|/ocultos'),button('✏️ Precios a mano','l|0|/precios')]]}};
 }
-const help=['<b>Bot de Lunivo</b>','','Escribe lo que buscas, por ejemplo:','• <i>iphone 13 128</i>','• <i>cuánto cuesta el s24 ultra</i>','','Toca un equipo para cambiar su precio, sus fotos, apartarlo, ocultarlo o ponerle un comentario.','','📷 También puedes enviarme una foto con el nombre del equipo, por ejemplo <i>iphone 13 negro</i>.','','/resumen · cómo está la web hoy','/nuevos · llegaron esta semana','/apartados · equipos apartados','/ocultos · equipos que no se ven','/precios · con precio puesto a mano','/sinfoto · equipos que necesitan foto','/avisos · activar o silenciar los avisos'].join('\n');
+const help=['<b>Bot de Lunivo</b>','','Escribe lo que buscas, por ejemplo:','• <i>iphone 13 128</i>','• <i>cuánto cuesta el s24 ultra</i>','','Toca un equipo para cambiar su precio, sus fotos, apartarlo, ocultarlo o ponerle un comentario.','','📷 También puedes enviarme una foto con el nombre del equipo, por ejemplo <i>iphone 13 negro</i>.','','/resumen · cómo está la web hoy','/nuevos · llegaron esta semana','/apartados · equipos apartados','/ocultos · equipos que no se ven','/precios · con precio puesto a mano','/sinfoto · equipos que necesitan foto','/avisos · activar o silenciar los avisos','','🛠 <b>Cambiar la web</b>','/cambio y lo que quieres, por ejemplo: <i>/cambio pon el botón de WhatsApp más grande</i>. Verás una vista previa antes de publicar.','/cambios · cómo va el último cambio'].join('\n');
 
 const find=(data,key)=>{const v=data.variants.find(item=>item.key===key);if(!v)throw new UserError('Ese equipo ya no está en el inventario.');return v;};
 async function saveEdit(env,data,v,changes){
@@ -150,12 +140,12 @@ async function saveListing(env,data,v,changes){
 }
 
 // A question carries its own reference, so the bot does not need to remember it.
-const question=/#(precio|comentario|foto)_([a-f0-9]{32})/;
+const question=/#(precio|comentario|foto|ajuste)_([a-f0-9]{32})/;
 const ask=(kind,v,text,placeholder)=>({text:`${text}\n\n<b>${escape(title(v))}</b>\n<code>#${kind}_${v.key}</code>`,reply_markup:{force_reply:true,input_field_placeholder:placeholder}});
 
 // Only Telegram photos are accepted, not files: Telegram removes their location
 // data, which would otherwise be published with the image.
-async function storePhoto(env,sizes){
+async function download(env,sizes){
   const largest=[...sizes].sort((a,b)=>b.width*b.height-a.width*a.height)[0];
   if(Math.min(largest.width,largest.height)<300)throw new UserError('Esa foto es muy pequeña y se vería borrosa. Envía una más grande.');
   const info=await telegram(env,'getFile',{file_id:largest.file_id});
@@ -163,9 +153,13 @@ async function storePhoto(env,sizes){
   if(!response.ok)throw new UserError('No pude descargar la foto. Envíala otra vez.');
   const bytes=new Uint8Array(await response.arrayBuffer());
   if(bytes.length>10*1024*1024||bytes[0]!==0xff||bytes[1]!==0xd8)throw new UserError('No pude leer esa foto. Prueba con otra.');
+  return {bytes,width:largest.width,height:largest.height};
+}
+async function storePhoto(env,sizes){
+  const {bytes,width,height}=await download(env,sizes);
   const name=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')+'.jpg';
   await env.ACCESS.put('photo:'+name,bytes);
-  return {url:site+'/telegram/foto/'+name,width:largest.width,height:largest.height};
+  return {url:site+'/telegram/foto/'+name,width,height};
 }
 async function addPhoto(env,key,sizes){
   const photo=await storePhoto(env,sizes);
@@ -183,6 +177,8 @@ async function addPhoto(env,key,sizes){
   }
 }
 async function onPhoto(env,message){
+  const request=/^\/cambio(?:@\w+)?\s+([\s\S]+)/i.exec((message.caption||'').trim());
+  if(request)return changes.start(env,message.chat.id,request[1],{photo:(await download(env,message.photo)).bytes});
   const album=message.media_group_id&&'album:'+message.media_group_id;
   const asked=message.reply_to_message?.from?.is_bot&&/#foto_([a-f0-9]{32})/.exec(message.reply_to_message.text||'')?.[1];
   // Every photo of an album goes to the same device, even if only one carries the reply.
@@ -227,6 +223,7 @@ export async function alertMissing(env,now=Date.now()){
 
 async function onText(env,message){
   const text=(message.text||'').trim(),asked=message.reply_to_message?.from?.is_bot&&question.exec(message.reply_to_message.text||'');
+  if(asked?.[1]==='ajuste'&&!text.startsWith('/'))return changes.adjust(env,message.chat.id,asked[2],text);
   if(asked&&!text.startsWith('/')){
     if(asked[1]==='foto')throw new UserError('Ahí necesito una foto, no un texto. Toca «📷 Agregar fotos» y responde con la imagen.');
     const data=await load(env),v=find(data,asked[2]);
@@ -248,6 +245,8 @@ async function onText(env,message){
   const command=text.split(/[\s@]/)[0].toLowerCase();
   if(!text||command==='/start'||command==='/ayuda'||command==='/help')return {text:help};
   if(command==='/resumen')return summary(await load(env));
+  if(command==='/cambio')return changes.start(env,message.chat.id,text.slice(text.split(/\s/)[0].length));
+  if(command==='/cambios')return changes.status(env);
   if(command==='/avisos')return toggleAlerts(env);
   if(command.startsWith('/')&&!lists[command]&&command!=='/sinfoto')return {text:'No conozco esa orden.\n\n'+help};
   if(text.length>80)throw new UserError('Escribe algo más corto, por ejemplo: iphone 13 128.');
@@ -258,6 +257,7 @@ async function onText(env,message){
 // Returns {reply} for a new message or {edit} to update the one with the button.
 async function onButton(env,value,source){
   const [action,key,...rest]=value.split('|');
+  if('WXJU'.includes(action))return changes.onButton(env,action,key);
   if(action==='z')return {edit:{text:'Cancelado. No se publicó nada.'}};
   if(action==='l')return {edit:await listFor(env,await load(env),rest.join('|'),Number(key)||0)};
   if(!/^[a-f0-9]{32}$/.test(key||''))throw new UserError('Ese botón ya no es válido.');
@@ -344,7 +344,7 @@ async function activate(env){
     const bot=await telegram(env,'getMe');
     await api(env.INVENTORY,'/admin/session',env);
     await telegram(env,'setWebhook',{url:site+'/telegram/webhook',secret_token:await webhookSecret(env),allowed_updates:['message','callback_query'],max_connections:1});
-    await telegram(env,'setMyCommands',{commands:[['resumen','Cómo está la web hoy'],['nuevos','Llegaron esta semana'],['apartados','Equipos apartados'],['ocultos','Equipos que no se ven'],['precios','Con precio puesto a mano'],['sinfoto','Equipos que necesitan foto'],['avisos','Activar o silenciar los avisos'],['ayuda','Qué puedo hacer']].map(([command,description])=>({command,description}))});
+    await telegram(env,'setMyCommands',{commands:[['resumen','Cómo está la web hoy'],['nuevos','Llegaron esta semana'],['apartados','Equipos apartados'],['ocultos','Equipos que no se ven'],['precios','Con precio puesto a mano'],['sinfoto','Equipos que necesitan foto'],['avisos','Activar o silenciar los avisos'],['cambio','Pedir un cambio en la web'],['cambios','Cómo va el último cambio'],['ayuda','Qué puedo hacer']].map(([command,description])=>({command,description}))});
     return page('Bot activado: @'+bot.username);
   }catch(error){return page(error instanceof UserError?error.message:'Telegram no aceptó la clave del bot. Revisa TELEGRAM_BOT_TOKEN.',502);}
 }
@@ -361,6 +361,11 @@ export default {
     const path=new URL(request.url).pathname,photo=/^\/telegram\/foto\/([a-f0-9]{32}\.jpg)$/.exec(path)?.[1];
     if(photo&&request.method==='GET')return photoFile(request,env,ctx,photo);
     if(path==='/telegram/activar'&&request.method==='GET')return activate(env);
+    if(path==='/telegram/cambio'&&request.method==='POST'){
+      if(Number(request.headers.get('content-length')||0)>8192)return page('Demasiado grande',413);
+      try{const result=await changes.report(env,await request.json());return page(result.text,result.status);}
+      catch(error){console.error(error.message);return page('No se pudo avisar. Intenta otra vez.',502);}
+    }
     if(path!=='/telegram/webhook'||request.method!=='POST')return page('No encontrado',404);
     if(!env.TELEGRAM_BOT_TOKEN||!env.CATALOG_ADMIN_TOKEN)return page('Sin activar',503);
     // Compare hashes so the time taken says nothing about the secret.

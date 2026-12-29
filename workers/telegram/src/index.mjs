@@ -44,6 +44,19 @@ async function load(env){
   for(const v of variants.values())v.price=v.edit?.priceCents??v.automatic;
   return {variants:[...variants.values()].sort((a,b)=>a.p.model.localeCompare(b.p.model,'es',{numeric:true})||a.price-b.price),listing,catalog};
 }
+// Names (modelo|color) with a photo on the web. The manifest is large, so only its
+// keys are read instead of parsing it whole.
+let photoMemo=null;
+async function photoNames(env){
+  if(photoMemo&&Date.now()-photoMemo.at<60000)return photoMemo.names;
+  let text='';try{const response=await env.SHARE.fetch(new Request(site+'/product-images.json'));if(response.ok)text=await response.text();}catch{}
+  const start=text.indexOf('"products"'),end=text.lastIndexOf('"unavailable"');
+  const names=new Set(start<0?[]:[...text.slice(start,end>start?end:undefined).matchAll(/"([^"|\\]+\|[^"|\\]+)":\{/g)].map(m=>m[1]));
+  if(!names.size)throw new UserError('No pude revisar las fotos de la web. Intenta de nuevo en un momento.');
+  photoMemo={at:Date.now(),names};return names;
+}
+const sameFinish=v=>v.p.model+'|'+v.p.color;
+const withoutPhoto=(variants,names)=>variants.filter(v=>v.item?.status!=='hidden'&&!v.edit?.images?.length&&!names.has(sameFinish(v)));
 const plain=text=>String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/(\d)\s+(gb|tb)\b/g,'$1$2').replace(/[^a-z0-9]+/g,' ').trim();
 const filler=new Set('a al con cual cuales cuanto cuantos cuesta cuestan de del dame el en es esta estan hay la las los me mi muestra muestrame para por precio precios que quiero stock tenemos tiene tienen tienes un una vale valen y'.split(' '));
 export function search(variants,text){
@@ -63,6 +76,7 @@ export function parsePrice(text){
   return cents>=100&&cents<=10000000?cents:null;
 }
 const title=v=>[v.p.model,v.p.capacity,v.p.color].filter(Boolean).join(' · ');
+const devices=n=>n===1?'1 equipo':n+' equipos';
 const mark=v=>v.item?.status==='hidden'?'🙈 ':v.item?.status==='reserved'?'⏳ ':'';
 const button=(text,data)=>({text,callback_data:data});
 
@@ -82,7 +96,13 @@ const lists={
   '/nuevos':['Llegaron en los últimos 7 días',v=>v.item?.status!=='hidden'&&Date.now()-Date.parse(v.p.addedAt)<7*864e5],
   '/precios':['Con precio puesto a mano',v=>v.edit?.priceCents!=null]
 };
-function listFor(data,command,page){
+function missingList(variants,page){
+  if(!variants.length)return {text:'✅ Todos los equipos visibles tienen foto.',reply_markup:{inline_keyboard:[]}};
+  const result=list(variants,'📷 Equipos sin foto','/sinfoto',page);
+  return {...result,text:result.text.replace('Toca un equipo para verlo o editarlo.','Toca un equipo y luego «📷 Agregar fotos».')};
+}
+async function listFor(env,data,command,page){
+  if(command==='/sinfoto')return missingList(withoutPhoto(data.variants,await photoNames(env)),page);
   const fixed=lists[command];
   return fixed?list(data.variants.filter(fixed[1]),fixed[0],command,page):list(search(data.variants,command),'Resultados para «'+command+'»',command,page);
 }
@@ -96,12 +116,15 @@ async function detail(env,data,key,notice=''){
   lines.push('',`💰 Contado: <b>${money(v.price)}</b>${v.edit?.priceCents!=null?` (a mano; automático ${money(v.automatic)})`:' (automático)'}`,`💳 Regular: ${money(regular(v.price))}`,
     `📦 Disponibles: ${v.quantity}${p.sourceInitials?.length?' · Proveedor '+escape(p.sourceInitials.join(', ')):''}`,
     `🌐 En la web: ${status==='hidden'?'oculto':status==='reserved'?'apartado':'visible'}`);
+  const own=v.edit?.images?.length||0;let photos=own?`${own} puestas a mano`:'';
+  if(!own)try{photos=(await photoNames(env)).has(sameFinish(v))?'automáticas':'⚠️ sin foto';}catch{}
+  if(photos)lines.push('📷 Fotos: '+photos);
   if(v.item?.note)lines.push('💬 Comentario público: '+escape(v.item.note));
   if(v.quantity>1)lines.push('',`Los cambios valen para las ${v.quantity} unidades iguales.`);
   if(status!=='hidden')try{const share=await(await env.SHARE.fetch(new Request(site+'/share-pages.json'))).json(),path=share.products?.[p.id]?.path;if(path)lines.push('',site+path);}catch{}
   const rows=[[button('💰 Cambiar precio','p|'+key),...(v.edit?.priceCents!=null?[button('↩️ Precio automático','a|'+key)]:[])],
     [status==='reserved'?button('✅ Quitar apartado','s|'+key+'|0'):button('⏳ Apartar','s|'+key+'|r'),status==='hidden'?button('👁 Mostrar en la web','s|'+key+'|0'):button('🙈 Ocultar','s|'+key+'|h')],
-    [button('💬 Comentario','n|'+key),...(v.item?.note?[button('🗑 Borrar comentario','x|'+key)]:[])],[button('🔄 Actualizar','d|'+key)]];
+    [button('💬 Comentario','n|'+key),...(v.item?.note?[button('🗑 Borrar comentario','x|'+key)]:[])],[button('📷 Agregar fotos','f|'+key),...(own?[button('🗑 Quitar fotos','q|'+key)]:[])],[button('🔄 Actualizar','d|'+key)]];
   return {text:lines.join('\n'),reply_markup:{inline_keyboard:rows}};
 }
 function summary({variants,catalog}){
@@ -114,24 +137,98 @@ function summary({variants,catalog}){
     ...(below.length?[`⚠️ Por debajo del precio automático: ${below.length}`]:[]),'',`Inventario actualizado: ${escape(updated)}${catalog.cached?' (el proveedor no respondió después)':''}`].join('\n'),
     reply_markup:{inline_keyboard:[[button('🆕 Nuevos','l|0|/nuevos'),button('⏳ Apartados','l|0|/apartados')],[button('🙈 Ocultos','l|0|/ocultos'),button('✏️ Precios a mano','l|0|/precios')]]}};
 }
-const help=['<b>Bot de Lunivo</b>','','Escribe lo que buscas, por ejemplo:','• <i>iphone 13 128</i>','• <i>cuánto cuesta el s24 ultra</i>','','Toca un equipo para cambiar su precio, apartarlo, ocultarlo o ponerle un comentario.','','/resumen · cómo está la web hoy','/nuevos · llegaron esta semana','/apartados · equipos apartados','/ocultos · equipos que no se ven','/precios · con precio puesto a mano'].join('\n');
+const help=['<b>Bot de Lunivo</b>','','Escribe lo que buscas, por ejemplo:','• <i>iphone 13 128</i>','• <i>cuánto cuesta el s24 ultra</i>','','Toca un equipo para cambiar su precio, sus fotos, apartarlo, ocultarlo o ponerle un comentario.','','📷 También puedes enviarme una foto con el nombre del equipo, por ejemplo <i>iphone 13 negro</i>.','','/resumen · cómo está la web hoy','/nuevos · llegaron esta semana','/apartados · equipos apartados','/ocultos · equipos que no se ven','/precios · con precio puesto a mano','/sinfoto · equipos que necesitan foto','/avisos · activar o silenciar los avisos'].join('\n');
 
 const find=(data,key)=>{const v=data.variants.find(item=>item.key===key);if(!v)throw new UserError('Ese equipo ya no está en el inventario.');return v;};
-async function savePrice(env,data,v,priceCents){
-  await api(env.INVENTORY,'/admin/customizations',env,'PUT',{key:v.key,productId:v.p.id,expectedRevision:data.catalog.customizations.revision,expectedEdit:v.edit,patch:{priceCents,images:v.edit?.images||[]}});
+async function saveEdit(env,data,v,changes){
+  await api(env.INVENTORY,'/admin/customizations',env,'PUT',{key:v.key,productId:v.p.id,expectedRevision:data.catalog.customizations.revision,expectedEdit:v.edit,patch:{priceCents:v.edit?.priceCents??null,images:v.edit?.images||[],...changes}});
 }
+const savePrice=(env,data,v,priceCents)=>saveEdit(env,data,v,{priceCents});
 async function saveListing(env,data,v,changes){
   const next={...(v.item||{}),...changes};for(const name of Object.keys(next))if(!next[name])delete next[name];
   await api(env.SHARE,'/admin-api/listing',env,'PUT',{key:v.key,productId:v.p.id,expectedRevision:data.listing.revision,expectedItem:v.item,item:Object.keys(next).length?next:null});
 }
 
 // A question carries its own reference, so the bot does not need to remember it.
-const question=/#(precio|comentario)_([a-f0-9]{32})/;
+const question=/#(precio|comentario|foto)_([a-f0-9]{32})/;
 const ask=(kind,v,text,placeholder)=>({text:`${text}\n\n<b>${escape(title(v))}</b>\n<code>#${kind}_${v.key}</code>`,reply_markup:{force_reply:true,input_field_placeholder:placeholder}});
+
+// Only Telegram photos are accepted, not files: Telegram removes their location
+// data, which would otherwise be published with the image.
+async function storePhoto(env,sizes){
+  const largest=[...sizes].sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+  if(Math.min(largest.width,largest.height)<300)throw new UserError('Esa foto es muy pequeña y se vería borrosa. Envía una más grande.');
+  const info=await telegram(env,'getFile',{file_id:largest.file_id});
+  const response=await fetch('https://api.telegram.org/file/bot'+env.TELEGRAM_BOT_TOKEN+'/'+info.file_path);
+  if(!response.ok)throw new UserError('No pude descargar la foto. Envíala otra vez.');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length>10*1024*1024||bytes[0]!==0xff||bytes[1]!==0xd8)throw new UserError('No pude leer esa foto. Prueba con otra.');
+  const name=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')+'.jpg';
+  await env.ACCESS.put('photo:'+name,bytes);
+  return {url:site+'/telegram/foto/'+name,width:largest.width,height:largest.height};
+}
+async function addPhoto(env,key,sizes){
+  const photo=await storePhoto(env,sizes);
+  for(let attempt=0;;attempt++){
+    const data=await load(env),v=find(data,key),images=v.edit?.images||[],repeated=images.some(image=>image.url===photo.url);
+    if(!repeated){
+      if(images.length>=8)throw new UserError('Ese equipo ya tiene ocho fotos, que es el máximo.');
+      try{await saveEdit(env,data,v,{images:[...images,{...photo,label:'Vista '+(images.length+1)}]});}
+      catch(error){if(attempt<2&&/cambió mientras/.test(error.message))continue;throw error;}
+    }
+    const total=images.length+(repeated?0:1);
+    let others=[];try{const names=await photoNames(env);others=withoutPhoto(data.variants,names).filter(o=>o.key!==key&&sameFinish(o)===sameFinish(v));}catch{}
+    return {text:[`✅ Foto ${total} guardada en <b>${escape(title(v))}</b>.`,total===1?'Es la foto principal. En la web se ve en un minuto.':'',others.length?`Hay ${others.length===1?'otra opción':others.length+' opciones más'} de ${escape(v.p.model)} ${escape(v.p.color)} sin foto.`:''].filter(Boolean).join('\n'),
+      reply_markup:{inline_keyboard:[...(others.length?[[button('📋 Usar en las iguales sin foto','c|'+key)]]:[]),[button('↩️ Quitar esta foto','u|'+key),button('Ver equipo','d|'+key)]]}};
+  }
+}
+async function onPhoto(env,message){
+  const album=message.media_group_id&&'album:'+message.media_group_id;
+  const asked=message.reply_to_message?.from?.is_bot&&/#foto_([a-f0-9]{32})/.exec(message.reply_to_message.text||'')?.[1];
+  // Every photo of an album goes to the same device, even if only one carries the reply.
+  const key=asked||(album?await env.ACCESS.get(album):null);
+  if(/^[a-f0-9]{32}$/.test(key||'')){
+    if(asked&&album)await env.ACCESS.put(album,key,{expirationTtl:600});
+    return addPhoto(env,key,message.photo);
+  }
+  if(album){
+    if(key)return null;
+    await env.ACCESS.put(album,'avisado',{expirationTtl:600});
+    return {text:'Para enviar varias fotos juntas: busca el equipo, toca «📷 Agregar fotos» y responde a ese mensaje con todas.'};
+  }
+  const data=await load(env),caption=(message.caption||'').trim(),found=(caption?search(data.variants,caption):withoutPhoto(data.variants,await photoNames(env))).filter(v=>v.item?.status!=='hidden').slice(0,10);
+  if(!found.length)return {text:caption?`No encontré «${escape(caption.slice(0,80))}». Envía la foto otra vez con el modelo y el color, por ejemplo: <i>iphone 13 negro</i>.`:'Todos los equipos visibles tienen foto. Si quieres cambiar una, envíala con el nombre del equipo, por ejemplo: <i>iphone 13 negro</i>.'};
+  // The question answers the photo, so the button knows which photo it is about.
+  return {text:'¿De qué equipo es esta foto? Se publicará en la web.',reply_parameters:{message_id:message.message_id},reply_markup:{inline_keyboard:[...found.map(v=>[button(`${title(v)}${v.p.battery?' · '+v.p.battery:''} · ${money(v.price)}`,'g|'+v.key)]),[button('Cancelar','z')]]}};
+}
+
+async function toggleAlerts(env){
+  const off=await env.ACCESS.get('alerts-off');
+  if(off)await env.ACCESS.delete('alerts-off');else await env.ACCESS.put('alerts-off','1');
+  return {text:off?'🔔 Avisos activados. Te escribiré cuando entre un equipo sin foto.':'🔕 Avisos silenciados. Escribe /avisos para activarlos otra vez.'};
+}
+// Tells once about each device that appears without a photo.
+export async function alertMissing(env,now=Date.now()){
+  const ids=(await env.ACCESS.get('allowed','json'))||[];
+  if(!ids.length||await env.ACCESS.get('alerts-off'))return 0;
+  const {variants}=await load(env),missing=withoutPhoto(variants,await photoNames(env));
+  const before=(await env.ACCESS.get('alerted','json'))||{},fresh=missing.filter(v=>!before[v.key]);
+  if(!fresh.length)return 0;
+  const content=missingList(fresh,0);
+  // The buttons to turn pages would show the whole list, so only the first ones are shown here.
+  content.reply_markup.inline_keyboard=[...fresh.slice(0,pageSize).map(v=>[button(title(v)+' · '+money(v.price),'d|'+v.key)]),[button('Ver todos los que faltan','l|0|/sinfoto')]];
+  content.text=`📷 <b>${fresh.length===1?'Hay un equipo nuevo sin foto':'Hay '+devices(fresh.length)+' sin foto'}</b>\nToca uno y luego «📷 Agregar fotos».`;
+  let delivered=0;
+  for(const chat_id of ids)try{await telegram(env,'sendMessage',{chat_id,parse_mode:'HTML',...content});delivered++;}catch(error){console.error(error.message);}
+  // Remember a device for a month, so one that leaves and returns does not alert again.
+  if(delivered)await env.ACCESS.put('alerted',JSON.stringify(Object.fromEntries([...Object.entries(before).filter(([,at])=>now-at<30*864e5),...missing.map(v=>[v.key,now])])));
+  return delivered?fresh.length:0;
+}
 
 async function onText(env,message){
   const text=(message.text||'').trim(),asked=message.reply_to_message?.from?.is_bot&&question.exec(message.reply_to_message.text||'');
   if(asked&&!text.startsWith('/')){
+    if(asked[1]==='foto')throw new UserError('Ahí necesito una foto, no un texto. Toca «📷 Agregar fotos» y responde con la imagen.');
     const data=await load(env),v=find(data,asked[2]);
     if(asked[1]==='comentario'){
       const note=text.replace(/\s+/g,' ');
@@ -151,21 +248,40 @@ async function onText(env,message){
   const command=text.split(/[\s@]/)[0].toLowerCase();
   if(!text||command==='/start'||command==='/ayuda'||command==='/help')return {text:help};
   if(command==='/resumen')return summary(await load(env));
-  if(command.startsWith('/')&&!lists[command])return {text:'No conozco esa orden.\n\n'+help};
+  if(command==='/avisos')return toggleAlerts(env);
+  if(command.startsWith('/')&&!lists[command]&&command!=='/sinfoto')return {text:'No conozco esa orden.\n\n'+help};
   if(text.length>80)throw new UserError('Escribe algo más corto, por ejemplo: iphone 13 128.');
-  const query=lists[command]?command:text.replace(/[|\n]/g,' '),result=listFor(await load(env),query,0);
-  if(!lists[command]&&!result.reply_markup.inline_keyboard.length)return {text:`No encontré «${escape(text)}» en el inventario.\nPrueba con modelo y capacidad, por ejemplo: <i>iphone 13 128</i>.`};
+  const query=lists[command]||command==='/sinfoto'?command:text.replace(/[|\n]/g,' '),result=await listFor(env,await load(env),query,0);
+  if(!command.startsWith('/')&&!result.reply_markup.inline_keyboard.length)return {text:`No encontré «${escape(text)}» en el inventario.\nPrueba con modelo y capacidad, por ejemplo: <i>iphone 13 128</i>.`};
   return result;
 }
 // Returns {reply} for a new message or {edit} to update the one with the button.
-async function onButton(env,value){
+async function onButton(env,value,source){
   const [action,key,...rest]=value.split('|');
-  if(action==='l')return {edit:listFor(await load(env),rest.join('|'),Number(key)||0)};
+  if(action==='z')return {edit:{text:'Cancelado. No se publicó nada.'}};
+  if(action==='l')return {edit:await listFor(env,await load(env),rest.join('|'),Number(key)||0)};
   if(!/^[a-f0-9]{32}$/.test(key||''))throw new UserError('Ese botón ya no es válido.');
   const data=await load(env),v=find(data,key),after=async notice=>({edit:await detail(env,await load(env),key,notice)});
   if(action==='d')return {edit:await detail(env,data,key)};
   if(action==='p')return {reply:ask('precio',v,`Responde a este mensaje con el nuevo precio de contado, en dólares. Ahora es ${money(v.price)}.`,'Ejemplo: 350')};
   if(action==='n')return {reply:ask('comentario',v,'Responde a este mensaje con el comentario. Lo verán los clientes en la web.','Ejemplo: Incluye caja original')};
+  if(action==='f')return {reply:ask('foto',v,`Responde a este mensaje con la foto (o varias juntas, hasta ocho). Los clientes las verán en la web${v.edit?.images?.length?'.':' en lugar de las automáticas.'}`,'Adjunta la foto')};
+  if(action==='g'){
+    if(!source?.photo)throw new UserError('Ya no encuentro esa foto. Envíala otra vez.');
+    return {edit:await addPhoto(env,key,source.photo)};
+  }
+  if(action==='u'){
+    const images=v.edit?.images||[];if(images.length)await saveEdit(env,data,v,{images:images.slice(0,-1)});
+    return after(images.length?'✅ Quité la última foto.':'Este equipo no tiene fotos puestas a mano.');
+  }
+  if(action==='q')return {edit:{text:`¿Quito las ${v.edit?.images?.length||0} fotos puestas a mano de <b>${escape(title(v))}</b>?\n\nVolverán las automáticas, si existen.`,reply_markup:{inline_keyboard:[[button('✅ Sí, quitar','Q|'+key),button('Cancelar','d|'+key)]]}}};
+  if(action==='Q'){if(v.edit?.images?.length)await saveEdit(env,data,v,{images:[]});return after('✅ Fotos quitadas.');}
+  if(action==='c'){
+    const images=v.edit?.images;if(!images?.length)throw new UserError('Este equipo ya no tiene fotos puestas a mano.');
+    const targets=withoutPhoto(data.variants,await photoNames(env)).filter(o=>o.key!==key&&sameFinish(o)===sameFinish(v));
+    for(const target of targets)await saveEdit(env,data,target,{images});
+    return after(targets.length?`✅ Fotos copiadas a ${targets.length===1?'otra opción':targets.length+' opciones más'} de ${escape(sameFinish(v).replace('|',' '))}.`:'Ya no hay equipos iguales sin foto.');
+  }
   if(action==='P'){
     const [cents,before]=rest.map(Number);
     if(!Number.isSafeInteger(cents)||cents<100||cents>10000000)throw new UserError('Ese botón ya no es válido.');
@@ -206,9 +322,13 @@ async function onUpdate(env,update){
     return send({text:await pair(env,message)?'✅ Listo, este chat ya puede administrar Lunivo.\n\n'+help:'Este bot es privado.'});
   }
   try{
-    if(!callback)return await send(await onText(env,message));
+    if(!callback){
+      if(message.document)throw new UserError('Envíala como foto, no como archivo. Así se quita la ubicación que guarda la cámara.');
+      const content=message.photo?await onPhoto(env,message):await onText(env,message);
+      return content?await send(content):undefined;
+    }
     await telegram(env,'answerCallbackQuery',{callback_query_id:callback.id}).catch(()=>{});
-    const {reply,edit}=await onButton(env,callback.data||'');
+    const {reply,edit}=await onButton(env,callback.data||'',message.reply_to_message);
     if(reply)await send(reply);else await telegram(env,'editMessageText',{chat_id,message_id:message.message_id,parse_mode:'HTML',link_preview_options:{is_disabled:true},...edit});
   }catch(error){
     if(!(error instanceof UserError))console.error(error.message);
@@ -223,14 +343,23 @@ async function activate(env){
   try{
     const bot=await telegram(env,'getMe');
     await api(env.INVENTORY,'/admin/session',env);
-    await telegram(env,'setWebhook',{url:site+'/telegram/webhook',secret_token:await webhookSecret(env),allowed_updates:['message','callback_query']});
-    await telegram(env,'setMyCommands',{commands:[['resumen','Cómo está la web hoy'],['nuevos','Llegaron esta semana'],['apartados','Equipos apartados'],['ocultos','Equipos que no se ven'],['precios','Con precio puesto a mano'],['ayuda','Qué puedo hacer']].map(([command,description])=>({command,description}))});
+    await telegram(env,'setWebhook',{url:site+'/telegram/webhook',secret_token:await webhookSecret(env),allowed_updates:['message','callback_query'],max_connections:1});
+    await telegram(env,'setMyCommands',{commands:[['resumen','Cómo está la web hoy'],['nuevos','Llegaron esta semana'],['apartados','Equipos apartados'],['ocultos','Equipos que no se ven'],['precios','Con precio puesto a mano'],['sinfoto','Equipos que necesitan foto'],['avisos','Activar o silenciar los avisos'],['ayuda','Qué puedo hacer']].map(([command,description])=>({command,description}))});
     return page('Bot activado: @'+bot.username);
   }catch(error){return page(error instanceof UserError?error.message:'Telegram no aceptó la clave del bot. Revisa TELEGRAM_BOT_TOKEN.',502);}
 }
+async function photoFile(request,env,ctx,name){
+  const cache=caches.default,hit=await cache.match(request);if(hit)return hit;
+  const bytes=await env.ACCESS.get('photo:'+name,'arrayBuffer');
+  if(!bytes)return page('No encontrado',404);
+  const response=new Response(bytes,{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=2592000','x-content-type-options':'nosniff'}});
+  ctx.waitUntil(cache.put(request,response.clone()));
+  return response;
+}
 export default {
-  async fetch(request,env){
-    const path=new URL(request.url).pathname;
+  async fetch(request,env,ctx){
+    const path=new URL(request.url).pathname,photo=/^\/telegram\/foto\/([a-f0-9]{32}\.jpg)$/.exec(path)?.[1];
+    if(photo&&request.method==='GET')return photoFile(request,env,ctx,photo);
     if(path==='/telegram/activar'&&request.method==='GET')return activate(env);
     if(path!=='/telegram/webhook'||request.method!=='POST')return page('No encontrado',404);
     if(!env.TELEGRAM_BOT_TOKEN||!env.CATALOG_ADMIN_TOKEN)return page('Sin activar',503);
@@ -239,5 +368,9 @@ export default {
     // Always answer 200: Telegram repeats updates that fail and could repeat an edit.
     try{await onUpdate(env,await request.json());}catch(error){console.error(error.message);}
     return page('ok');
+  },
+  async scheduled(event,env){
+    if(!env.TELEGRAM_BOT_TOKEN||!env.CATALOG_ADMIN_TOKEN)return;
+    try{await alertMissing(env);}catch(error){console.error(error.message);}
   }
 };

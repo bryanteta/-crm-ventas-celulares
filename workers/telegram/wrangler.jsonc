@@ -9,5 +9,7 @@
     { "binding": "SHARE", "service": "lunivo-share" }
   ],
   "kv_namespaces": [{ "binding": "ACCESS", "id": "90606248687149669d282e27a73461b6" }],
+  // Every 30 minutes from 8:10 a.m. to 8:40 p.m. in El Salvador.
+  "triggers": { "crons": ["10,40 14-23,0-2 * * *"] },
   "routes": [{ "pattern": "lunivosv.com/telegram/*", "zone_name": "lunivosv.com" }]
 }

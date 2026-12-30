@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 116,
-  "updatedAt": "2026-12-27T15:01:50.707Z",
+  "revision": 169,
+  "updatedAt": "2026-12-30T00:24:29.889Z",
   "overrides": {
     "71b80666bc38f2e24c1feba249ea0117": {
       "priceCents": 25000,
@@ -275,7 +275,7 @@
       ]
     },
     "12c2c1bf7d82abac6629cd2fa91139a7": {
-      "priceCents": null,
+      "priceCents": 58500,
       "images": [
         {
           "url": "https://www.apple.com/v/iphone/compare/an/images/overview/compare_iphone13_pro_max_silver__dbfz7im067e6_large_2x.jpg",
@@ -543,7 +543,7 @@
       ]
     },
     "bbba7b1b928213cf1336166084b1015b": {
-      "priceCents": null,
+      "priceCents": 47500,
       "images": [
         {
           "url": "https://lunivosv.com/assets/products/samsung-s25-fe-negro.png",
@@ -663,6 +663,210 @@
     },
     "537014637f048e278978c0a0ba7dad23": {
       "priceCents": 123000,
+      "images": []
+    },
+    "13b6416ff63e5c6ae144d636c9377cb4": {
+      "priceCents": 75000,
+      "images": []
+    },
+    "4a4885522a1c1147d8b52495990d1459": {
+      "priceCents": 77500,
+      "images": []
+    },
+    "52ef2d58b8b41848045ec8f1026a864f": {
+      "priceCents": 77500,
+      "images": []
+    },
+    "dc081b945589153765cc5ecd93164b0a": {
+      "priceCents": 85000,
+      "images": []
+    },
+    "32403c3ab2f46578992bdc5e77d3ae4f": {
+      "priceCents": 85000,
+      "images": []
+    },
+    "42dcaf4292e0fe738bb4b3f0048a9b5a": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "8e58464fc305388775f89dde7324832d": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "7ed79d0d96b7812512914cd743e3ecaf": {
+      "priceCents": 79900,
+      "images": []
+    },
+    "ea6e901ab4dded60cfbae723c6a3d023": {
+      "priceCents": 109900,
+      "images": []
+    },
+    "e403befd01507bb9397177919ecce9fa": {
+      "priceCents": 34500,
+      "images": []
+    },
+    "238f6d527c0d647ecc50385faaee22fa": {
+      "priceCents": 51000,
+      "images": []
+    },
+    "636372264719dc4bbcebd9181df3423e": {
+      "priceCents": 51000,
+      "images": []
+    },
+    "19c790073b3f36623c9d0de7c348eb60": {
+      "priceCents": 51000,
+      "images": []
+    },
+    "a08f104ecec451d5b099e7241fb712a5": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "e8ccd933febe408080c2f822165d2b6f": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "daab85dad8297e5759206e82a189733b": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "49f72520ad51ca257730190a9c130422": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "0341b9b7d404878c50a800fb811a2290": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "a1449b1064e6b1e158fcc3da1566358a": {
+      "priceCents": 42500,
+      "images": []
+    },
+    "d2e2bcb60b81cd5333835e53c33bb3ff": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "5337272c1dbad594f4b3362a84862453": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "bf97751a6b00921e5ca0095c09d012e5": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "6d45e943c58777d647808d2ce570f5b6": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "e8e6a53431c58e040f7537b602cf7fda": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "4a19981e39a78674c661ce5320223693": {
+      "priceCents": 45000,
+      "images": []
+    },
+    "971b9206851e32af7ac8a8cae8f6e4c7": {
+      "priceCents": 50000,
+      "images": []
+    },
+    "4aca2c1339c41ccf258f16b3dfc9ec77": {
+      "priceCents": 50000,
+      "images": []
+    },
+    "d08b3ba7f203877838f3dba1901234c9": {
+      "priceCents": 54500,
+      "images": []
+    },
+    "71c88b683b7bbd1630243428c23d7c17": {
+      "priceCents": 54500,
+      "images": []
+    },
+    "e96ce2b5134d5c20d543598da12893df": {
+      "priceCents": 54500,
+      "images": []
+    },
+    "5ff1dc42b98e72face5192e137ff417c": {
+      "priceCents": 54500,
+      "images": []
+    },
+    "391581e1e42f3f3449b475804dc152c2": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "b38d9476a69d0f82e9b7a91867fbab2d": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "c3fde8b7fd4a7c370a7f5d0a65dce426": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "4e511bd16bb67d4081ee60df40d60862": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "2bddf73c2e09c7bfdd11e1f2c27e5a15": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "94a30a98b487c2316112d2f257964137": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "b4904dc73d45cccbe49c6568fce4110e": {
+      "priceCents": 58500,
+      "images": []
+    },
+    "a793205f4b6462b0ad4fa0608f9da172": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "fd0ec41ad2b84bfe1c0ebbf2f4fc6999": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "4cdb7bca1b08d98213a45c96e069b829": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "65577280e135e30f064a6edbee3596b3": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "36eadd3d49ec1290cc88d9b4417b9a23": {
+      "priceCents": 62500,
+      "images": []
+    },
+    "d790ebacf32ce7a82d818fbbc2ed7fc1": {
+      "priceCents": 63500,
+      "images": []
+    },
+    "46ddb2bd86bdb374d32e2046c6aefc30": {
+      "priceCents": 64500,
+      "images": []
+    },
+    "8a941d3bd323b01e0edd06c5488e52cd": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "164647afd40c8932583f88e38e4679e8": {
+      "priceCents": 87500,
+      "images": []
+    },
+    "bdc174d5dee993550b7979fd4f4fdcf5": {
+      "priceCents": 72500,
+      "images": []
+    },
+    "797f403e2821c196bb4d20686a799d81": {
+      "priceCents": 89900,
+      "images": []
+    },
+    "e05199a05e0e6ed9ce5765500cbac6ab": {
+      "priceCents": 89900,
+      "images": []
+    },
+    "7534a24472f92901466a69d70cfaa651": {
+      "priceCents": 89900,
       "images": []
     }
   }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-30T18:03:17.021Z",
+  "updatedAt": "2026-12-30T23:32:02.532Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -725,7 +725,7 @@
       "box": null,
       "ram": "",
       "priceCents": 59500,
-      "quantity": 4,
+      "quantity": 3,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2380,28 +2380,6 @@
       "addedAt": "2026-12-29T22:29:32.145Z"
     },
     {
-      "id": "f88a3b22a2904d8b91f0",
-      "manufacturer": "Samsung",
-      "model": "Samsung S23 Ultra",
-      "capacity": "256 GB",
-      "color": "Verde",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 60000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "S"
-      ],
-      "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
       "id": "53e4f7beec9145409279",
       "manufacturer": "Samsung",
       "model": "Samsung S23 Ultra",
@@ -2482,7 +2460,7 @@
       "box": null,
       "ram": "",
       "priceCents": 75500,
-      "quantity": 8,
+      "quantity": 7,
       "available": true,
       "sourceInitials": [
         "T"
@@ -2730,28 +2708,6 @@
         "S"
       ],
       "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
-      "id": "1c5859999c0b15d1f865",
-      "manufacturer": "Samsung",
-      "model": "Samsung S25 Ultra",
-      "capacity": "512 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "A+",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": null,
-      "ram": "",
-      "priceCents": 88000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "T"
-      ],
-      "addedAt": "2026-12-29T08:15:05.388Z"
     },
     {
       "id": "87d950bbd7740111107e",

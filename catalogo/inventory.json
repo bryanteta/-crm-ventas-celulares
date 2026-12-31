@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2026-12-30T23:32:02.532Z",
+  "updatedAt": "2026-12-31T03:51:50.940Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -955,6 +955,94 @@
       "addedAt": "2026-12-29T08:15:05.388Z"
     },
     {
+      "id": "10e96cfc2b8f57f54b2b",
+      "manufacturer": "Apple",
+      "model": "iPhone 14",
+      "capacity": "512 GB",
+      "color": "Celeste",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 54000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "b780b47cdf1b2fd2b58e",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 62000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "85752a820e021215f6f6",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro",
+      "capacity": "128 GB",
+      "color": "Dorado",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "SIM física",
+      "box": true,
+      "ram": "",
+      "priceCents": 63000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "7b5101433418d3ac67a9",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro",
+      "capacity": "256 GB",
+      "color": "Morado",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 63500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
       "id": "e5b488033eed4c2d0e39",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro Max",
@@ -1079,12 +1167,100 @@
       "box": true,
       "ram": "",
       "priceCents": 70500,
-      "quantity": 1,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
+    },
+    {
+      "id": "bbe9e15bfd4513ad376a",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "128 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 70500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "9bbdc64ca2ef8a1732a6",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "128 GB",
+      "color": "Dorado",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 71500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "5334cc936a86de8e74ba",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "128 GB",
+      "color": "Dorado",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "SIM física",
+      "box": true,
+      "ram": "",
+      "priceCents": 72500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "24fab8ef5adfdbb32ef7",
+      "manufacturer": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "capacity": "256 GB",
+      "color": "Plata",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 73500,
+      "quantity": 2,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
     },
     {
       "id": "4436dfcd2df17d446be0",
@@ -1211,7 +1387,7 @@
       "box": true,
       "ram": "",
       "priceCents": 72500,
-      "quantity": 1,
+      "quantity": 2,
       "available": true,
       "sourceInitials": [
         "J"
@@ -1430,6 +1606,94 @@
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
+    },
+    {
+      "id": "bdda378d503840b9a553",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Titanio natural",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 84000,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-11-08T18:37:02.466Z"
+    },
+    {
+      "id": "248b5701468baa09d170",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Plata",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 84000,
+      "quantity": 2,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "6d066b96bbb44323d471",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Titanio natural",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "SIM física",
+      "box": true,
+      "ram": "",
+      "priceCents": 84500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
+    },
+    {
+      "id": "a497f7c2578570c8eba7",
+      "manufacturer": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "capacity": "256 GB",
+      "color": "Negro",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 0,
+      "sim": "SIM física",
+      "box": true,
+      "ram": "",
+      "priceCents": 84500,
+      "quantity": 3,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
     },
     {
       "id": "8baf46b870ae4c69daff",
@@ -1694,6 +1958,28 @@
         "S"
       ],
       "addedAt": "2026-11-08T18:37:02.466Z"
+    },
+    {
+      "id": "0c8cc2b64c463eebad88",
+      "manufacturer": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "capacity": "256 GB",
+      "color": "Titanio desierto",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "87%",
+      "observations": [],
+      "cycles": null,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 89500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2026-12-31T03:51:50.940Z"
     },
     {
       "id": "199ef3c030856a404963",

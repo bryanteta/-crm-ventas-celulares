@@ -79,7 +79,7 @@ function list(variants,heading,command,page){
   const turn=n=>`l|${n}|${command}`;
   if(encoder.encode(turn(99)).length<=64){if(current>0)nav.push(button('‹ Anterior',turn(current-1)));if(current<pages-1)nav.push(button('Siguiente ›',turn(current+1)));}
   if(nav.length)rows.push(nav);
-  return {text:`<b>${escape(heading)}</b>\n${variants.length} opciones · ${units} equipos${pages>1?` · página ${current+1} de ${pages}`:''}${variants.length?'\nToca un equipo para verlo o editarlo.':''}`,reply_markup:{inline_keyboard:rows}};
+  return {text:`<b>${escape(heading)}</b>\n${variants.length} opciones · ${units} equipos${pages>1?` · página ${current+1} de ${pages}`:''}${variants.length?'\n👇 Toca un equipo para ver su foto, editarlo o preparar el texto para el cliente.':''}`,reply_markup:{inline_keyboard:rows}};
 }
 const lists={
   '/apartados':['Equipos apartados',v=>v.item?.status==='reserved'],
@@ -90,20 +90,21 @@ const lists={
 function missingList(variants,page){
   if(!variants.length)return {text:'✅ Todos los equipos visibles tienen foto.',reply_markup:{inline_keyboard:[]}};
   const result=list(variants,'📷 Equipos sin foto','/sinfoto',page);
-  return {...result,text:result.text.replace('Toca un equipo para verlo o editarlo.','Toca un equipo y luego «📷 Agregar fotos».')};
+  return {...result,text:result.text.replace(/👇 Toca un equipo para ver .*\./,'Toca un equipo y luego «📷 Agregar fotos».')};
 }
 async function listFor(env,data,command,page){
   if(data.role!=='viewer')return listAll(env,data,command,page);
   if(['/ocultos','/precios'].includes(command))throw new UserError(lookOnly);
   const result=await listAll(env,data,command,page);
-  return {...result,text:result.text.replace(/Toca un equipo (?:para verlo o editarlo|y luego «📷 Agregar fotos»)\./,'Toca un equipo para verlo.')};
+  return {...result,text:result.text.replace(/(?:👇 )?Toca un equipo (?:para ver|y luego) .*\./,'👇 Toca un equipo para ver su foto y preparar el texto para el cliente.')};
 }
 const lookOnly='Tu acceso es solo para consultar. Pide ese cambio a quien administra el bot.',adminOnly='Eso solo lo puede hacer quien administra el bot.';
 async function listAll(env,data,command,page){
   if(command==='/sinfoto')return missingList(withoutPhoto(data.variants,await photoNames(env)),page);
   const fixed=lists[command];
-  return fixed?list(data.variants.filter(fixed[1]),fixed[0],command,page):list(search(data.variants,command),'Resultados para «'+command+'»',command,page);
+  return fixed?list(command==='/nuevos'?latest(data):data.variants.filter(fixed[1]),fixed[0],command,page):list(search(data.variants,command),'Resultados para «'+command+'»',command,page);
 }
+const latest=data=>data.variants.filter(lists['/nuevos'][1]).sort((a,b)=>b.added-a.added);
 async function detail(env,data,key,notice=''){
   const v=data.variants.find(item=>item.key===key);
   if(!v)throw new UserError('Ese equipo ya no está en el inventario.');
@@ -222,6 +223,13 @@ async function onPhoto(env,message,role){
   return {text:'¿De qué equipo es esta foto? Se publicará en la web.',reply_parameters:{message_id:message.message_id},reply_markup:{inline_keyboard:[...found.map(v=>[button(`${title(v)}${v.p.battery?' · '+v.p.battery:''} · ${money(v.price)}`,'g|'+v.key)]),[button('Cancelar','z')]]}};
 }
 
+// One card above the text, or an album before it when there are several.
+async function gallery(env,variants,limit=4){
+  const cards=new Map();for(const v of variants)if(v.item?.status!=='hidden'&&cards.size<limit&&!cards.has(sameFinish(v)))cards.set(sameFinish(v),v);
+  const shots=(await Promise.all([...cards.values()].map(async v=>({v,image:(await publicPage(env,v.p)).image})))).filter(s=>s.image);
+  return shots.length>1?{album:shots.map(({v,image})=>({type:'photo',media:image,caption:title(v)+' · '+money(v.price)}))}:picture(shots[0]?.image);
+}
+
 // Tells once about each device that appears without a photo.
 export async function alertMissing(env,now=Date.now()){
   const to=await people.recipients(env,'photo');if(!to.length)return 0;
@@ -253,9 +261,7 @@ export async function alertNew(env,now=Date.now()){
   const text=role=>[`🆕 <b>${units===1?'Llegó un equipo nuevo':'Llegaron '+devices(units)+' nuevos'}</b>`,'',...shown.map(v=>`• ${escape(title(v))} · <b>${money(v.price)}</b>${v.quantity>1?` (${v.quantity})`:''}${role!=='viewer'&&supplier(v)?`\n   🏪 Proveedor: <b>${escape(supplier(v))}</b>`:''}`),...(fresh.length>shown.length?[`… y ${fresh.length-shown.length} opciones más`]:[]),'','Ya se ven en la web.'].join('\n');
   const reply_markup={inline_keyboard:[...(fresh.length<=5?fresh.map(v=>[button('Ver '+title(v),'d|'+v.key)]):[]),[button('🆕 Ver los de esta semana','l|0|/nuevos')]]};
   // One device goes with its card above the text; several, with an album before it.
-  const cards=new Map();for(const v of fresh)if(cards.size<4&&!cards.has(sameFinish(v)))cards.set(sameFinish(v),v);
-  const shots=(await Promise.all([...cards.values()].map(async v=>({v,image:(await publicPage(env,v.p)).image})))).filter(s=>s.image);
-  const visual=shots.length>1?{album:shots.map(({v,image})=>({type:'photo',media:image,caption:title(v)+' · '+money(v.price)}))}:picture(shots[0]?.image);
+  const visual=await gallery(env,fresh);
   const delivered=await people.tell(env,to,role=>({text:text(role),reply_markup,...visual}));
   if(delivered)await remember();
   return delivered?fresh.length:0;
@@ -299,9 +305,13 @@ async function onText(env,message,role){
   if(command==='/accesos')return people.access(env);
   if(command.startsWith('/')&&!lists[command]&&command!=='/sinfoto')return {text:'No conozco esa orden.\n\n'+help[role]};
   if(text.length>80)throw new UserError('Escribe algo más corto, por ejemplo: iphone 13 128.');
-  const query=lists[command]||command==='/sinfoto'?command:text.replace(/[|\n]/g,' '),result=await listFor(env,await load(env,role),query,0);
+  const query=lists[command]||command==='/sinfoto'?command:text.replace(/[|\n]/g,' '),data=await load(env,role),found=command.startsWith('/')?[]:search(data.variants,query);
+  if(found.length===1)return detail(env,data,found[0].key);
+  const result=await listFor(env,data,query,0);
   if(!command.startsWith('/')&&!result.reply_markup.inline_keyboard.length)return {text:`No encontré «${escape(text)}» en el inventario.\nPrueba con modelo y capacidad, por ejemplo: <i>iphone 13 128</i>.`};
-  return result;
+  // Pictures only when they show what was asked for, not a few of a very wide search.
+  const shown=command==='/nuevos'?latest(data):new Set(found.map(sameFinish)).size<=6?found:[];
+  return shown.length?{...result,...await gallery(env,shown,command==='/nuevos'?4:6)}:result;
 }
 // Returns {reply} for a new message or {edit} to update the one with the button.
 async function onButton(env,value,source,{id,role}){
@@ -355,19 +365,33 @@ async function onButton(env,value,source,{id,role}){
   throw new UserError('Ese botón ya no es válido.');
 }
 
+// Tells each person once what is new and leaves the fixed menu, without asking for /start.
+// Without `send` it only marks them as seen: whoever just joined gets the welcome instead.
+// KV `news` {id:version}; raise the version to announce something else.
+const newsVersion=1,news=['✨ <b>El bot tiene novedades</b>','','📱 Los equipos ahora se ven con su foto, también al buscar y en «Nuevos».','📤 Al abrir un equipo, «Texto para el cliente» prepara el mensaje y lo envía por WhatsApp.','☀️ Cada mañana recibes un resumen de lo que entró y lo que ya no está.','','👇 Estos botones quedan fijos aquí abajo. Si no los ves, toca el icono de cuatro cuadritos junto a donde escribes.'].join('\n');
+async function showNews(env,id,send){
+  const seen=(await env.ACCESS.get('news','json'))||{};if(seen[id]===newsVersion)return;
+  if(send)await send({text:news,reply_markup:keyboard});
+  await env.ACCESS.put('news',JSON.stringify({...seen,[id]:newsVersion}));
+}
 async function onUpdate(env,update){
   const callback=update.callback_query,message=callback?callback.message:update.message,from=(callback||message)?.from;
   if(!message||!from||from.is_bot||message.chat?.type!=='private')return;
-  const chat_id=message.chat.id,send=content=>telegram(env,'sendMessage',{chat_id,parse_mode:'HTML',link_preview_options:{is_disabled:true},...content});
+  const chat_id=message.chat.id,send=async({album,...content})=>{
+    if(album)await telegram(env,'sendMediaGroup',{chat_id,media:album,disable_notification:true}).catch(error=>console.error(error.message));
+    return telegram(env,'sendMessage',{chat_id,parse_mode:'HTML',link_preview_options:{is_disabled:true},...content});
+  };
   const role=await people.roleOf(env,from.id);
   // A guest can also open a new invitation, for example to go from looking to managing.
   if(!role||role!=='admin'&&!callback&&/^\/start\s/.test(message.text||'')){
     // Strangers get no answer about the shop, only that the bot is private.
     if(callback)return telegram(env,'answerCallbackQuery',{callback_query_id:callback.id});
     const joined=await people.pair(env,message);if(!joined)return send({text:role?help[role]:'Este bot es privado.'});
+    await showNews(env,from.id).catch(error=>console.error(error.message));
     await people.setCommands(env,joined,chat_id).catch(error=>console.error(error.message));
     return send({text:(joined==='viewer'?'✅ Listo, ya puedes consultar los equipos de Lunivo y recibir avisos.':'✅ Listo, este chat ya puede administrar Lunivo.')+'\n\n'+help[joined],reply_markup:keyboard});
   }
+  await showNews(env,from.id,send).catch(error=>console.error(error.message));
   try{
     if(!callback){
       if(message.document)throw new UserError('Envíala como foto, no como archivo. Así se quita la ubicación que guarda la cámara.');

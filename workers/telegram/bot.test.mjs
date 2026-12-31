@@ -37,7 +37,10 @@ async function setup({pair=true,photos=['iPhone 13|Negro']}={}){
   return {env,rows,BACKUP,post,say,tap,photo,sent};
 }
 const buttons=message=>message.reply_markup.inline_keyboard.flat();
-const press=(message,label)=>{const found=buttons(message).find(b=>b.text.includes(label));assert(found,'Falta el botón '+label);assert(Buffer.byteLength(found.callback_data)<=64);return found.callback_data;};
+const press=(message,label)=>{
+  // A search with a single result opens the device instead of a list.
+  const open=message.text.startsWith('<b>'+message.text.slice(3).split(' · ')[0])&&message.text.includes(label)&&!buttons(message).some(b=>b.text.includes(label))&&buttons(message).find(b=>b.text==='🔄 Actualizar');if(open)return open.callback_data;
+  const found=buttons(message).find(b=>b.text.includes(label));assert(found,'Falta el botón '+label);assert(Buffer.byteLength(found.callback_data)<=64);return found.callback_data;};
 const saved=s=>JSON.parse(s.rows.get('customizations')||'{"overrides":{}}').overrides;
 
 test('only the invited person gets answers; the invitation works once',async()=>{
@@ -181,6 +184,18 @@ test('the message for the customer has everything needed and nothing private',as
   const guest=333;await s.say('/start '+await inviteAs(s,'Solo consultar'),{id:guest});assert.match((await s.tap('m|'+key,guest)).text,/De contado/);
   await s.tap('s|'+key+'|r');assert.match((await s.tap('m|'+key)).text,/está apartado/);assert(!buttons(await s.tap('d|'+key)).some(b=>b.text.includes('cliente')));
   await s.tap('s|'+key+'|h');m=await s.tap('d|'+key);assert.equal(m.link_preview_options.is_disabled,true);assert.match((await s.tap('m|'+key)).text,/está oculto/);
+});
+test('searches and new devices show pictures, and one result opens the device',async()=>{
+  const s=withWeb(await setup());let all=(await s.post({message:{chat:{id:9,type:'private'},from:{id:owner},text:'iphone'}})).messages;
+  assert.deepEqual(all.map(m=>m.method),['sendMediaGroup','sendMessage']);assert.equal(all[0].media.length,2);assert.match(all[1].text,/2 opciones/);assert.equal(all[1].album,undefined);
+  all=(await s.post({message:{chat:{id:9,type:'private'},from:{id:owner},text:'🆕 Nuevos'}})).messages;assert.deepEqual(all.map(m=>m.method),['sendMediaGroup','sendMessage']);
+  const one=await s.say('iphone 13 pro');assert.match(one.text,/^<b>iPhone 13 Pro/);assert.match(one.link_preview_options.url,/iphone-13-pro-azul/);assert(buttons(one).some(b=>b.text.includes('cliente')));
+});
+test('each person hears the news and gets the menu once, without /start',async()=>{
+  const s=await setup(),text=async()=>(await s.post({message:{chat:{id:9,type:'private'},from:{id:owner},text:'/resumen'}})).messages;
+  await s.env.ACCESS.delete('news');let all=await text();assert.equal(all.length,2);assert.match(all[0].text,/novedades/);assert(all[0].reply_markup.is_persistent);assert.match(all[1].text,/Resumen de la web/);
+  all=await text();assert.equal(all.length,1);
+  await s.env.ACCESS.delete('news');assert.deepEqual((await s.post({message:{chat:{id:9,type:'private'},from:{id:stranger},text:'hola'}})).messages.map(m=>m.text),['Este bot es privado.']);
 });
 test('the fixed menu works, and is never taken as the answer to a question',async()=>{
   const s=await setup(),welcome=await s.say('/start');assert(welcome.reply_markup.is_persistent);

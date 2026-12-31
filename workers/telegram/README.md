@@ -12,6 +12,9 @@ Bot privado de Telegram para consultar el inventario de la web y cambiar precio,
   que las del panel (hasta ocho). Borrar esas claves de KV rompe las fotos publicadas.
 - Menú fijo bajo el chat (Nuevos, Buscar, Apartados, Resumen). Llega con `/start`, `/ayuda` y el resumen
   de cada mañana.
+- Novedades: cada persona las recibe una sola vez, con el menú, en su siguiente mensaje (`news` en KV y
+  `newsVersion` en el código).
+- Las búsquedas y «Nuevos» muestran fotos; si la búsqueda encuentra un solo equipo, lo abre directamente.
 - Al abrir un equipo se ve su tarjeta de Lunivo (la de `/equipo/…`). «Texto para el cliente»
   (`src/sales.mjs`) prepara un mensaje con precio, cuotas de `payment-plans.json`, garantía y enlace, sin
   proveedor ni datos internos. No se ofrece si el equipo está apartado u oculto.

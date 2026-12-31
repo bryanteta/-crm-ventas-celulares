@@ -19,6 +19,8 @@ What it does:
   `cardVersion` in `src/index.mjs`.
   Devices whose photos were chosen in the admin get a card named `c-<16 hex of sha256(first
   photo URL)>`, made with `og/make-custom.cjs`; until one exists, their first photo is used.
+  `scripts/publish-share-cards.cjs` finds every visible device without a card, makes the missing
+  ones and, with `--apply`, uploads them. Run it after adding photos.
 - **Listing** (KV key `listing`): devices marked *Apartado* or *Oculto* and a public comment,
   edited from the admin. Public copy at `/listing.json`. Kept apart from the price edits
   because the installed Android app reads those with a strict format.

@@ -82,8 +82,15 @@
     }
   }).catch(()=>{});}
   const imagesReady=loadImages();
+  // Photos saved in the admin have no crop data. These official Samsung files (900×900)
+  // leave the phone at a third of the height, so the empty margins are cropped here.
+  const customFraming={549145858:[355,289,187,325],549145860:[355,289,187,325],549145861:[359,289,187,325],549145846:[359,289,187,325],549145859:[349,298,203,303],549145862:[349,298,203,303]};
+  function customFrame(art){
+    const id=/^https:\/\/images\.samsung\.com\/.*-(\d{9})\?\$900_900_PNG\$$/.exec(art.url)?.[1],f=id&&art.width===900&&art.height===900&&customFraming[id];
+    return f?{framing:{x:f[0],y:f[1],width:f[2],height:f[3]}}:{};
+  }
   function pictureFor(device){
-    if(device.customImages?.length){const gallery=device.customImages.map(a=>({...a,path:a.url,custom:true,model:device.model,color:device.color}));return {...gallery[0],gallery};}
+    if(device.customImages?.length){const gallery=device.customImages.map(a=>({...a,...customFrame(a),path:a.url,custom:true,model:device.model,color:device.color}));return {...gallery[0],gallery};}
     const exact=images[device.model+'|'+device.color];
     if(exact)return exact;
     const reference=images[device.model+'|Color por confirmar'];
@@ -169,7 +176,8 @@
     const grouped=new Map();
     for(const p of products){
       // Keep all variants and stock intact; only color may differ within a card.
-      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...p.observations].sort(),p.priceCents]);
+      // Suppliers never share a card: their initial is shown on it, and their stock would stay hidden behind a color dot.
+      const key=JSON.stringify([p.manufacturer,p.model,p.capacity,p.condition,p.grade,p.battery,p.cycles??null,p.sim,p.box??null,p.ram||'',[...(p.sourceInitials||[])].sort(),[...p.observations].sort(),p.priceCents]);
       if(!grouped.has(key))grouped.set(key,[]);
       const buckets=grouped.get(key);
       // Distinct source descriptions can produce separate rows in the same color.

@@ -12,10 +12,10 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
  await page.getByRole('button',{name:'Activar modo oscuro',exact:true}).click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  assert.equal(await page.evaluate(()=>localStorage.getItem('lunivo-catalog-theme')),'dark');
- assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#0c1220');
+ assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#05080f');
  await page.reload({waitUntil:'domcontentloaded'});assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.locator('.card').first().waitFor();
  await page.emulateMedia({colorScheme:'light'});assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
- assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(12, 18, 32)');
+ assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(5, 8, 15)');
  assert.equal(await page.locator('.brand img').evaluate(el=>getComputedStyle(el).mixBlendMode),'normal');
  assert.equal(await page.locator('.product-image').first().evaluate(el=>getComputedStyle(el).filter),'none');
  const contrast=async selector=>page.locator(selector).first().evaluate(el=>{
@@ -33,7 +33,7 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
   assert(await page.locator('.header-actions').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),'Header controls overflow '+width);
   if(width===412)await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-modo-oscuro-movil.png')});
  }
- await page.locator('.view').first().click();assert.equal(await page.locator('#details').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(21, 30, 48)');assert(await contrast('#consult')>=4.5);
+ await page.locator('.view').first().click();assert.equal(await page.locator('#details').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 19, 31)');assert(await contrast('#consult')>=4.5);
  await page.screenshot({path:require('../tests/artifacts.cjs').path('lunivo-modo-oscuro-detalles.png')});await page.locator('#close').click();
  const other=await context.newPage();await require('./catalog-test-fixtures.cjs').withoutCustomizations(other);await other.goto(base);assert.equal(await other.locator('html').getAttribute('data-theme'),'dark');await other.getByRole('button',{name:'Activar modo claro',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
  await other.reload();assert.equal(await other.locator('html').getAttribute('data-theme'),'light');
@@ -42,8 +42,10 @@ const base=process.env.CATALOG_TEST_URL||'http://127.0.0.1:8000/catalogo/';
  await systemPage.getByRole('button',{name:'Activar modo oscuro',exact:true}).click();await systemPage.reload();assert.equal(await systemPage.locator('html').getAttribute('data-theme'),'dark');
  await systemPage.evaluate(()=>localStorage.removeItem('lunivo-catalog-theme'));await systemPage.reload();assert.equal(await systemPage.locator('html').getAttribute('data-theme'),'light');
  const blocked=await browser.newContext({colorScheme:'dark'});await blocked.addInitScript(()=>{Storage.prototype.getItem=()=>{throw Error('Storage blocked')};Storage.prototype.setItem=()=>{throw Error('Storage blocked')};});const blockedPage=await blocked.newPage();blockedPage.on('pageerror',e=>errors.push(e.message));await require('./catalog-test-fixtures.cjs').withoutCustomizations(blockedPage);await blockedPage.goto(base);await blockedPage.locator('.card').first().waitFor();assert.equal(await blockedPage.locator('html').getAttribute('data-theme'),'light');await blockedPage.getByRole('button',{name:'Activar modo oscuro',exact:true}).click();assert.equal(await blockedPage.locator('html').getAttribute('data-theme'),'dark');await blockedPage.reload();assert.equal(await blockedPage.locator('html').getAttribute('data-theme'),'light');
+ await page.emulateMedia({reducedMotion:'reduce'});// No colour transitions while measuring contrast.
  for(const theme of ['light','dark']){
   await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
+  for(const selector of ['.hero-primary','.view','.brands button[aria-pressed="true"]','.hero-kicker','.price','.card-prices .from','.cash-only','.share-device','.eyebrow','.help .button','.perks-list'])assert(await contrast(selector)>=4.5,'Insufficient contrast in '+theme+': '+selector);
   for(const width of [320,412,840,1140]){
    await page.setViewportSize({width,height:915});await page.locator('.site-footer').scrollIntoViewIfNeeded();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Footer overflow '+theme+width);

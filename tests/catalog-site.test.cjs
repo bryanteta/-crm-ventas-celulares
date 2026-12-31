@@ -29,7 +29,7 @@ test('Pages artifact serves the same public catalog at root and legacy path with
   }
   assert(fs.readFileSync(path.join(output,'404.html'),'utf8').includes("params.set('equipo',match[1])"));
   // The original page and every existing runtime file must remain byte-for-byte identical.
-  for(const file of ['index.html','catalog.js','gallery.js','styles.css','hero.css','theme.css','theme.js','payment-plans.json','inventory-source.json']){
+  for(const file of ['index.html','catalog.js','gallery.js','styles.css','hero.css','theme.css','new-year.css','theme.js','payment-plans.json','inventory-source.json']){
    assert.deepEqual(fs.readFileSync(path.join(output,file)),fs.readFileSync(path.join(root,'catalogo',file)),file+' unchanged');
   }
   const robots=fs.readFileSync(path.join(output,'robots.txt'),'utf8'),sitemap=fs.readFileSync(path.join(output,'sitemap.xml'),'utf8');

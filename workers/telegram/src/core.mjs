@@ -11,3 +11,8 @@ export async function telegram(env,method,body={}){
   return data.result;
 }
 export const button=(text,data)=>({text,callback_data:data});
+export const money=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Same rule as regularPrice in catalogo/catalog.js.
+export const regular=cents=>Number((BigInt(cents)*11n+500n)/1000n)*100;
+export const title=v=>[v.p.model,v.p.capacity,v.p.color].filter(Boolean).join(' · ');
+export const devices=n=>n===1?'1 equipo':n+' equipos';

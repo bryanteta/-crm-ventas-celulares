@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {CatalogStore} from '../catalog/worker.mjs';
-import bot,{search,parsePrice,alertMissing,alertNew} from './src/index.mjs';
+import bot,{search,parsePrice,alertMissing,alertNew,morning} from './src/index.mjs';
 import {watch} from './src/health.mjs';
 const adminKey='fixture-admin-key-'.repeat(4),owner=111,stranger=222,code='invitacion-de-prueba-123456';
 globalThis.caches={default:{match:async()=>undefined,put:async()=>{},delete:async()=>true}};
@@ -160,6 +160,63 @@ test('alerts tell once about each device, and can be silenced',async()=>{
     assert.equal(await alertMissing(other.env),1);assert.match(other.sent[0].text,/un equipo nuevo sin foto/);
   }finally{products.pop();}
 });
+// Real plans of the web and a card for the black iPhone 13, as in production.
+function withWeb(s){
+  const inner=s.env.SHARE,plans=JSON.parse(fs.readFileSync(new URL('../../catalogo/payment-plans.json',import.meta.url),'utf8'));
+  s.BACKUP.rows.set('img:manifest',JSON.stringify({version:1,products:Object.fromEntries(['iPhone 13|Negro','iPhone 13 Pro|Azul'].map(n=>[n,{model:n.split('|')[0],color:n.split('|')[1],path:'assets/products/'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg',width:612,height:760}]))}));
+  s.BACKUP.rows.set('og:index',JSON.stringify(['iphone-13-negro','iphone-13-pro-azul']));
+  s.env.SHARE={fetch:async request=>{const path=new URL(request.url).pathname;if(path==='/payment-plans.json')return Response.json(plans);const response=await inner.fetch(request);if(!path.startsWith('/equipo/')||response.status!==200)return response;
+    // The share page needs the manifest of the static site, which this fixture does not serve.
+    const html=await response.text(),name=/<title>iPhone 13 1/.test(html)?'iphone-13-negro':/<title>iPhone 13 Pro/.test(html)?'iphone-13-pro-azul':'';return new Response(name?html.replace('/og/lunivo.jpg','/og/'+name+'.jpg'):html);}};
+  return s;
+}
+test('the message for the customer has everything needed and nothing private',async()=>{
+  const s=withWeb(await setup()),key=press(await s.say('iphone 13 128'),'iPhone 13').split('|')[1];
+  let m=await s.tap('d|'+key);assert.equal(m.link_preview_options.url,'https://lunivosv.com/og/iphone-13-negro.jpg?v=3');assert(m.link_preview_options.show_above_text);
+  m=await s.tap(press(m,'Texto para el cliente'));assert.equal(m.method,'sendMessage');assert.match(m.link_preview_options.url,/iphone-13-negro/);
+  for(const part of [/<b>iPhone 13 · 128 GB · Negro<\/b>/,/Seminuevo/,/Batería 100%/,/De contado: \$350\.00/,/precio regular \$385\.00/,/3 de \$128\.33 · 6 de \$64\.16/,/18 de \$21\.38 · 24 de \$16\.04 \(Promerica, Davivienda y Cuscatlán\)/,/36 de \$10\.69 \(Cuscatlán\)/,/Garantía de 3 meses/,/https:\/\/lunivosv\.com\/equipo\/iphone-13-/])assert.match(m.text,part);
+  assert.doesNotMatch(m.text,/Proveedor|Split|TecnoShop|automático|\*/);
+  const send=buttons(m)[0].url,text=new URL(send).searchParams.get('text');assert(send.startsWith('https://api.whatsapp.com/send?text='));assert.match(text,/\*De contado: \$350\.00\*/);assert.match(text,/\/equipo\//);assert.doesNotMatch(text,/<b>/);
+  // A viewer may send it too; a reserved or hidden device is not offered.
+  const guest=333;await s.say('/start '+await inviteAs(s,'Solo consultar'),{id:guest});assert.match((await s.tap('m|'+key,guest)).text,/De contado/);
+  await s.tap('s|'+key+'|r');assert.match((await s.tap('m|'+key)).text,/está apartado/);assert(!buttons(await s.tap('d|'+key)).some(b=>b.text.includes('cliente')));
+  await s.tap('s|'+key+'|h');m=await s.tap('d|'+key);assert.equal(m.link_preview_options.is_disabled,true);assert.match((await s.tap('m|'+key)).text,/está oculto/);
+});
+test('the fixed menu works, and is never taken as the answer to a question',async()=>{
+  const s=await setup(),welcome=await s.say('/start');assert(welcome.reply_markup.is_persistent);
+  const labels=welcome.reply_markup.keyboard.flat().map(b=>b.text);assert.equal(labels.length,4);
+  assert.match((await s.say(labels[0])).text,/últimos 7 días/);assert.match((await s.say(labels[1])).text,/Qué equipo buscas/);assert.match((await s.say(labels[2])).text,/apartados/);assert.match((await s.say(labels[3])).text,/Resumen de la web/);
+  const key=press(await s.say('s24'),'S24').split('|')[1];assert.match((await s.say(labels[0],{reply:'#comentario_'+key})).text,/últimos 7 días/);assert.equal(s.BACKUP.rows.has('listing'),false);
+});
+test('news come with the card of the device, or an album when there are several',async()=>{
+  const s=withWeb(await setup());await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
+  assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.method),['sendMediaGroup','sendMessage']);assert.equal(s.sent[0].media.length,2);assert.match(s.sent[0].media[0].caption,/iPhone 13 · 128 GB · Negro · \$350\.00/);assert.equal(s.sent[1].album,undefined);
+  const arrived=JSON.parse(s.env.ACCESS.rows.get('arrived')),[first]=Object.keys(arrived);delete arrived[first];await s.env.ACCESS.put('arrived',JSON.stringify(arrived));s.sent.length=0;
+  assert.equal(await alertNew(s.env),1);assert.deepEqual(s.sent.map(m=>m.method),['sendMessage']);assert.match(s.sent[0].link_preview_options.url,/\/og\/iphone-13/);
+  // If Telegram refuses the pictures, the news still arrive.
+  await s.env.ACCESS.put('arrived','{}');const working=globalThis.fetch;s.sent.length=0;
+  globalThis.fetch=async(url,options)=>String(url).endsWith('sendMediaGroup')?Response.json({ok:false},{status:400}):working(url,options);
+  assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.method),['sendMessage']);
+});
+test('the morning summary is sent once a day with what came in and what left',async()=>{
+  const s=await setup(),at=text=>Date.parse(text+':00Z');s.sent.length=0;
+  assert.equal(await morning(s.env,at('2027-01-04T20:10')),0);assert.equal(s.sent.length,0);
+  products.push(device('8','iPhone 15','128 GB','Rosa',50000));const [gone]=products.splice(1,1);
+  try{
+    const next=await setup();await next.env.ACCESS.put('morning',s.env.ACCESS.rows.get('morning'));await next.say('/start '+await inviteAs(next,'Solo consultar'),{id:guest});
+    const hidden=press(await next.say('iphone 15'),'iPhone 15').slice(2);await next.tap('s|'+hidden+'|h');next.sent.length=0;
+    assert.equal(await morning(next.env,at('2027-01-05T13:40')),0,'antes de las 8 no envía');
+    assert.equal(await morning(next.env,at('2027-01-05T14:10')),2);
+    const [mine,theirs]=next.sent;assert.match(mine.text,/Buenos días<\/b>\nmartes, 5 de enero/);assert.match(mine.text,/Entraron: <b>1 equipo<\/b>\n• iPhone 15 · 128 GB · Rosa/);assert.match(mine.text,/Ya no están: <b>1 equipo<\/b>\n• iPhone 13 Pro · 256 GB · Azul/);assert.match(mine.text,/S24 Ultra · 256 GB · Gris · \$700\.00 · \d+ días/);assert(mine.reply_markup.is_persistent);
+    assert.equal(theirs.chat_id,guest);assert.doesNotMatch(theirs.text,/iPhone 15/);
+    assert.equal(await morning(next.env,at('2027-01-05T14:40')),0);
+    next.sent.length=0;assert.equal(await morning(next.env,at('2027-01-06T14:10')),2);assert.match(next.sent[0].text,/Sin movimientos/);
+    // Too late in the day it waits for tomorrow; if Telegram fails it tries again.
+    assert.equal(await morning(next.env,at('2027-01-07T18:10')),0);const working=globalThis.fetch;
+    globalThis.fetch=async()=>Response.json({ok:false},{status:500});assert.equal(await morning(next.env,at('2027-01-08T14:10')),0);
+    globalThis.fetch=working;assert.equal(await morning(next.env,at('2027-01-08T14:40')),2);
+  }finally{products.splice(1,0,gone);products.pop();}
+});
 // Invites someone with the owner's buttons and returns the code of the link.
 const inviteAs=async(s,label)=>/\?start=(\w+)/.exec((await s.tap(press(await s.say('/invitar'),label))).text)[1];
 const guest=333;
@@ -185,7 +242,7 @@ test('a viewer can look but not change anything, not even with copied buttons or
   assert.match(joined.messages.at(-1).text,/ya puedes consultar/);assert.doesNotMatch(joined.messages.at(-1).text,/cambio|invitar/);
   const menu=joined.messages.find(m=>m.method==='setMyCommands');assert.equal(menu.scope.chat_id,guest);assert(!menu.commands.some(c=>['cambio','invitar','precios','ocultos'].includes(c.command)));
   const as={id:guest};let m=await s.tap(device,guest);
-  assert.match(m.text,/\$450\.00/);assert.doesNotMatch(m.text,/Proveedor|automático/);assert.deepEqual(buttons(m).map(b=>b.text),['🔄 Actualizar']);
+  assert.match(m.text,/\$450\.00/);assert.doesNotMatch(m.text,/Proveedor|automático/);assert.deepEqual(buttons(m).map(b=>b.text),['📤 Texto para el cliente','🔄 Actualizar']);
   for(const data of [`P|${key}|100|45000`,'s|'+key+'|h','p|'+key,'n|'+key,'f|'+key,'q|'+key,'Q|'+key,'A|'+key,'x|'+key,'u|'+key,'c|'+key,'g|'+key,'W|'+key,'X|'+key,'J|'+key,'U|'+key,'i|manager','k|'+guest,'K|'+owner,'l|0|/ocultos','l|0|/precios'])assert.match((await s.tap(data,guest)).text,/⚠️ .*(solo para consultar)/,data);
   for(const text of ['/ocultos','/precios'])assert.match((await s.say(text,as)).text,/solo para consultar/);
   for(const text of ['/cambio pon algo','/cambios','/invitar','/accesos'])assert.match((await s.say(text,as)).text,/quien administra/);
@@ -215,7 +272,7 @@ test('each person chooses their alerts; a viewer starts without the missing-phot
   assert.equal(await alertMissing(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);s.sent.length=0;
   assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner,guest]);
   assert.match(s.sent[0].text,/Proveedor: <b>Split \(Saúl\)<\/b>/);assert.doesNotMatch(s.sent[1].text,/Proveedor|Split/);
-  const menu=await s.say('/avisos',{id:guest});assert.deepEqual(buttons(menu).map(b=>b.text.slice(0,2)),['🔔','🔕','🔔']);
+  const menu=await s.say('/avisos',{id:guest});assert.deepEqual(buttons(menu).map(b=>b.text.slice(0,2)),['🔔','🔕','🔔','🔔']);
   await s.tap(press(menu,'nuevos'),guest);await s.env.ACCESS.put('arrived','{}');s.sent.length=0;
   assert.equal(await alertNew(s.env),2);assert.deepEqual(s.sent.map(m=>m.chat_id),[owner]);
 });

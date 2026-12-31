@@ -1,10 +1,10 @@
 // Who may use the bot and which alerts each person gets. KV `lunivo-telegram`:
 //   allowed        ids with full access (role "admin")
 //   people         {id:{role,name,at}} for guests: "manager" edits devices, "viewer" only looks
-//   prefs          {id:{new,photo,web}} alerts each person turned on or off
+//   prefs          {id:{new,photo,web,day}} alerts each person turned on or off
 //   invite:<hash>  invitation that works once: "1" (admin) or {role}
 import {UserError,button,escape,hex,telegram} from './core.mjs';
-export const kinds={new:'🆕 Equipos nuevos',photo:'📷 Equipos sin foto',web:'🌐 Caída de la web'};
+export const kinds={new:'🆕 Equipos nuevos',photo:'📷 Equipos sin foto',web:'🌐 Caída de la web',day:'☀️ Resumen de buenos días'};
 const roles={manager:'consulta y administra equipos',viewer:'solo consulta'};
 const read=async(env,key,empty)=>(await env.ACCESS.get(key,'json'))||empty;
 export async function roleOf(env,id){
@@ -18,10 +18,15 @@ export async function recipients(env,kind){
   const everyone=[...admins.map(id=>({id,role:'admin'})),...Object.entries(people).filter(([id])=>!admins.includes(Number(id))).map(([id,p])=>({id:Number(id),role:p.role}))];
   return everyone.filter(person=>wants(prefs,person,kind));
 }
-// `content` receives the role, so each person only gets buttons they can use. Returns how many got it.
+// `content` receives the role, so each person only gets buttons they can use. Its optional
+// `album` is sent first and quietly; if it fails, the message goes anyway. Returns how many got it.
 export async function tell(env,people,content){
   let delivered=0;
-  for(const {id,role} of people)try{await telegram(env,'sendMessage',{chat_id:id,parse_mode:'HTML',link_preview_options:{is_disabled:true},...content(role)});delivered++;}catch(error){console.error(error.message);}
+  for(const {id,role} of people){
+    const {album,...message}=content(role);
+    if(album)await telegram(env,'sendMediaGroup',{chat_id:id,media:album,disable_notification:true}).catch(error=>console.error(error.message));
+    try{await telegram(env,'sendMessage',{chat_id:id,parse_mode:'HTML',link_preview_options:{is_disabled:true},...message});delivered++;}catch(error){console.error(error.message);}
+  }
   return delivered;
 }
 export async function alertMenu(env,person,change){

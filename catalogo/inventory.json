@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2027-01-01T16:49:27.550Z",
+  "updatedAt": "2027-01-01T22:29:41.886Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -1131,28 +1131,6 @@
       "addedAt": "2026-12-31T19:47:13.615Z"
     },
     {
-      "id": "10e96cfc2b8f57f54b2b",
-      "manufacturer": "Apple",
-      "model": "iPhone 14",
-      "capacity": "512 GB",
-      "color": "Celeste",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 54000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-31T03:51:50.940Z"
-    },
-    {
       "id": "b780b47cdf1b2fd2b58e",
       "manufacturer": "Apple",
       "model": "iPhone 14 Pro",
@@ -1167,28 +1145,6 @@
       "box": true,
       "ram": "",
       "priceCents": 62000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-31T03:51:50.940Z"
-    },
-    {
-      "id": "85752a820e021215f6f6",
-      "manufacturer": "Apple",
-      "model": "iPhone 14 Pro",
-      "capacity": "128 GB",
-      "color": "Dorado",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": null,
-      "sim": "SIM física",
-      "box": true,
-      "ram": "",
-      "priceCents": 63000,
       "quantity": 1,
       "available": true,
       "sourceInitials": [

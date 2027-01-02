@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Lunivo",
   "currency": "USD",
-  "updatedAt": "2027-01-02T10:12:38.429Z",
+  "updatedAt": "2027-01-02T16:58:21.437Z",
   "products": [
     {
       "id": "f3cddd5487354b98c416",
@@ -1461,6 +1461,28 @@
       "addedAt": "2026-11-08T18:37:02.466Z"
     },
     {
+      "id": "d4e29c6f52a3f019cd2e",
+      "manufacturer": "Apple",
+      "model": "iPhone 15",
+      "capacity": "128 GB",
+      "color": "Celeste",
+      "condition": "Seminuevo",
+      "grade": "",
+      "battery": "100%",
+      "observations": [],
+      "cycles": 102,
+      "sim": "Por confirmar",
+      "box": true,
+      "ram": "",
+      "priceCents": 64500,
+      "quantity": 1,
+      "available": true,
+      "sourceInitials": [
+        "J"
+      ],
+      "addedAt": "2027-01-02T16:58:21.437Z"
+    },
+    {
       "id": "96882c2d946f6bb61c68",
       "manufacturer": "Apple",
       "model": "iPhone 15 Plus",
@@ -1520,28 +1542,6 @@
       "ram": "",
       "priceCents": 72500,
       "quantity": 2,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-11-08T18:37:02.466Z"
-    },
-    {
-      "id": "13ff59556c1a11bcfd43",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro",
-      "capacity": "128 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 72500,
-      "quantity": 1,
       "available": true,
       "sourceInitials": [
         "J"
@@ -1760,28 +1760,6 @@
         "J"
       ],
       "addedAt": "2026-12-10T03:25:39.656Z"
-    },
-    {
-      "id": "248b5701468baa09d170",
-      "manufacturer": "Apple",
-      "model": "iPhone 15 Pro Max",
-      "capacity": "256 GB",
-      "color": "Plata",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "100%",
-      "observations": [],
-      "cycles": 0,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 84000,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-31T03:51:50.940Z"
     },
     {
       "id": "6d066b96bbb44323d471",
@@ -2310,28 +2288,6 @@
         "S"
       ],
       "addedAt": "2026-12-24T20:54:41.004Z"
-    },
-    {
-      "id": "89e5b2ef7cbdc9e75947",
-      "manufacturer": "Apple",
-      "model": "iPhone 17",
-      "capacity": "256 GB",
-      "color": "Negro",
-      "condition": "Seminuevo",
-      "grade": "",
-      "battery": "95%",
-      "observations": [],
-      "cycles": null,
-      "sim": "Por confirmar",
-      "box": true,
-      "ram": "",
-      "priceCents": 91500,
-      "quantity": 1,
-      "available": true,
-      "sourceInitials": [
-        "J"
-      ],
-      "addedAt": "2026-12-15T08:04:10.505Z"
     },
     {
       "id": "f9cce9c1f948912893b1",
